@@ -185,7 +185,7 @@ diciembre | December |  | Conversational | false | 2026-02-23 | 2026-02-28 | 2 |
 
 # >>> Nouns
 el abuelo | grandfather |  | Noun | false | 2026-02-23 | 2026-03-23 | 6 |  | Cold | 
-el acantilado | cliff |  | Noun | false | 2026-11-09 | 2026-11-28 | 14 | 0.9805 | Core | 
+el acantilado | cliff |  | Noun | false | 2026-11-09 | 2026-11-28 | 16 | 1.2904 | Core | 
 el aceite de oliva | olive oil | 🫒 | Noun | false | 2026-02-26 | 2026-11-26 | 14 | 0.1918 | Easy | 
 el aeropuerto | airport |  | Noun | false | 2026-02-23 | 2026-02-28 | 3 |  | Cold | 
 el agua | water | 💧 | Noun | false | 2026-02-23 | 2026-02-28 | 2 |  | Cold | 
@@ -211,7 +211,6 @@ el azúcar | sugar | 🍬 | Noun | false | 2026-02-23 | 2026-02-28 | 2 |  | Cold
 el balcón | balcony |  | Noun | false | 2026-03-13 | 2026-03-16 | 3 |  | Cold | 
 el banco | bench |  | Noun | false | 2026-02-25 | 2026-11-14 | 12 | 0.0958 | Easy | 
 el baño | bathroom | 🚿 | Noun | false | 2026-03-13 | 2026-03-16 | 3 |  | Cold | 
-la cometa / el papalote / el barrilete | kite | 🪁 | Noun | false | 2026-11-01 | 2026-11-25 | 31 | 0.1089 | Easy | 
 el barrio | neighborhood |  | Noun | false | 2026-02-25 | 2026-03-01 | 4 |  | Cold | 
 el barro | mud |  | Noun | false | 2026-03-13 | 2026-11-19 | 22 | 0.1300 | Easy | 
 el baúl | trunk / chest (luggage) |  | Noun | false | 2026-05-28 | 2026-11-15 | 26 | 0.1006 | Easy | Large old-style travel trunk; different from maleta (suitcase).
@@ -228,6 +227,7 @@ el calabacín | zucchini |  | Noun | false | 2026-02-27 | 2026-11-26 | 56 | 0.10
 el calcetín | sock | 🧦 | Noun | false | 2026-03-01 | 2026-11-18 | 20 | 0.2316 | Easy | 
 el caldo | broth | 🍲 | Noun | false | 2026-02-28 | 2026-11-08 | 19 | 0.0343 | Easy | 
 el cambio | change |  | Noun | false | 2026-03-02 | 2026-03-12 | 4 |  | Cold | 
+el campo laboral | the job field / job market |  | Noun | false | 2026-11-28 | 2026-11-28 | 3 | 1.4000 | Core | 
 el carrito | cart | 🛒 | Noun | false | 2026-02-25 | 2026-11-19 | 22 | 0.0713 | Easy | 
 el cerro | hill (rugged) |  | Noun | false | 2026-11-09 | 2026-11-28 | 11 | 0.3565 | Core | 
 el champiñón | mushroom | 🍄 | Noun | false | 2026-02-27 | 2026-11-16 | 13 | 0.3746 | Easy | 
@@ -236,7 +236,7 @@ el clavo | nail |  | Noun | false | 2026-04-06 | 2026-11-26 | 15 | 0.0517 | Easy
 el cliente | client |  | Noun | false | 2026-03-13 | 2026-03-25 | 7 |  | Cold | 
 el coche | car | 🚗 | Noun | false | 2026-03-13 | 2026-03-15 | 2 |  | Cold | 
 el codo | elbow |  | Noun | false | 2026-03-08 | 2026-11-19 | 21 | 0.0721 | Easy | 
-el colchón | mattress |  | Noun | false | 2026-03-13 | 2026-11-27 | 53 | 0.2394 | Core | 
+el colchón | mattress |  | Noun | false | 2026-03-13 | 2026-11-28 | 54 | 0.1676 | Core | 
 el comedor | dining room | 🍽️ | Noun | false | 2026-03-13 | 2026-11-24 | 14 | 0.0240 | Easy | 
 el comensal | diner / dinner guest |  | Noun | false | 2026-11-01 | 2026-11-26 | 18 | 0.0999 | Easy | 
 el comportamiento | behavior |  | Noun | false | 2026-03-05 | 2026-11-20 | 19 | 0.0291 | Easy | 
@@ -315,6 +315,7 @@ el país | country |  | Noun | false | 2026-02-23 | 2026-02-28 | 2 |  | Cold |
 el pájaro | bird | 🐦 | Noun | false | 2026-03-13 | 2026-11-20 | 23 | 0.0246 | Easy | 
 el pan | bread | 🍞 | Noun | false | 2026-02-23 | 2026-02-28 | 2 |  | Cold | 
 el panteón | cemetery (Mexico) / family tomb |  | Noun | false | 2026-11-01 | 2026-11-28 | 18 | 0.1064 | Easy | 
+el parche | patch |  | Noun | false | 2026-11-28 | 2026-11-28 | 4 | 0.9800 | Core | covers a tire patch, a software patch and a bandage-style patch
 el parque | park |  | Noun | false | 2026-03-13 | 2026-03-14 | 1 |  | Cold | 
 el parque temático | theme park |  | Noun | false | 2026-11-01 | 2026-11-03 | 6 |  | Cold | 
 el parte | part |  | Noun | false | 2026-03-08 | 2026-03-15 | 2 |  | Cold | 
@@ -324,7 +325,7 @@ el patio | patio / yard |  | Noun | false | 2026-03-13 | 2026-03-15 | 3 |  | Col
 el peatón | pedestrian |  | Noun | false | 2026-03-13 | 2026-11-19 | 11 | 0.1638 | Easy | 
 el pecho | chest |  | Noun | false | 2026-03-08 | 2026-03-17 | 3 |  | Cold | 
 el pelo | hair | 💇 | Noun | false | 2026-03-08 | 2026-03-17 | 4 |  | Cold | 
-el peñón | large rock / rocky outcrop |  | Noun | false | 2026-11-09 | 2026-11-28 | 5 | 1.1330 | Core | 
+el peñón | large rock / rocky outcrop |  | Noun | false | 2026-11-09 | 2026-11-28 | 8 | 0.6826 | Core | 
 el pepino | cucumber | 🥒 | Noun | false | 2026-02-27 | 2026-11-16 | 18 | 0.1859 | Easy | 
 el perchero | coat rack |  | Noun | false | 2026-03-13 | 2026-11-15 | 13 | 0.1269 | Easy | 
 el perno | bolt (threaded, used with a nut) | 🔩 | Noun | false | 2026-04-06 | 2026-11-15 | 18 | 0.0611 | Easy | el perno = bolt; el tornillo = screw. Perno is larger, used with a nut (tuerca).
@@ -349,6 +350,7 @@ el recibidor | entryway |  | Noun | false | 2026-03-13 | 2026-11-28 | 18 | 0.050
 el récord personal | personal best / personal record |  | Noun | false | 2026-05-07 | 2026-06-05 | 3 | 0.0000 | Easy | 
 el reloj | watch | ⌚ | Noun | false | 2026-02-23 | 2026-03-17 | 8 |  | Cold | 
 el remanso | quiet backwater / peaceful haven |  | Noun | false | 2026-11-09 | 2026-11-19 | 13 | 0.1088 | Easy | 
+el rendimiento | performance / output / yield |  | Noun | false | 2026-11-28 | 2026-11-28 | 2 | 1.4000 | Core | used for sport, work and investments: bajo rendimiento = poor performance
 el restaurante | restaurant |  | Noun | false | 2026-02-23 | 2026-03-17 | 3 |  | Cold | 
 el resultado | result |  | Noun | false | 2026-03-02 | 2026-06-18 | 18 |  | Cold | 
 el retraso | delay | ⏰ | Noun | false | 2026-07-26 | 2026-11-19 | 7 | 0.0504 | Easy | 
@@ -402,6 +404,7 @@ el umbral | threshold / doorway |  | Noun | false | 2026-05-28 | 2026-11-15 | 17
 el uniforme | uniform | 👨‍✈️ | Noun | false | 2026-02-25 | 2026-03-12 | 8 |  | Cold | 
 el vaso | drinking glass | 🥛 | Noun | false | 2026-03-01 | 2026-03-13 | 4 |  | Cold | 
 el vecindario | neighbourhood | 🏘️ | Noun | false | 2026-07-26 | 2026-11-25 | 27 | 0.1004 | Easy | synonym of barrio; more formal.
+el vecino, la vecina | neighbour |  | Noun | false | 2026-11-28 | 2026-11-28 | 4 | 0.6860 | Core | 
 el velorio | wake (vigil over the body) |  | Noun | false | 2026-11-01 | 2026-11-19 | 27 | 0.0850 | Easy | 
 el vestidor | walk-in closet |  | Noun | false | 2026-03-13 | 2026-11-15 | 18 | 0.0808 | Easy | 
 el viento | wind |  | Noun | false | 2026-03-13 | 2026-05-09 | 8 |  | Cold | 
@@ -440,6 +443,7 @@ la cama | bed | 🛏️ | Noun | false | 2026-02-23 | 2026-02-28 | 2 |  | Cold |
 la camisa | shirt | 👕 | Noun | false | 2026-02-25 | 2026-03-04 | 5 |  | Cold | 
 la canela | cinnamon |  | Noun | false | 2026-02-27 | 2026-11-15 | 19 | 0.0139 | Easy | 
 la cara | face | 🙂 | Noun | false | 2026-03-08 | 2026-03-16 | 2 |  | Cold | 
+la carestía | high cost / scarcity |  | Noun | false | 2026-11-28 | 2026-11-28 | 3 | 2.0000 | Core | la carestía de la vida = high cost of living
 la carne | meat | 🥩 | Noun | false | 2026-02-23 | 2026-11-17 | 19 | 0.1082 | Easy | 
 la casa | house | 🏠 | Noun | false | 2026-02-23 | 2026-02-28 | 2 |  | Cold | 
 la cascada | waterfall |  | Noun | false | 2026-03-13 | 2026-11-17 | 14 | 0.1609 | Easy | 
@@ -454,6 +458,7 @@ la ciudad | city | 🏙️ | Noun | false | 2026-02-23 | 2026-02-28 | 2 |  | Col
 la cocina | kitchen | 🍳 | Noun | false | 2026-03-13 | 2026-03-25 | 9 |  | Cold | 
 la colina | hill |  | Noun | false | 2026-03-13 | 2026-11-15 | 36 | 0.0991 | Easy | 
 la combinación | combination |  | Noun | false | 2026-03-27 | 2026-04-17 | 3 |  | Cold | 
+la cometa / el papalote / el barrilete | kite | 🪁 | Noun | false | 2026-11-01 | 2026-11-25 | 31 | 0.1089 | Easy | 
 la cómoda | dresser |  | Noun | false | 2026-03-13 | 2026-11-20 | 13 | 0.0549 | Easy | 
 la computadora | computer | 💻 | Noun | false | 2026-02-23 | 2026-03-17 | 6 |  | Cold | 
 la confrontación | confrontation |  | Noun | false | 2026-03-27 | 2026-04-18 | 5 |  | Cold | 
@@ -530,6 +535,7 @@ la manta | blanket |  | Noun | false | 2026-03-13 | 2026-11-21 | 15 | 0.0391 | E
 la mantequilla | butter | 🧈 | Noun | false | 2026-02-26 | 2026-03-04 | 3 |  | Cold | 
 la manzana | apple | 🍎 | Noun | false | 2026-02-23 | 2026-11-15 | 16 | 0.0588 | Easy | 
 la maqueta | scale model / mock-up |  | Noun | false | 2026-06-06 | 2026-11-27 | 17 | 0.0599 | Easy | 
+la marea | tide | 🌊 | Noun | false | 2026-11-28 | 2026-11-28 | 4 | 0.6860 | Core | marea alta = high tide; marea baja = low tide
 la mariposa | butterfly | 🦋 | Noun | false | 2026-03-13 | 2026-11-24 | 14 | 0.0456 | Easy | 
 la masa | dough | 🥖 | Noun | false | 2026-02-28 | 2026-11-24 | 13 | 0.1375 | Easy | 
 la mentira | lie |  | Noun | false | 2026-03-13 | 2026-11-27 | 17 | 0.0211 | Easy | 
@@ -647,6 +653,7 @@ abrasador, o abrasadora | scorching |  | Adjective | false | 2026-11-01 | 2026-1
 aburrido, o aburrida | boring | 🥱 | Adjective | false | 2026-02-23 | 2026-11-28 | 17 | 0.0830 | Easy | 
 acerado, o acerada | sharp / steely / cutting |  | Adjective | false | 2026-06-06 | 2026-11-15 | 26 | 0.0876 | Easy | una mirada acerada = a steely/cutting look. Figurative; literal meaning = made of steel.
 adecuado, o adecuada | adequate / appropriate / suitable |  | Adjective | false | 2026-07-26 | 2026-11-15 | 12 | 0.0970 | Easy | 
+adulterado, o adulterada | adulterated / tampered with |  | Adjective | false | 2026-11-28 | 2026-11-28 | 4 | 0.6860 | Core | typically food or products: alimentos adulterados
 agotado, o agotada | exhausted / sold out |  | Adjective | false | 2026-07-26 | 2026-11-15 | 11 | 0.0787 | Easy | estoy agotado = I'm exhausted; está agotado = it's sold out (product).
 agradecido, o agradecida | grateful |  | Adjective | false | 2026-07-26 | 2026-11-24 | 41 | 0.1099 | Easy | te estoy muy agradecido = I'm very grateful to you.
 ahumado, o ahumada | smoked |  | Adjective | false | 2026-02-28 | 2026-11-17 | 16 | 0.3679 | Easy | 
@@ -690,6 +697,7 @@ destacable | notable / noteworthy |  | Adjective | false | 2026-11-09 | 2026-11-
 desvencijado, o desvencijada | rickety / falling apart |  | Adjective | false | 2026-11-01 | 2026-11-27 | 32 | 0.1054 | Easy | 
 diferente | different |  | Adjective | false | 2026-02-23 | 2026-02-28 | 4 |  | Cold | 
 difícil | difficult |  | Adjective | false | 2026-02-23 | 2026-03-02 | 2 |  | Cold | 
+disparatado, o disparatada | absurd / outlandish |  | Adjective | false | 2026-11-28 | 2026-11-28 | 4 | 2.0000 | Core | el disparate = nonsense; decir disparates = to talk nonsense
 dispuesto, o dispuesta | willing / ready |  | Adjective | false | 2026-07-26 | 2026-11-27 | 34 | 0.1281 | Easy | estoy dispuesto a ayudar = I'm willing to help.
 dulce | sweet | 🍯 | Adjective | false | 2026-02-26 | 2026-03-03 | 5 |  | Cold | 
 emocionado, o emocionada | excited |  | Adjective | false | 2026-02-25 | 2026-11-28 | 13 | 0.0908 | Easy | 
@@ -703,6 +711,7 @@ especial | special |  | Adjective | false | 2026-03-05 | 2026-03-11 | 3 |  | Col
 estofado, o estofada | stewed / braised | 🍲 | Adjective | false | 2026-02-26 | 2026-11-23 | 23 | 0.0240 | Easy | 
 estropeado, o estropeada | broken / damaged / out of order |  | Adjective | false | 2026-06-06 | 2026-11-15 | 29 | 0.0836 | Easy | e.g. El reloj no está estropeado = The clock isn't broken.
 eufórico, o eufórica | euphoric / elated |  | Adjective | false | 2026-05-28 | 2026-11-21 | 10 | 0.0577 | Easy | 
+exagerado, o exagerada | exaggerated / over the top |  | Adjective | false | 2026-11-28 | 2026-11-28 | 4 | 0.6860 | Core | ¡Qué exagerado! also says someone overreacts
 extra | extra / spare |  | Adjective | false | 2026-02-25 | 2026-03-04 | 3 |  | Cold | 
 fácil | easy |  | Adjective | false | 2026-02-23 | 2026-02-28 | 3 |  | Cold | 
 feliz | happy |  | Adjective | false | 2026-02-23 | 2026-02-28 | 3 |  | Cold | 
@@ -777,6 +786,7 @@ tendido, o tendida | lying down / stretched out |  | Adjective | false | 2026-06
 tierno, o tierna | tender |  | Adjective | false | 2026-02-26 | 2026-11-20 | 43 | 0.0416 | Easy | 
 triste | sad |  | Adjective | false | 2026-02-23 | 2026-02-28 | 3 |  | Cold | 
 tristón, o tristona | gloomy / a bit sad |  | Adjective | false | 2026-11-01 | 2026-11-28 | 11 | 0.0703 | Easy | 
+trucado, o trucada | rigged / doctored / fixed |  | Adjective | false | 2026-11-28 | 2026-11-28 | 4 | 1.1060 | Core | un partido trucado = a fixed match; fotos trucadas = doctored photos
 ubicado, o ubicada | located / situated |  | Adjective | false | 2026-11-09 | 2026-11-22 | 10 | 0.0807 | Easy | 
 útil | useful |  | Adjective | false | 2026-07-26 | 2026-11-28 | 10 | 0.0807 | Easy | same form for masculine and feminine.
 vacío, o vacía | empty |  | Adjective | false | 2026-02-23 | 2026-03-23 | 12 |  | Cold | 
@@ -821,7 +831,7 @@ arrodillarse | to kneel down |  | Verb | false | 2026-06-06 | 2026-11-27 | 21 | 
 asignar | to assign |  | Verb | false | 2026-03-22 | 2026-11-14 | 10 | 0.0343 | Easy | 
 atender | to attend / assist | 🧑 | Verb | false | 2026-02-28 | 2026-11-21 | 24 | 0.1021 | Easy | 
 atender | to attend to / to serve |  | Verb | false | 2026-07-26 | 2026-11-15 | 10 | 0.0807 | Easy | ¿le están atendiendo? = are you being served?
-atiborrarse (de) | to stuff oneself (with) |  | Verb | false | 2026-11-01 | 2026-11-28 | 17 | 0.3969 | Core | 
+atiborrarse (de) | to stuff oneself (with) |  | Verb | false | 2026-11-01 | 2026-11-28 | 19 | 0.4045 | Core | 
 atravesar | to go through / to cross |  | Verb | false | 2026-03-22 | 2026-11-17 | 9 | 0.1235 | Easy | 
 atreverse a | to dare to |  | Verb | false | 2026-07-26 | 2026-11-18 | 27 | 0.0639 | Easy | no me atrevo = I don't dare; ¿te atreves? = do you dare?
 aumentar | to increase |  | Verb | false | 2026-03-26 | 2026-11-20 | 11 | 0.0978 | Easy | 
@@ -840,6 +850,7 @@ buscar | to look for |  | Verb | false | 2026-02-23 | 2026-11-17 | 11 | 0.2823 |
 caber | to fit |  | Verb | false | 2026-03-26 | 2026-11-27 | 9 | 0.0124 | Easy | 
 caer | to fall |  | Verb | false | 2026-03-13 | 2026-06-05 | 7 | 0.0000 | Easy | 
 calentar | to heat | 🔥 | Verb | false | 2026-02-28 | 2026-11-21 | 23 | 0.0120 | Easy | 
+calificar | to rate / to grade / to qualify as |  | Verb | false | 2026-11-28 | 1970-01-01 | 0 |  | Hard | calificar para = to qualify for (Latin America; in Spain, clasificarse)
 callar | to be quiet |  | Verb | false | 2026-03-13 | 2026-11-27 | 12 | 0.0280 | Easy | 
 cambiar | to change |  | Verb | false | 2026-02-23 | 2026-03-04 | 6 |  | Cold | 
 caminar | to walk | 🚶 | Verb | false | 2026-02-28 | 2026-03-03 | 1 |  | Cold | 
@@ -900,6 +911,7 @@ desvanecerse | to vanish / to fade away |  | Verb | false | 2026-06-06 | 2026-11
 detener | to stop / detain | ✋ | Verb | false | 2026-02-28 | 2026-03-24 | 13 |  | Cold | 
 devolver | to return (an item) |  | Verb | false | 2026-02-26 | 2026-11-17 | 18 | 0.0695 | Easy | 
 dibujar | to draw |  | Verb | false | 2026-03-26 | 2026-06-05 | 3 | 0.0000 | Easy | 
+discernir | to discern / to tell apart |  | Verb | false | 2026-11-28 | 2026-11-28 | 2 | 1.4000 | Core | stem-changing like entender: discierno
 discutir | to discuss / argue | 💬 | Verb | false | 2026-02-28 | 2026-11-15 | 18 | 0.1765 | Easy | 
 disfrutar | to enjoy | 😊 | Verb | false | 2026-02-26 | 2026-03-22 | 11 |  | Cold | 
 distraerse | to get distracted |  | Verb | false | 2026-05-31 | 2026-11-28 | 10 | 0.0404 | Easy | 
@@ -1005,6 +1017,7 @@ preparar | to prepare |  | Verb | false | 2026-02-25 | 2026-03-04 | 4 |  | Cold 
 presentar | to present |  | Verb | false | 2026-03-26 | 2026-04-23 | 5 |  | Cold | 
 probar | to try (test) |  | Verb | false | 2026-03-13 | 2026-11-16 | 8 | 0.3916 | Easy | 
 procurar | to try / make an effort to |  | Verb | false | 2026-05-31 | 2026-11-26 | 25 | 0.1043 | Easy | 
+promulgar | to enact / to promulgate (a law) |  | Verb | false | 2026-11-28 | 2026-11-28 | 1 | 2.0000 | Core | 
 proporcionar | to provide / to supply |  | Verb | false | 2026-11-09 | 2026-11-26 | 14 | 0.0965 | Easy | 
 quedarse | to stay |  | Verb | false | 2026-02-23 | 2026-11-15 | 16 | 0.1005 | Easy | 
 quejarse de | to complain about |  | Verb | false | 2026-07-26 | 2026-11-15 | 9 | 0.0823 | Easy | 
@@ -1557,7 +1570,7 @@ dar un empujoncito (a alguien) | to give (someone) a little nudge |  | Conversat
 tener un segundo aire | to get a second wind / a new lease on life |  | Conversational | false | 2026-11-09 | 2026-11-26 | 14 | 0.0396 | Easy | 
 merecer la pena | to be worth it, to merit it |  | Conversational | false | 2026-11-09 | 2026-11-19 | 7 | 0.1176 | Easy | 
 darse un chapuzón | to take a quick dip |  | Conversational | false | 2026-11-09 | 2026-11-18 | 11 | 0.1153 | Easy | 
-¿Qué quieres ser de grande? (En España: de mejor) | What do you want to be when you grow up? |  | Conversational | false | 2026-11-09 | 2026-11-28 | 4 | 0.7900 | Core | 
+¿Qué quieres ser de grande? (En España: de mejor) | What do you want to be when you grow up? |  | Conversational | false | 2026-11-09 | 2026-11-28 | 6 | 0.5971 | Core | 
 la más sonada | the most talked-about (one) |  | Conversational | false | 2026-11-09 | 2026-11-23 | 7 | 0.1176 | Easy | 
 Lo que pienso es que… | What I think is that… |  | Conversational | false | 2026-11-12 | 2026-11-21 | 10 | 0.0908 | Easy | 
 Me da la impresión de que… | It gives me the impression that… |  | Conversational | false | 2026-11-12 | 2026-11-25 | 17 | 0.1042 | Easy | 
@@ -1579,4 +1592,6 @@ Mañana, si todo va bien, voy a… | Tomorrow, if all goes well, I'm going to…
 A ver si mañana puedo… | Let's see if I can… tomorrow |  | Conversational | false | 2026-11-12 | 2026-11-23 | 10 | 0.1153 | Easy | 
 Mañana tengo un día bastante cargado. | Tomorrow I've got a pretty packed day. |  | Conversational | false | 2026-11-12 | 2026-11-24 | 11 | 0.1271 | Easy | 
 Todavía no sé qué voy a hacer mañana. | I still don't know what I'm going to do tomorrow. |  | Conversational | false | 2026-11-12 | 2026-11-22 | 8 | 0.1529 | Easy | 
+Cuando los niños eran pequeños… | When the kids were little… |  | Conversational | false | 2026-11-28 | 2026-11-28 | 1 | 2.0000 | Core | imperfect for describing a past period
+
 
