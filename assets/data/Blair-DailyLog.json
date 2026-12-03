@@ -1503,7 +1503,420 @@
       "name": "Vocabulary",
       "language": "Spanish",
       "direction": "recall",
-      "count": 21
+      "count": 44
+    },
+    {
+      "date": "2026-10-29",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 301
+    },
+    {
+      "date": "2026-10-29",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 11
+    },
+    {
+      "date": "2026-10-30",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 205
+    },
+    {
+      "date": "2026-10-31",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 156
+    },
+    {
+      "date": "2026-11-01",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 313
+    },
+    {
+      "date": "2026-11-01",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 26
+    },
+    {
+      "date": "2026-11-02",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 315
+    },
+    {
+      "date": "2026-11-02",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 2
+    },
+    {
+      "date": "2026-11-03",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 185
+    },
+    {
+      "date": "2026-11-04",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 163
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 201
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 20
+    },
+    {
+      "date": "2026-11-06",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 194
+    },
+    {
+      "date": "2026-11-07",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 100
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 52
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 144
+    },
+    {
+      "date": "2026-11-09",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 181
+    },
+    {
+      "date": "2026-11-10",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 110
+    },
+    {
+      "date": "2026-11-10",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 51
+    },
+    {
+      "date": "2026-11-11",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 124
+    },
+    {
+      "date": "2026-11-12",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 162
+    },
+    {
+      "date": "2026-11-13",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 192
+    },
+    {
+      "date": "2026-11-14",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 101
+    },
+    {
+      "date": "2026-11-15",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 255
+    },
+    {
+      "date": "2026-11-16",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 158
+    },
+    {
+      "date": "2026-11-16",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 73
+    },
+    {
+      "date": "2026-11-17",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 105
+    },
+    {
+      "date": "2026-11-17",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 12
+    },
+    {
+      "date": "2026-11-18",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 184
+    },
+    {
+      "date": "2026-11-18",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 25
+    },
+    {
+      "date": "2026-11-19",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 153
+    },
+    {
+      "date": "2026-11-19",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 50
+    },
+    {
+      "date": "2026-11-20",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 201
+    },
+    {
+      "date": "2026-11-20",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 24
+    },
+    {
+      "date": "2026-11-21",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 196
+    },
+    {
+      "date": "2026-11-22",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 107
+    },
+    {
+      "date": "2026-11-22",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 37
+    },
+    {
+      "date": "2026-11-23",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 50
+    },
+    {
+      "date": "2026-11-23",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 88
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 140
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 61
+    },
+    {
+      "date": "2026-11-25",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 153
+    },
+    {
+      "date": "2026-11-25",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 51
+    },
+    {
+      "date": "2026-11-26",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 147
+    },
+    {
+      "date": "2026-11-26",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 59
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 151
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 51
+    },
+    {
+      "date": "2026-11-28",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 153
+    },
+    {
+      "date": "2026-11-28",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 50
+    },
+    {
+      "date": "2026-11-29",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 147
+    },
+    {
+      "date": "2026-11-29",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 54
+    },
+    {
+      "date": "2026-11-30",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 101
+    },
+    {
+      "date": "2026-11-30",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 105
+    },
+    {
+      "date": "2026-12-01",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 151
+    },
+    {
+      "date": "2026-12-01",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 51
+    },
+    {
+      "date": "2026-12-02",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 103
+    },
+    {
+      "date": "2026-12-02",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 102
+    },
+    {
+      "date": "2026-12-03",
+      "name": "Vocabulary",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 100
+    },
+    {
+      "date": "2026-12-03",
+      "name": "Verbs",
+      "language": "Spanish",
+      "direction": "recall",
+      "count": 51
     }
   ],
   "other": [
@@ -4089,6 +4502,10 @@
         {
           "duration": "00:18:00",
           "activity": "https://m.youtube.com/watch?v=0wS3NYZn8u8&ra=m"
+        },
+        {
+          "duration": "00:30:00",
+          "activity": "Hablé con Claude"
         }
       ]
     },
@@ -4099,6 +4516,610 @@
         {
           "duration": "00:29:00",
           "activity": "https://podcasts.apple.com/ca/podcast/espa%C3%B1olistos-learn-spanish-with-fun-conversations/id1166015603?i=1000793009199"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:30:00",
+          "activity": "Hablé con Claude"
+        },
+        {
+          "duration": "00:45:00",
+          "activity": "Lección con María"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-31",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:06:00",
+          "activity": "https://m.youtube.com/watch?v=z074SRnf2lY&ra=m"
+        },
+        {
+          "duration": "00:22:00",
+          "activity": "https://m.youtube.com/watch?v=HyU37axKUwg&ra=m"
+        },
+        {
+          "duration": "00:27:00",
+          "activity": "https://m.youtube.com/watch?v=4EPi3R9N3gs&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:22:00",
+          "activity": "https://m.youtube.com/watch?v=HBPZfoB74PI&pp=0gcJCTYMAYcqIYzv&ra=m"
+        },
+        {
+          "duration": "00:35:00",
+          "activity": "https://m.youtube.com/watch?v=QXW-mBdclyg&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:02:00",
+          "activity": "https://m.youtube.com/watch?v=76J6qipsI_k&ra=m"
+        },
+        {
+          "duration": "00:34:00",
+          "activity": "https://m.youtube.com/watch?v=uP2IOKBkANg&pp=ygUdZHJlYW1pbmcgc3BhbmlzaCBpbnRlcm1lZGlhdGU%3D&ra=m"
+        },
+        {
+          "duration": "00:18:00",
+          "activity": "https://m.youtube.com/watch?v=lNI01gS1iYU&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:12:00",
+          "activity": "https://m.youtube.com/watch?v=RjrZWDD7d84&ra=m"
+        },
+        {
+          "duration": "00:58:00",
+          "activity": "https://m.youtube.com/watch?v=VvESdnK5WbE&ra=m"
+        },
+        {
+          "duration": "00:08:00",
+          "activity": "https://m.youtube.com/watch?v=gYAEo1yQc7I&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=0AmuMSSv86c&ra=m"
+        },
+        {
+          "duration": "00:21:00",
+          "activity": "https://m.youtube.com/watch?v=B_J_mYeiYGA&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:45:00",
+          "activity": "Lección con María "
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:20:00",
+          "activity": "https://m.youtube.com/watch?v=pItCi_btSQ0&ra=m"
+        },
+        {
+          "duration": "00:15:00",
+          "activity": "https://m.youtube.com/watch?v=_dqIPFfkKks&pp=0gcJCVMCo7VqN5tD&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:16:00",
+          "activity": "https://m.youtube.com/watch?v=mlL95J1QA2E&ra=m"
+        },
+        {
+          "duration": "00:15:00",
+          "activity": "https://m.youtube.com/watch?v=-kMJMqHp-CA&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:08:00",
+          "activity": "https://m.youtube.com/watch?v=3cXOb-l0aac&ra=m"
+        },
+        {
+          "duration": "00:22:00",
+          "activity": "https://m.youtube.com/watch?v=epBEdPaLZQk&ra=m"
+        },
+        {
+          "duration": "00:27:00",
+          "activity": "https://m.youtube.com/watch?v=ngJQhoaKZrg&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:13:00",
+          "activity": "https://m.youtube.com/watch?v=CqCVx7GhURI&ra=m"
+        },
+        {
+          "duration": "00:30:00",
+          "activity": "https://m.youtube.com/watch?v=EudlfJuqAvQ&pp=0gcJCVgCo7VqN5tD&ra=m"
+        },
+        {
+          "duration": "00:19:00",
+          "activity": "https://m.youtube.com/watch?v=hCpLESrTpFk&pp=0gcJCVgCo7VqN5tD&ra=m"
+        },
+        {
+          "duration": "00:30:00",
+          "activity": "Leyendo"
+        },
+        {
+          "duration": "00:10:00",
+          "activity": "https://m.youtube.com/watch?v=Q9TH2qTwzK0&pp=ugUEEgJlcw%3D%3D&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:10:00",
+          "activity": "https://m.youtube.com/watch?v=vILQ_kYTViU&pp=ygUPY25uIGVuIGVzcGHDsW9s0gcJCUEMAYcqIYzv&ra=m"
+        },
+        {
+          "duration": "00:36:00",
+          "activity": "https://m.youtube.com/watch?v=j47oPgdLcJk&ra=m"
+        },
+        {
+          "duration": "00:30:00",
+          "activity": "Leyendo"
+        },
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=RFTahoSe2SY&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:27:00",
+          "activity": "https://m.youtube.com/watch?v=tJefHlv8VR0&ra=m"
+        },
+        {
+          "duration": "00:27:00",
+          "activity": "https://m.youtube.com/watch?v=F5Fc0pjywdY&ra=m"
+        },
+        {
+          "duration": "00:09:00",
+          "activity": "https://m.youtube.com/watch?v=U2lWFRFwZLE&pp=ugUHEgVlcy1FUw%3D%3D&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:21:00",
+          "activity": "https://m.youtube.com/watch?v=ArNLvtcjf30&ra=m"
+        },
+        {
+          "duration": "00:12:00",
+          "activity": "https://m.youtube.com/watch?v=gFs8NB6Zo1w&ra=m"
+        },
+        {
+          "duration": "00:30:00",
+          "activity": "Leyendo"
+        },
+        {
+          "duration": "00:45:00",
+          "activity": "Lección con María "
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:15:00",
+          "activity": "https://m.youtube.com/watch?v=yh_MmXOtVcU&pp=0gcJCUoMAYcqIYzv&ra=m"
+        },
+        {
+          "duration": "00:24:00",
+          "activity": "https://m.youtube.com/watch?v=qUZGhh750B0&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:13:00",
+          "activity": "https://m.youtube.com/watch?v=Zdrzvlh1xEM&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=R9xpv5XHoyI&ra=m"
+        },
+        {
+          "duration": "00:25:00",
+          "activity": "https://m.youtube.com/watch?v=1DDXLZSADAc&ra=m"
+        },
+        {
+          "duration": "00:24:00",
+          "activity": "https://m.youtube.com/watch?v=eKodfDb5zIo&pp=0gcJCVgCo7VqN5tD&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:20:00",
+          "activity": "https://m.youtube.com/watch?v=R8WXobkIBoY&ra=m"
+        },
+        {
+          "duration": "00:20:00",
+          "activity": "https://m.youtube.com/watch?v=ss6xI3ZbZV8&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:30:00",
+          "activity": "https://m.youtube.com/watch?v=r6KEBcK5iZ0&pp=ugUEEgJlcw%3D%3D&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:15:00",
+          "activity": "https://m.youtube.com/watch?v=NRY4kcewnlA&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:30:00",
+          "activity": "https://m.youtube.com/watch?v=x0hmYF8XJHQ&pp=ugUHEgVlcy1FUw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:14:00",
+          "activity": "https://m.youtube.com/watch?v=I-TLxKRgQJU&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:13:00",
+          "activity": "https://m.youtube.com/watch?v=OtfNYYKTkT8&pp=0gcJCcgHAYcqIYzv&ra=m"
+        },
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=_PW2KctHi20&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:20:00",
+          "activity": "https://m.youtube.com/watch?v=K0Yh7ZE8dRw&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=cURWD-VXnRA&ra=m"
+        },
+        {
+          "duration": "00:10:00",
+          "activity": "https://m.youtube.com/watch?v=IRRWFgg-HeE&pp=0gcJCcgHAYcqIYzv&ra=m"
+        },
+        {
+          "duration": "00:45:00",
+          "activity": "Lección con María "
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=r_SrfmSzFno&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:13:00",
+          "activity": "https://m.youtube.com/watch?v=EuWc4Q2OBts&ra=m"
+        },
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=96wIuHt1Qh0&ra=m"
+        },
+        {
+          "duration": "00:14:00",
+          "activity": "https://m.youtube.com/watch?v=6xYuTep9nRk&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:51:00",
+          "activity": "https://m.youtube.com/watch?v=mnoBkep7XEw&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:28:00",
+          "activity": "https://m.youtube.com/watch?v=d9YIRSwuU-c&pp=0gcJCWACo7VqN5tD&ra=m"
+        },
+        {
+          "duration": "00:16:00",
+          "activity": "https://m.youtube.com/watch?v=gc4V3axBKJk&pp=ygUURWFwYW5vbCBwYXNhciBicmVuZGE%3D&ra=m"
+        },
+        {
+          "duration": "00:15:00",
+          "activity": "https://m.youtube.com/watch?v=PN19NSWBaC8&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:26:00",
+          "activity": "https://m.youtube.com/watch?v=e7X7vEwojQU&pp=0gcJCWACo7VqN5tD&ra=m"
+        },
+        {
+          "duration": "00:12:00",
+          "activity": "https://m.youtube.com/watch?v=sxtW9mdnYW8&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:12:00",
+          "activity": "https://m.youtube.com/watch?v=sxtW9mdnYW8&pp=ugUEEgJlcw%3D%3D&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:19:00",
+          "activity": "https://m.youtube.com/watch?v=HDDhZZClyoY&ra=m"
+        },
+        {
+          "duration": "00:11:00",
+          "activity": "https://m.youtube.com/watch?v=-dmHIDGbWss&ra=m"
+        },
+        {
+          "duration": "00:21:00",
+          "activity": "https://m.youtube.com/watch?v=kHFf438TKZM&pp=0gcJCWACo7VqN5tD&ra=m"
+        },
+        {
+          "duration": "00:20:00",
+          "activity": "X-men Origins"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:16:00",
+          "activity": "https://m.youtube.com/watch?v=VXu0evHMVNI&ra=m"
+        },
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=n-5n8fJ-KBE&ra=m"
+        },
+        {
+          "duration": "00:26:00",
+          "activity": "https://m.youtube.com/watch?v=naE0LK5KYsM&ra=m"
+        },
+        {
+          "duration": "00:45:00",
+          "activity": "Lección "
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:29:00",
+          "activity": "https://m.youtube.com/watch?v=XHJKeVcLKj8&ra=m"
+        },
+        {
+          "duration": "00:26:00",
+          "activity": "https://m.youtube.com/watch?v=71u2J5m0d7A&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:19:00",
+          "activity": "https://m.youtube.com/watch?v=QMG-WuVZa0g&pp=ugUEEgJlcw%3D%3D&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:19:00",
+          "activity": "https://m.youtube.com/watch?v=EhcEmPmbQdY&ra=m"
+        },
+        {
+          "duration": "00:29:00",
+          "activity": "https://m.youtube.com/watch?v=niqySG7Gqdg&pp=ugUEEgJlcw%3D%3D&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:25:00",
+          "activity": "https://m.youtube.com/watch?v=WBYsC-9TE4k&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:27:00",
+          "activity": "https://m.youtube.com/watch?v=OznefbJziu4&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:30:00",
+          "activity": "Leyendo"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:24:00",
+          "activity": "https://m.youtube.com/watch?v=Sbp4w7sv_zQ&ra=m"
+        },
+        {
+          "duration": "00:32:00",
+          "activity": "https://m.youtube.com/watch?v=wOUQHAt9_Sc&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:12:00",
+          "activity": "https://m.youtube.com/watch?v=Jol1OaMFO-g&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:13:00",
+          "activity": "https://m.youtube.com/watch?v=AwnZo2od_lU&ra=m"
+        },
+        {
+          "duration": "00:15:00",
+          "activity": "https://m.youtube.com/watch?v=sztnIsuvYTk&ra=m"
+        },
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=zmGyR7oM2vI&pp=ugUHEgVlcy1FUw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:27:00",
+          "activity": "https://m.youtube.com/watch?v=u04c3yWZNSU&pp=ugUHEgVlcy1FUw%3D%3D&ra=m"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:17:00",
+          "activity": "https://m.youtube.com/watch?v=schIL0OAXu4&ra=m"
+        },
+        {
+          "duration": "00:09:00",
+          "activity": "https://m.youtube.com/watch?v=yKkt20VtHa4&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:14:00",
+          "activity": "https://m.youtube.com/watch?v=J8YzQjxZaT8&ra=m"
+        },
+        {
+          "duration": "00:09:00",
+          "activity": "https://m.youtube.com/watch?v=1QKaboxatuA&ra=m"
+        },
+        {
+          "duration": "00:09:00",
+          "activity": "https://m.youtube.com/watch?v=_mA1Gc44SQA&ra=m"
+        },
+        {
+          "duration": "00:15:00",
+          "activity": "Leyendo en voz alto"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:20:00",
+          "activity": "https://m.youtube.com/watch?v=LSxn9PwpgFo&pp=ugUEEgJlcw%3D%3D&ra=m"
+        },
+        {
+          "duration": "00:45:00",
+          "activity": "Lección con María "
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "language": "Spanish",
+      "items": [
+        {
+          "duration": "00:10:00",
+          "activity": "https://m.youtube.com/watch?v=0VKPF8XZiwc&pp=ugUEEgJlcw%3D%3D&ra=m"
         }
       ]
     }
