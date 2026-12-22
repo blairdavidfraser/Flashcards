@@ -37,6 +37,9 @@ export class Gameplay {
     get onlyFavourites() { return this.game.configuration.onlyFavourites; }
     set onlyFavourites(v) { this.game.configuration.onlyFavourites = v; }
 
+    get conversationMode() { return this.game.conversationMode; }
+    set conversationMode(v) { this.game.conversationMode = v; }
+
     get cards() { return this.game.dataset.filter(item => item instanceof Card); }
 
     get state() { return this.game.state; }

@@ -20,6 +20,7 @@ gameplay.direction = "recall";
 function selectGame(name, language) {
     gameplay.name = name;
     gameplay.language = language;
+    gameplay.conversationMode = (name === 'Conversations');
 
     document.getElementById("gameMenu").classList.add("hidden")
     document.getElementById("configurationMenu").classList.remove("hidden");

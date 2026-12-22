@@ -10,6 +10,8 @@ export class Game {
     #enabled = null;
     #recent = [];
     #rank = 'normal';
+    #conversationMode = false;
+    #conversationQueue = [];
 
     get dataset() { return this.#dataset; }
     set dataset(items) {
@@ -21,9 +23,13 @@ export class Game {
     get rank() { return this.#rank; }
     set rank(v) { this.#rank = v; this.#enabled = null; }
 
+    get conversationMode() { return this.#conversationMode; }
+    set conversationMode(v) { this.#conversationMode = v; this.#enabled = null; this.#conversationQueue = []; }
+
     removeEnabled(card) {
         if (this.#enabled) this.#enabled = this.#enabled.filter(c => c !== card);
         this.#recent = this.#recent.filter(c => c !== card);
+        if (this.#conversationMode) this.#conversationQueue = this.#conversationQueue.filter(c => c !== card);
     }
 
     constructor(name = null, language = null, logger = null) {
@@ -135,6 +141,10 @@ export class Game {
     }
 
     #pickCard() {
+        if (this.#conversationMode) {
+            if (this.#conversationQueue.length === 0) this.#nextConversation();
+            return this.#conversationQueue.length > 0 ? this.#conversationQueue.shift() : null;
+        }
         if (this.#enabled == null)
             this.#initialize();
         const card = this.#weightedRandom(this.#filterRecent(this.#enabled, this.#recent));
@@ -146,6 +156,58 @@ export class Game {
         }
 
         return card;
+    }
+
+    #getCategories() {
+        const now = Date.now();
+        const map = new Map();
+        for (const c of this.#deck) {
+            if (c.added > now) continue;
+            if (this.configuration.onlyFavourites && !c.favourite) continue;
+            const cat = c.category || 'Uncategorized';
+            if (!map.has(cat)) map.set(cat, []);
+            map.get(cat).push(c);
+        }
+        return map;
+    }
+
+    #conversationMatchesRank(activeCards, rank) {
+        switch (rank) {
+            case 'review': return activeCards.every(c => c.isEasy());
+            case 'all':    return true;
+            default:       return !activeCards.every(c => c.isEasy());
+        }
+    }
+
+    #nextConversation() {
+        const catMap = this.#getCategories();
+        const eligible = [];
+        for (const [cat, cards] of catMap) {
+            if (this.configuration.categories.size > 0 && !this.configuration.categories.has(cat)) continue;
+            const active = cards.filter(c => !c.isCold());
+            if (active.length === 0) continue;
+            if (this.#conversationMatchesRank(active, this.#rank)) eligible.push({ cat, cards: active });
+        }
+        if (eligible.length === 0) return;
+        const chosen = eligible[Math.floor(Math.random() * eligible.length)];
+        this.#conversationQueue = [...chosen.cards];
+        this.logger?.log(`Game.#nextConversation: picked '${chosen.cat}', ${chosen.cards.length} cards.`);
+    }
+
+    #conversationRankCounts() {
+        const catMap = this.#getCategories();
+        const counts = { review: 0, normal: 0, hard: 0, new: 0, all: 0, cold: 0 };
+        for (const [cat, cards] of catMap) {
+            if (this.configuration.categories.size > 0 && !this.configuration.categories.has(cat)) continue;
+            const active = cards.filter(c => !c.isCold());
+            if (active.length === 0) { counts.cold++; continue; }
+            counts.all++;
+            if (active.every(c => c.isEasy()))  counts.review++;
+            if (!active.every(c => c.isEasy())) counts.normal++;
+            if (active.some(c => c.isNew()))    counts.new++;
+            if (active.every(c => !c.isEasy())) counts.hard++;
+        }
+        return counts;
     }
 
     #filterRecent(cards, recent) {
@@ -168,6 +230,7 @@ export class Game {
     }
 
     rankCounts() {
+        if (this.#conversationMode) return this.#conversationRankCounts();
         const now = Date.now();
         let base = this.#deck.filter(c => c.added <= now);
         base = this.#filterByCategory(base, this.configuration.categories);
