@@ -63,4 +63,99 @@
 # Example new row:
 # hola | hello |  | Conversational | false | 2026-05-11 | 1970-01-01 | 0 | | Hard |
 #
-# Content :: Spanish Topics study
+# Content :: Spanish Conversations study
+
+# En el restaurante
+¡Buenas! ¿Mesa para cuántos? | Hi there! A table for how many? |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Para dos. ¿Tenéis alguna mesa en la terraza? | For two. Do you have a table on the terrace? |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, ahí tienes una libre, al lado del naranjo. | Yes, there's a free one there, next to the orange tree. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Perfecto, gracias. ¿Me pones una caña mientras miramos la carta? | Perfect, thanks. Could I get a small beer while we look at the menu? |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Marchando. ¿Os cuento los platos del día? | Coming right up. Shall I tell you today's specials? |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, por favor. ¿Qué me recomiendas? Es mi primera vez aquí. | Yes, please. What do you recommend? It's my first time here. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Pues el salmorejo está buenísimo, y las croquetas las hacemos nosotros. | Well, the salmorejo is really good, and we make the croquettes ourselves. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¿Y qué es lo típico de la zona? Quiero probar algo local. | And what's typical of the area? I want to try something local. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Aquí se pide mucho el rabo de toro. Es un clásico de Sevilla. | Oxtail is ordered a lot here. It's a Seville classic. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Pues rabo de toro y unas croquetas para compartir. | Then oxtail and some croquettes to share. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Muy bien. ¿Y tú de dónde eres? Hablas muy bien, pero no eres de aquí, ¿verdad? | Great. And where are you from? You speak very well, but you're not from here, right? |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+No, soy de Canadá, de Toronto. Estoy aquí unos días por el remo. | No, I'm from Canada, from Toronto. I'm here for a few days for rowing. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¡Anda, qué bien! ¿Y cuánto tiempo te quedas en Sevilla? | Wow, nice! And how long are you staying in Seville? |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Una semana. Y luego nos vamos a Barcelona. | A week. And then we're going to Barcelona. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Barcelona está genial, pero ya verás que aquí se come mejor. | Barcelona is great, but you'll see the food is better here. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Eso me han dicho. ¿Algún sitio que no me pueda perder? | That's what I've been told. Is there anywhere I shouldn't miss? |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Date una vuelta por Triana, y cena tarde: aquí nadie cena antes de las nueve. | Take a walk around Triana, and have dinner late: nobody here eats dinner before nine. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Apuntado. Cuando puedas, ¿nos traes la cuenta? Todo estaba buenísimo. | Noted. When you can, could you bring us the bill? Everything was delicious. |  | En el restaurante | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+
+# En el club de remo
+Perdona, ¿sabes dónde se dejan los remos? Es mi primer día. | Excuse me, do you know where the oars are left? It's my first day. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, en el cobertizo de allí. ¿Vienes de otro club? | Yes, in the shed over there. Are you from another club? |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, remo en Toronto. He venido a un campamento de entrenamiento. | Yes, I row in Toronto. I came for a training camp. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¡Qué bien! ¿Remas en single o en barcos de equipo? | Great! Do you row in a single or in team boats? |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Un poco de todo, pero sobre todo en doble scull y en cuatro sin timonel. | A bit of everything, but mostly in double sculls and coxless fours. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Nosotros salimos todos los días a las siete, antes de que haga calor. | We go out every day at seven, before it gets hot. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¿Cómo está el río hoy? ¿Hay mucha corriente? | How's the river today? Is there much current? |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Hoy está tranquilo, pero cuando llueve baja con mucha fuerza. | Today it's calm, but when it rains it comes down hard. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¿Y el viento? En Toronto a veces nos arruina la salida. | And the wind? In Toronto it sometimes ruins our outing. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Por la mañana casi nunca hay. Por la tarde ya es otra historia. | In the morning there's almost never any. In the afternoon it's another story. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¿Te importa si salgo detrás de vosotros? No conozco bien el recorrido. | Do you mind if I go out behind you? I don't know the course well. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Para nada. Te enseño dónde está el punto de giro. | Not at all. I'll show you where the turning point is. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Muchas gracias. Por cierto, me llamo Blair. | Thanks a lot. By the way, I'm Blair. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Encantado, yo soy Javier. ¿Y cuánto llevas remando? | Nice to meet you, I'm Javier. And how long have you been rowing? |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Llevo varios años remando, pero sigo aprendiendo. ¿Y tú? | I've been rowing for several years, but I'm still learning. And you? |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Yo desde pequeño. Mi padre ya remaba en este club. | Me, since I was little. My father already rowed at this club. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Qué bonito. Oye, después de remar, ¿hay algún sitio cerca para desayunar? | How nice. Hey, after rowing, is there somewhere nearby for breakfast? |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, hay un bar aquí al lado. Si quieres, te acompaño. | Yes, there's a bar next door. If you like, I'll go with you. |  | En el club de remo | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+
+# En la barra del bar
+Perdona, ¿qué es eso que estás tomando? Tiene una pinta buenísima. | Excuse me, what's that you're having? It looks great. |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Es una tortilla de patatas con pimientos. ¿Has probado la de aquí? | It's a potato omelette with peppers. Have you tried the one here? |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Todavía no. ¿Está jugosa o más bien cuajada? | Not yet. Is it juicy or more set? |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Jugosa, como debe ser. Aquí la hacen bien. ¿Eres turista? | Juicy, as it should be. They make it well here. Are you a tourist? |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Algo así. Estoy aquí con mi mujer. Hemos venido a remar y a comer bien. | Sort of. I'm here with my wife. We came to row and eat well. |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Pues vais por el buen camino. ¿De dónde sois? | Well, you're on the right track. Where are you from? |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+De Canadá. ¿Y tú? ¿Vives por aquí? | From Canada. And you? Do you live around here? |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, a dos calles. Vengo casi todos los días, es mi segunda casa. | Yes, two streets away. I come almost every day, it's my second home. |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¡Qué suerte! ¿Y qué me recomiendas pedir además de la tortilla? | Lucky you! And what do you recommend ordering besides the omelette? |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Pide las espinacas con garbanzos y unas gambas al ajillo. | Order the spinach with chickpeas and some garlic prawns. |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Gracias. Oye, ¿tú eres del Betis o del Sevilla? | Thanks. Hey, are you a Betis or a Sevilla fan? |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¡Del Betis, por supuesto! Aquí eso se lleva en la sangre. | Betis, of course! Here that's in the blood. |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Entonces no digo nada del Sevilla. ¿Es verdad que el derbi es una locura? | Then I won't say anything about Sevilla. Is it true the derby is crazy? |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Una locura. La ciudad entera se para. Si te toca verlo, mejor en un bar como este. | Crazy. The whole city stops. If you get to see it, better in a bar like this. |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Buena idea. Bueno, ha sido un placer charlar contigo. | Good idea. Well, it's been a pleasure chatting with you. |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Igualmente. ¡Que disfrutes de Sevilla! | Likewise. Enjoy Seville! |  | En la barra del bar | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+
+# Corriendo junto al río
+¡Menudo día para correr! No hace ni frío ni calor. | What a day for running! It's neither cold nor hot. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, es ideal. ¿Sueles correr por aquí? | Yes, it's ideal. Do you usually run around here? |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+No, estoy de visita. Corro en Toronto, pero allí ahora hace un frío que pela. | No, I'm visiting. I run in Toronto, but it's freezing there right now. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¡Uf! Yo no lo aguanto. ¿Corres con nieve? | Ugh! I can't stand it. Do you run in the snow? |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, con varias capas y unos guantes. Te acabas acostumbrando. | Yes, with several layers and gloves. You end up getting used to it. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Yo soy de correr poco, como mucho cinco o seis kilómetros. ¿Y tú? | I'm more of a light runner, five or six kilometres at most. And you? |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Hago unos diez kilómetros entre semana y una tirada larga los domingos. | I do about ten kilometres on weekdays and a long run on Sundays. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¡Qué constancia! ¿Te estás preparando para alguna carrera? | Such consistency! Are you training for a race? |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Todavía no, pero quiero apuntarme a alguna este año. ¿Hay carreras populares por aquí? | Not yet, but I want to sign up for one this year. Are there any fun runs around here? |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, muchas. En febrero hay un maratón muy rápido, porque es todo llano. | Yes, lots. In February there's a very fast marathon, because it's all flat. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Ya me gustaría. ¿Tú lo has corrido alguna vez? | I'd love to. Have you ever run it? |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Una vez, hace dos años. Sufrí en los últimos diez kilómetros. | Once, two years ago. I suffered in the last ten kilometres. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Eso nos pasa a todos. ¿Qué ritmo llevas normalmente? | That happens to all of us. What pace do you normally run? |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Unos seis minutos el kilómetro. Voy tranquilo, para poder charlar. | About six minutes per kilometre. I go easy, so I can chat. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Pues entonces te acompaño un rato, si no te molesta. | Then I'll run with you for a bit, if you don't mind. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Por mí, encantado. Así se hace más corto. | Fine by me. That way it feels shorter. |  | Corriendo junto al río | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+
+# En el tren
+Perdona, ¿está libre este asiento? | Excuse me, is this seat free? |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, sí, adelante. Espera, que te hago sitio. | Yes, yes, go ahead. Wait, let me make room for you. |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Gracias. ¿Este tren va directo o para por el camino? | Thanks. Does this train go direct or does it stop along the way? |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Para en Córdoba y en Zaragoza, creo. Son unas seis horas, más o menos. | It stops in Córdoba and Zaragoza, I think. It's about six hours, more or less. |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¡Vaya, qué largo! Menos mal que he traído un libro. | Wow, that's long! Good thing I brought a book. |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Yo siempre me duermo. ¿Viajas por trabajo o por placer? | I always fall asleep. Are you travelling for work or pleasure? |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Por placer. Estamos de viaje por España con mi mujer. ¿Y tú? | For pleasure. We're travelling around Spain with my wife. And you? |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Yo vuelvo a casa. Vivo en Barcelona y vengo de ver a mi familia. | I'm going home. I live in Barcelona and I'm coming from seeing my family. |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+¡Qué bien! Entonces eres la persona indicada. ¿Qué no me puedo perder en Barcelona? | Great! Then you're the right person. What shouldn't I miss in Barcelona? |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sube a Montjuïc y date un paseo por el Born. Y evita la Rambla, que está llena de turistas. | Go up Montjuïc and walk around El Born. And avoid La Rambla, it's full of tourists. |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Apuntado. ¿Y dónde se come bien sin que sea un sitio para turistas? | Noted. And where can you eat well at a place that isn't for tourists? |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+En Gràcia hay muchos bares de barrio. Pide el menú del día, que sale muy bien de precio. | In Gràcia there are lots of neighbourhood bars. Order the menu of the day, it's great value. |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Me encanta. Oye, ¿tú hablas catalán en casa? | I love it. Hey, do you speak Catalan at home? |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Sí, con mi familia sí, pero con los amigos mezclamos las dos lenguas. | Yes, with my family I do, but with friends we mix both languages. |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Qué interesante. Yo solo sé decir "bon dia" y "gràcies". | How interesting. I only know how to say "bon dia" and "gràcies". |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Con eso vas sobrado. A la gente le encanta que lo intentes. | With that you're set. People love it when you try. |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
+Gracias por los consejos. ¡Que tengas buen viaje! | Thanks for the tips. Have a good trip! |  | En el tren | false | 2026-12-21 | 1970-01-01 | 0 | | Hard |
