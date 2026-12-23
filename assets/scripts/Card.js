@@ -30,8 +30,7 @@ export class Card {
     }
 
     priority() {
-        // Use a default penalty of 1 for new cards.
-        const penalty = this.penalty == null ? 1 : this.penalty;
+        const penalty = this.penalty == null ? 1 : Math.max(this.penalty, 0.1);
         return penalty / (1 + this.seen * 0.2);
     }
 
