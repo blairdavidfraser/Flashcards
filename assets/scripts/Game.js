@@ -5,6 +5,7 @@
 // tracks recency exclusion, and handles conversation-mode sequential play.
 //=============================================================================
 import { Card } from "./Card.js"
+import { GRADE_STRUGGLE_THRESHOLD, GRADE_MAX_HARD_ADDITIONS } from "./GlobalParameters.js"
 
 export class Game {
     #dataset = [];
@@ -96,10 +97,10 @@ export class Game {
         }
     }
 
-    rate(difficulty, level) {
+    rate(difficulty, rank) {
         if (!this.state.card) return;
         const card = this.state.card;
-        card.rate(difficulty, level);
+        card.rate(difficulty, rank);
         if (!card.matches(this.#rank)) this.removeEnabled(card);
     }
 
@@ -120,10 +121,9 @@ export class Game {
                 break;
 
             case 'normal': {
-                const threshold = 1.8; // Threshold for struggle cards, which are ranked as normal but have a penalty of 1.8 or higher.
                 const normal = this.#filterByRank(this.#enabled, 'normal');
-                const struggle = normal.filter(c => c.penalty === null || c.penalty >= threshold).length;
-                const additional = Math.max(0, 10 - struggle);
+                const struggle = normal.filter(c => c.grade === null || c.grade >= GRADE_STRUGGLE_THRESHOLD).length;
+                const additional = Math.max(0, GRADE_MAX_HARD_ADDITIONS - struggle);
                 const hard = this.#filterByRank(this.#enabled, 'hard', additional);
                 this.#enabled = hard.concat(normal);
                 break;
@@ -240,8 +240,8 @@ export class Game {
         const cold = base.filter(c => c.isCold()).length;
         base = base.filter(c => !c.isCold());
         const normal = this.#filterByRank(base, 'normal');
-        const twos = normal.filter(c => c.penalty === null || c.penalty >= 2.0).length;
-        const hard = this.#filterByRank(base, 'hard', Math.max(0, 10 - twos));
+        const twos = normal.filter(c => c.grade === null || c.grade >= GRADE_STRUGGLE_THRESHOLD).length;
+        const hard = this.#filterByRank(base, 'hard', Math.max(0, GRADE_MAX_HARD_ADDITIONS - twos));
         return {
             normal: hard.concat(normal).length,
             new: this.#filterByRank(base, 'new').length,

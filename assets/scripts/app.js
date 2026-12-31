@@ -105,7 +105,7 @@ window.startGame = (rank) => screenStudy.startGame(rank);
 window.startRound = () => screenStudy.startRound();
 window.cardClick = () => screenStudy.finishRound();
 window.finishRound = () => screenStudy.finishRound();
-window.cycleRound = (difficulty, level) => screenStudy.cycleRound(difficulty, level);
+window.cycleRound = (difficulty, rank) => screenStudy.cycleRound(difficulty, rank);
 window.endGame = () => screenStudy.endGame();
 window.toggleFavourite = (event) => screenStudy.toggleFavourite(event);
 window.swipeEdit = () => screenCardEdit.show();

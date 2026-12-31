@@ -73,9 +73,24 @@ export const ICE_DELAY_DAYS           = 5;     // days a Hard card is hidden aft
 
 ---
 
+### CardRank.js
+
+A frozen constant object used as an enum for card ranks. Imported wherever a rank value
+is assigned or compared — never use raw string literals in JS code.
+
+```javascript
+export const CardRank = Object.freeze({ Hard: 'Hard', Core: 'Core', Easy: 'Easy', Cold: 'Cold' });
+```
+
+The values are strings, so serialization is transparent: `CardRank.Hard === 'Hard'`. Raw
+string literals are acceptable only at I/O boundaries (data file parsing, HTML onclick
+attributes).
+
+---
+
 ### Terminology
 
-**Rank** — The user's familiarity with a card. String enum: `Hard | Core | Easy | Cold`.
+**Rank** — The user's familiarity with a card. `CardRank` enum: `Hard | Core | Easy | Cold`.
 Hard = least familiar; Cold = snoozed indefinitely. Set directly by the button the user
 presses; not derived from grade.
 
@@ -408,24 +423,6 @@ dedicated migration step (see Step 3).
 
 ---
 
-## Step 1: Rename, Constants, and Style
-
-No behavior changes. Purely mechanical.
-
-- Create `GlobalParameters.js` with current values (note: `GRADE_STRUGGLE_THRESHOLD = 1.8`
-  here, updated to 2.8 in Step 4 after the grade range shift).
-- In `Card.js`: rename `penalty` → `grade` and `level` → `rank` (string). Add backward-compat
-  mapping in constructor. Update helper methods to use string rank comparisons. Import
-  `GRADE_EMA_ALPHA` and `ICE_DELAY_DAYS` from GlobalParameters. Add field comments.
-- In `Dataset.js`: parse into `grade` / `rank` fields; serialize from same. Remove
-  `RANK_TO_LEVEL` / `LEVEL_TO_RANK` constants.
-- In `Game.js`: replace `card.penalty` → `card.grade`; import constants from GlobalParameters.
-- Grep all files for `.penalty` and `.level` as card field references; update.
-- Add block comment headers to every JS file missing one.
-- Add `GlobalParameters.js` to `sw.js` PRECACHE; bump cache version.
-
----
-
 ## Step 2: Extract New Modules
 
 - Create `CardScoring.js`: extract `rate()` as `gradeCard()` (same logic), add label/summary
@@ -438,7 +435,7 @@ No behavior changes. Purely mechanical.
   direct rank-string comparisons or calls to new modules.
 - Slim `Game.js`: remove all private selection/filtering methods; wire in new modules.
 - Apply CQS naming throughout.
-- Retire `CardRank.js`. Update `sw.js`.
+- Update `sw.js`.
 
 ---
 

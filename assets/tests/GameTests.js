@@ -3,6 +3,7 @@
 //
 //=============================================================================
 import { Card } from "../scripts/Card.js"
+import { CardRank } from "../scripts/CardRank.js"
 import { Game } from "../scripts/Game.js"
 
 describe('Game', function () {
@@ -12,9 +13,10 @@ describe('Game', function () {
     afterAll(function () { Math.random = originalRandom; });
 
     function makeCard(overrides = {}) {
+        // level is accepted for backward-compat; prefer rank for new tests
         return new Card({
             front: 'hola', back: 'hello', emoji: '👋',
-            category: 'test', level: 0, seen: 0,
+            category: 'test', rank: CardRank.Core, seen: 0,
             comment: 'a note', ...overrides
         });
     }
@@ -70,16 +72,16 @@ describe('Game', function () {
         });
 
         it('resets the enabled list so a rank change takes effect', function () {
-            // rank='hard' with only a level=0 card → fallback drawn
+            // rank='hard' with only a Core card → fallback drawn
             const g = freshGame();
             g.rank = 'hard';
-            g.dataset = [makeCard({ level: 0 })];
+            g.dataset = [makeCard({ rank: CardRank.Core })];
             g.draw();
             assert.include(g.state.card.front, 'Please');
 
             // reassigning dataset resets #enabled; switching rank now works
             g.rank = 'normal';
-            g.dataset = [makeCard({ level: 0 })];
+            g.dataset = [makeCard({ rank: CardRank.Core })];
             g.draw();
             assert.equal(g.state.card.front, 'hola');
         });
@@ -234,7 +236,7 @@ describe('Game', function () {
 
         it('draws a fallback card when no cards match the rank filter', function () {
             const g = freshGame();
-            g.dataset = [makeCard({ level: 0 })];
+            g.dataset = [makeCard({ rank: CardRank.Core })];
             g.rank = 'hard'; // no hard cards
             g.draw();
             assert.include(g.state.card.front, 'Please');
@@ -249,13 +251,13 @@ describe('Game', function () {
             const g = freshGame();
             g.dataset = [makeCard()];
             g.draw();
-            g.rate(2, 0);
+            g.rate(2, CardRank.Core);
             assert.equal(g.state.card.seen, 1);
         });
 
         it('does nothing if state.card is null', function () {
             const g = freshGame();
-            assert.doesNotThrow(() => g.rate(2, 0));
+            assert.doesNotThrow(() => g.rate(2, CardRank.Core));
         });
 
     });
@@ -299,8 +301,8 @@ describe('Game', function () {
         it('draws only hard cards in hard mode', function () {
             const g = freshGame();
             g.dataset = [
-                makeCard({ front: 'normal', back: 'normal', level: 0 }),
-                makeCard({ front: 'hard',   back: 'hard',   level: 1 })
+                makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core }),
+                makeCard({ front: 'hard',   back: 'hard',   rank: CardRank.Hard })
             ];
             g.rank = 'hard';
             for (let i = 0; i < 5; i++) {
@@ -312,8 +314,8 @@ describe('Game', function () {
         it('draws only review cards in review mode', function () {
             const g = freshGame();
             g.dataset = [
-                makeCard({ front: 'normal', back: 'normal', level:  0 }),
-                makeCard({ front: 'review', back: 'review', level: -1 })
+                makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core }),
+                makeCard({ front: 'review', back: 'review', rank: CardRank.Easy })
             ];
             g.rank = 'review';
             for (let i = 0; i < 5; i++) {
@@ -325,8 +327,8 @@ describe('Game', function () {
         it('excludes review cards from normal mode', function () {
             const g = freshGame();
             g.dataset = [
-                makeCard({ front: 'normal', back: 'normal', level:  0 }),
-                makeCard({ front: 'review', back: 'review', level: -1 })
+                makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core }),
+                makeCard({ front: 'review', back: 'review', rank: CardRank.Easy })
             ];
             g.rank = 'normal';
             for (let i = 0; i < 10; i++) {
@@ -338,8 +340,8 @@ describe('Game', function () {
         it('never draws Cold cards in any game mode', function () {
             const g = freshGame();
             g.dataset = [
-                makeCard({ front: 'normal', back: 'normal', level: 0 }),
-                makeCard({ front: 'cold',   back: 'cold',   level: 2 })
+                makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core }),
+                makeCard({ front: 'cold',   back: 'cold',   rank: CardRank.Cold })
             ];
             g.rank = 'all';
             for (let i = 0; i < 10; i++) {
@@ -350,7 +352,7 @@ describe('Game', function () {
 
         it('re-initializes enabled list when rank changes after a draw', function () {
             const g = freshGame();
-            g.dataset = [makeCard({ front: 'normal', back: 'normal', level: 0 })];
+            g.dataset = [makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core })];
             g.rank = 'normal';
             g.draw();
             assert.equal(g.state.card.front, 'normal');
@@ -367,15 +369,20 @@ describe('Game', function () {
 
         it('counts all non-Cold cards in all', function () {
             const g = freshGame();
-            g.dataset = [makeCard({ level: 0 }), makeCard({ level: 1 }), makeCard({ level: -1 }), makeCard({ level: 2 })];
+            g.dataset = [
+                makeCard({ rank: CardRank.Core }),
+                makeCard({ rank: CardRank.Hard }),
+                makeCard({ rank: CardRank.Easy }),
+                makeCard({ rank: CardRank.Cold })
+            ];
             const c = g.rankCounts();
             assert.equal(c.all, 3);
             assert.equal(c.cold, 1);
         });
 
-        it('counts normal cards (level 0, excludes review)', function () {
+        it('counts normal cards (Core, excludes Easy)', function () {
             const g = freshGame();
-            g.dataset = [makeCard({ level: 0 }), makeCard({ level: -1 })];
+            g.dataset = [makeCard({ rank: CardRank.Core }), makeCard({ rank: CardRank.Easy })];
             const c = g.rankCounts();
             assert.equal(c.normal, 1);
         });
@@ -386,28 +393,32 @@ describe('Game', function () {
             assert.equal(g.rankCounts().new, 2);
         });
 
-        it('counts hard cards (level 1)', function () {
+        it('counts hard cards (rank Hard)', function () {
             const g = freshGame();
-            g.dataset = [makeCard({ level: 1 }), makeCard({ level: 1 }), makeCard({ level: 0 })];
+            g.dataset = [
+                makeCard({ rank: CardRank.Hard }),
+                makeCard({ rank: CardRank.Hard }),
+                makeCard({ rank: CardRank.Core })
+            ];
             assert.equal(g.rankCounts().hard, 2);
         });
 
-        it('counts review cards (level -1)', function () {
+        it('counts review cards (rank Easy)', function () {
             const g = freshGame();
-            g.dataset = [makeCard({ level: -1 }), makeCard({ level: 0 })];
+            g.dataset = [makeCard({ rank: CardRank.Easy }), makeCard({ rank: CardRank.Core })];
             assert.equal(g.rankCounts().review, 1);
         });
 
         it('caps hard cards in normal count at 10', function () {
             const g = freshGame();
-            g.dataset = Array.from({ length: 15 }, () => makeCard({ level: 1 }));
+            g.dataset = Array.from({ length: 15 }, () => makeCard({ rank: CardRank.Hard }));
             assert.equal(g.rankCounts().normal, 10);
         });
 
         it('returns the true review count uncapped', function () {
             const g = freshGame();
             g.dataset = Array.from({ length: 120 }, (_, i) =>
-                makeCard({ front: `f${i}`, back: `b${i}`, level: -1 })
+                makeCard({ front: `f${i}`, back: `b${i}`, rank: CardRank.Easy })
             );
             assert.equal(g.rankCounts().review, 120);
         });

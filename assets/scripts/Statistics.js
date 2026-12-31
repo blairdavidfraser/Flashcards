@@ -6,6 +6,8 @@
 //=============================================================================
 import { formatDate } from './Utilities.js';
 
+const RANK_ORDER = ['Hard', 'Core', 'Easy', 'Cold'];
+
 export class Statistics {
 
     static calculate(cards, now = new Date()) {
@@ -17,7 +19,7 @@ export class Statistics {
             current: current.length,
             today: current.filter(c => c.seen > 0 && c.lastSeen && formatDate(c.lastSeen) === today).length,
             unseen: current.filter(c => c.seen === 0).length,
-            levels: current.reduce((a, c) => (a[c.level] = (a[c.level] || 0) + 1, a), {}),
+            ranks: current.reduce((a, c) => (a[c.rank] = (a[c.rank] || 0) + 1, a), {}),
             categories: current.reduce((a, c) => (a[c.category] = (a[c.category] || 0) + 1, a), {})
         };
     }
@@ -30,13 +32,11 @@ export class Statistics {
         <p><strong>Today:</strong> ${stats.today}</p>
         <hr/>`;
 
-        const rankLabel = { '1': 'Hard', '0': 'Core', '-1': 'Easy', '2': 'Cold' };
-        Object.keys(stats.levels)
-            .sort((a, b) => parseInt(a) - parseInt(b))
-            .forEach(level => {
-                const label = rankLabel[level] ?? `Level ${level}`;
-                html += `<p><strong>${label}:</strong> ${stats.levels[level]}</p>`;
-            });
+        RANK_ORDER.forEach(rank => {
+            if (stats.ranks[rank] !== undefined) {
+                html += `<p><strong>${rank}:</strong> ${stats.ranks[rank]}</p>`;
+            }
+        });
 
         html += '<hr/>';
 

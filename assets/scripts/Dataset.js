@@ -4,11 +4,9 @@
 // Serialization and parsing of the pipe-separated dataset text format.
 //=============================================================================
 import { Card } from "./Card.js"
+import { CardRank } from "./CardRank.js"
 import { Comment } from "./Comment.js"
 import { parseDate, formatDate } from "./Utilities.js"
-
-const RANK_TO_LEVEL = Object.freeze({ Hard: 1, Core: 0, Easy: -1, Cold: 2 });
-const LEVEL_TO_RANK = Object.freeze({ 1: 'Hard', 0: 'Core', '-1': 'Easy', 2: 'Cold' });
 
 export class Dataset {
 
@@ -24,8 +22,8 @@ export class Dataset {
                 formatDate(item.added),
                 formatDate(item.lastSeen),
                 item.seen,
-                item.penalty?.toFixed(4) || "",
-                LEVEL_TO_RANK[item.level] ?? item.level,
+                item.grade?.toFixed(4) || "",
+                item.rank ?? 'Core',
                 item.comment || ""
             ].join(" | ");
         }).join("\n");
@@ -54,9 +52,9 @@ export class Dataset {
             if (parts[7] !== '' && (isNaN(parseInt(parts[7])) || parseInt(parts[7]) < 0))
                 return { lineNum, message: `Seen count (column 8) must be a non-negative integer — got "${parts[7]}"`, data: line };
             if (parts[8] !== '' && isNaN(parseFloat(parts[8])))
-                return { lineNum, message: `Penalty (column 9) must be a number or empty — got "${parts[8]}"`, data: line };
-            if (parts[9] !== '' && !(parts[9] in RANK_TO_LEVEL))
-                return { lineNum, message: `Level (column 10) must be Hard, Core, Easy, or Cold — got "${parts[9]}"`, data: line };
+                return { lineNum, message: `Grade (column 9) must be a number or empty — got "${parts[8]}"`, data: line };
+            if (parts[9] !== '' && !(parts[9] in CardRank))
+                return { lineNum, message: `Rank (column 10) must be Hard, Core, Easy, or Cold — got "${parts[9]}"`, data: line };
         }
         return null;
     }
@@ -71,17 +69,17 @@ export class Dataset {
             }
             const parts = line.split("|").map(p => p.trim());
             const card = new Card({
-                front: parts[0]?.trim(),
-                back: parts[1]?.trim(),
-                emoji: parts[2]?.trim() || "",
+                front:    parts[0]?.trim(),
+                back:     parts[1]?.trim(),
+                emoji:    parts[2]?.trim() || "",
                 category: parts[3]?.trim() || "",
                 favourite: parts[4]?.trim() === "true" ? true : false,
-                added: parseDate(parts[5]),
+                added:    parseDate(parts[5]),
                 lastSeen: parseDate(parts[6]),
-                seen: parseInt(parts[7]) || 0,
-                penalty: parts[8] ? parseFloat(parts[8]) : null,
-                level: RANK_TO_LEVEL[parts[9]] ?? 0,
-                comment: parts[10]?.trim() || ""
+                seen:     parseInt(parts[7]) || 0,
+                grade:    parts[8] ? parseFloat(parts[8]) : null,
+                rank:     CardRank[parts[9]] ?? CardRank.Core,
+                comment:  parts[10]?.trim() || ""
             });
             if (card.validate()) items.push(card);
         }

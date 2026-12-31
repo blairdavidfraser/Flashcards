@@ -41,14 +41,14 @@ describe('Dataset', function () {
             assert.equal(card.category, 'greetings');
             assert.equal(card.favourite, false);
             assert.equal(card.seen, 5);
-            assert.approximately(card.penalty, 1.5, 0.0001);
-            assert.equal(card.level, 1);
+            assert.approximately(card.grade, 1.5, 0.0001);
+            assert.equal(card.rank, 'Hard');
             assert.equal(card.comment, 'a note');
         });
 
-        it('should set penalty to null when the penalty field is empty', function () {
+        it('should set grade to null when the grade field is empty', function () {
             const items = Dataset.parse('hola | hello |  | greetings | false | 2026-01-01 |  | 0 |  | Core |');
-            assert.isNull(items[0].penalty);
+            assert.isNull(items[0].grade);
         });
 
         it('should exclude a card with an empty front', function () {
@@ -83,7 +83,7 @@ describe('Dataset', function () {
             const card = new Card({
                 front: 'hola', back: 'hello', emoji: '👋', category: 'greetings',
                 added: parseDate('2026-01-01'), lastSeen: parseDate('2026-04-01'),
-                seen: 3, penalty: 1.5, level: 0, comment: 'a note'
+                seen: 3, grade: 1.5, rank: 'Core', comment: 'a note'
             });
             const parts = Dataset.serialize([card]).split(' | ');
             assert.equal(parts[0], 'hola');        // front
@@ -93,15 +93,15 @@ describe('Dataset', function () {
             assert.equal(parts[4], 'false');       // favourite
             // parts[5] = added, parts[6] = lastSeen (date formatting is timezone-sensitive)
             assert.equal(parts[7], '3');           // seen
-            assert.equal(parts[8], '1.5000');      // penalty
-            assert.equal(parts[9], 'Core');        // level
+            assert.equal(parts[8], '1.5000');      // grade
+            assert.equal(parts[9], 'Core');        // rank
             assert.equal(parts[10], 'a note');     // comment
         });
 
-        it('should serialize a null penalty as an empty field', function () {
+        it('should serialize a null grade as an empty field', function () {
             const card = new Card({ front: 'hola', back: 'hello' });
             const parts = Dataset.serialize([card]).split(' | ');
-            assert.equal(parts[8], ''); // penalty is at index 8 (favourite shifts fields by 1)
+            assert.equal(parts[8], ''); // grade is at index 8
         });
 
         it('should join multiple items with newlines', function () {
@@ -186,20 +186,20 @@ describe('Dataset', function () {
             assert.include(err.message, 'Seen');
         });
 
-        it('reports error for non-numeric penalty', function () {
+        it('reports error for non-numeric grade', function () {
             const err = Dataset.validate('hola | hello |  | greetings | false | 2026-01-01 |  | 0 |abc | Core |');
             assert.isNotNull(err);
-            assert.include(err.message, 'Penalty');
+            assert.include(err.message, 'Grade');
         });
 
-        it('accepts empty penalty', function () {
+        it('accepts empty grade', function () {
             assert.isNull(Dataset.validate(VALID));
         });
 
-        it('reports error for invalid level', function () {
+        it('reports error for invalid rank', function () {
             const err = Dataset.validate('hola | hello |  | greetings | false | 2026-01-01 |  | 0 |  | 5 | ');
             assert.isNotNull(err);
-            assert.include(err.message, 'Level');
+            assert.include(err.message, 'Rank');
         });
 
         it('accepts rank name values Hard, Core, Easy, Cold', function () {
@@ -218,7 +218,7 @@ describe('Dataset', function () {
             const original = new Card({
                 front: 'hola', back: 'hello', emoji: '👋', category: 'greetings',
                 added: parseDate('2026-01-01'), lastSeen: parseDate('2026-04-01'),
-                seen: 5, penalty: 1.75, level: 1, comment: 'a note'
+                seen: 5, grade: 1.75, rank: 'Hard', comment: 'a note'
             });
             const parsed = Dataset.parse(Dataset.serialize([original]))[0];
             assert.equal(parsed.front, original.front);
@@ -226,8 +226,8 @@ describe('Dataset', function () {
             assert.equal(parsed.emoji, original.emoji);
             assert.equal(parsed.category, original.category);
             assert.equal(parsed.seen, original.seen);
-            assert.approximately(parsed.penalty, original.penalty, 0.0001);
-            assert.equal(parsed.level, original.level);
+            assert.approximately(parsed.grade, original.grade, 0.0001);
+            assert.equal(parsed.rank, original.rank);
             assert.equal(parsed.comment, original.comment);
         });
 

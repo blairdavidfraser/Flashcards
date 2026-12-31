@@ -37,7 +37,7 @@ describe('Persistence', function () {
         it('preserves Card field values', function () {
             const raw = JSON.stringify([{
                 type: 'Card', front: 'hola', back: 'hello', emoji: '👋',
-                category: 'greetings', seen: 3, penalty: 1.5, level: 1, comment: 'a note'
+                category: 'greetings', seen: 3, grade: 1.5, rank: 'Hard', comment: 'a note'
             }]);
             const card = Persistence.deserialize(raw)[0];
             assert.equal(card.front, 'hola');
@@ -45,15 +45,15 @@ describe('Persistence', function () {
             assert.equal(card.emoji, '👋');
             assert.equal(card.category, 'greetings');
             assert.equal(card.seen, 3);
-            assert.approximately(card.penalty, 1.5, 0.0001);
-            assert.equal(card.level, 1);
+            assert.approximately(card.grade, 1.5, 0.0001);
+            assert.equal(card.rank, 'Hard');
             assert.equal(card.comment, 'a note');
         });
 
-        it('preserves null penalty as null, not coercing to 0', function () {
-            const raw = JSON.stringify([{ type: 'Card', front: 'hola', back: 'hello', penalty: null }]);
+        it('preserves null grade as null, not coercing to 0', function () {
+            const raw = JSON.stringify([{ type: 'Card', front: 'hola', back: 'hello', grade: null }]);
             const card = Persistence.deserialize(raw)[0];
-            assert.isNull(card.penalty);
+            assert.isNull(card.grade);
         });
 
         it('preserves mixed Cards and Comments in order', function () {
@@ -98,7 +98,7 @@ describe('Persistence', function () {
         it('preserves Cards through serialize then deserialize', function () {
             const original = new Card({
                 front: 'hola', back: 'hello', emoji: '👋', category: 'greetings',
-                seen: 5, penalty: 1.75, level: 1, comment: 'a note'
+                seen: 5, grade: 1.75, rank: 'Hard', comment: 'a note'
             });
             const result = Persistence.deserialize(Persistence.serialize([original]))[0];
             assert.instanceOf(result, Card);
@@ -106,16 +106,16 @@ describe('Persistence', function () {
             assert.equal(result.back, original.back);
             assert.equal(result.category, original.category);
             assert.equal(result.seen, original.seen);
-            assert.approximately(result.penalty, original.penalty, 0.0001);
-            assert.equal(result.level, original.level);
+            assert.approximately(result.grade, original.grade, 0.0001);
+            assert.equal(result.rank, original.rank);
             assert.equal(result.comment, original.comment);
         });
 
-        it('preserves null penalty through serialize then deserialize', function () {
+        it('preserves null grade through serialize then deserialize', function () {
             const original = new Card({ front: 'hola', back: 'hello' });
-            assert.isNull(original.penalty);
+            assert.isNull(original.grade);
             const result = Persistence.deserialize(Persistence.serialize([original]))[0];
-            assert.isNull(result.penalty);
+            assert.isNull(result.grade);
         });
 
         it('preserves Comments through serialize then deserialize', function () {

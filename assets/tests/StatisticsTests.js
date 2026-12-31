@@ -29,14 +29,14 @@ describe('Statistics.calculate', function () {
         assert.equal(stats.today, 2);
     });
 
-    it('should compute level distribution', function () {
+    it('should compute rank distribution', function () {
         const cards = [
-            { level: 0 },
-            { level: 1 },
-            { level: 1 }
+            { rank: 'Core' },
+            { rank: 'Hard' },
+            { rank: 'Hard' }
         ];
         const stats = Statistics.calculate(cards);
-        assert.deepEqual(stats.levels, { 0: 1, 1: 2 });
+        assert.deepEqual(stats.ranks, { Core: 1, Hard: 2 });
     });
 
     it('should compute category distribution', function () {
@@ -66,7 +66,7 @@ describe('Statistics.calculate', function () {
         assert.equal(stats.total, 0);
         assert.equal(stats.today, 0);
         assert.equal(stats.unseen, 0);
-        assert.deepEqual(stats.levels, {});
+        assert.deepEqual(stats.ranks, {});
         assert.deepEqual(stats.categories, {});
     });
 
@@ -76,14 +76,14 @@ describe('Statistics.calculate', function () {
         assert.equal(stats.today, 0);
     });
 
-    it('should include negative levels in the level distribution', function () {
+    it('should include all rank values in the rank distribution', function () {
         const cards = [
-            { level: -1 },
-            { level: -1 },
-            { level: 0 }
+            { rank: 'Easy' },
+            { rank: 'Easy' },
+            { rank: 'Core' }
         ];
         const stats = Statistics.calculate(cards);
-        assert.deepEqual(stats.levels, { '-1': 2, 0: 1 });
+        assert.deepEqual(stats.ranks, { Easy: 2, Core: 1 });
     });
 });
 
@@ -95,7 +95,7 @@ describe('Statistics.render', function () {
             current: 10,
             unseen: 3,
             today: 5,
-            levels: {},
+            ranks: {},
             categories: {}
         };
         const html = Statistics.render(stats);
@@ -105,19 +105,19 @@ describe('Statistics.render', function () {
         assert.include(html, 'Today:</strong> 5');
     });
 
-    it('should render levels sorted numerically', function () {
+    it('should render ranks in Hard, Core, Easy, Cold order', function () {
         const stats = {
             total: 0,
             unseen: 0,
             today: 0,
-            levels: { '-1': 1, '0': 1, '1': 1, '2': 1 },
+            ranks: { Hard: 1, Core: 1, Easy: 1, Cold: 1 },
             categories: {}
         };
         const html = Statistics.render(stats);
         const order = [
-            html.indexOf('Easy'),
-            html.indexOf('Core'),
             html.indexOf('Hard'),
+            html.indexOf('Core'),
+            html.indexOf('Easy'),
             html.indexOf('Cold')
         ];
         assert.isTrue(order[0] < order[1] && order[1] < order[2] && order[2] < order[3]);
@@ -128,7 +128,7 @@ describe('Statistics.render', function () {
             total: 0,
             unseen: 0,
             today: 0,
-            levels: {},
+            ranks: {},
             categories: { banana: 1, apple: 1 }
         };
         const html = Statistics.render(stats);
@@ -139,21 +139,21 @@ describe('Statistics.render', function () {
         assert.isTrue(order[0] < order[1]);
     });
 
-    it('should render level counts correctly', function () {
-        const stats = { total: 3, unseen: 0, today: 0, levels: { 0: 2, 1: 1 }, categories: {} };
+    it('should render rank counts correctly', function () {
+        const stats = { total: 3, unseen: 0, today: 0, ranks: { Core: 2, Hard: 1 }, categories: {} };
         const html = Statistics.render(stats);
         assert.include(html, 'Core:</strong> 2');
         assert.include(html, 'Hard:</strong> 1');
     });
 
     it('should render category counts correctly', function () {
-        const stats = { total: 3, unseen: 0, today: 0, levels: {}, categories: { greetings: 3 } };
+        const stats = { total: 3, unseen: 0, today: 0, ranks: {}, categories: { greetings: 3 } };
         const html = Statistics.render(stats);
         assert.include(html, 'greetings:</strong> 3');
     });
 
-    it('should render negative levels correctly', function () {
-        const stats = { total: 2, unseen: 0, today: 0, levels: { '-1': 2 }, categories: {} };
+    it('should render Easy rank correctly', function () {
+        const stats = { total: 2, unseen: 0, today: 0, ranks: { Easy: 2 }, categories: {} };
         const html = Statistics.render(stats);
         assert.include(html, 'Easy:</strong> 2');
     });

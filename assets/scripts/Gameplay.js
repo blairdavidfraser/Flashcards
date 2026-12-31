@@ -5,6 +5,7 @@
 // The UI-facing API for all study actions.
 //=============================================================================
 import { Card } from "./Card.js"
+import { CardRank } from "./CardRank.js"
 import { Game } from "./Game.js"
 import { Persistence } from "./Persistence.js"
 import { DailyLog } from "./DailyLog.js"
@@ -83,14 +84,14 @@ export class Gameplay {
     markCold() {
         const card = this.game.state.card;
         if (!card) return;
-        card.level = 2;
-        card.penalty = null;
+        card.rank = CardRank.Cold;
+        card.grade = null;
         this.game.removeEnabled(card);
         this.save();
     }
 
-    rate(difficulty, level) {
-        this.game.rate(difficulty, level);
+    rate(difficulty, rank) {
+        this.game.rate(difficulty, rank);
         this.save();
         if (this.state.direction === 'recall' || this.state.direction === 'shuffle') {
             DailyLog.record(this.name, this.language, 'recall');
