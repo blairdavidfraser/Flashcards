@@ -1,6 +1,8 @@
 //=============================================================================
 // Statistics.js
 //
+// Calculates and renders aggregate statistics for a deck: card counts by rank,
+// by category, seen today, etc.
 //=============================================================================
 import { formatDate } from './Utilities.js';
 

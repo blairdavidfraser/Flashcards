@@ -1,6 +1,8 @@
 //=============================================================================
 // ApplicationScreenCardEdit.js
 //
+// Controls the edit-card form: populates fields from the current card, saves
+// edits back, and handles card deletion with confirmation.
 //=============================================================================
 
 export class ApplicationScreenCardEdit {

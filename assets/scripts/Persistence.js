@@ -3,8 +3,10 @@ import { Comment } from "./Comment.js"
 
 
 //=============================================================================
-// Persistence
+// Persistence.js
 //
+// Saves and loads the full deck to localStorage as JSON, keyed by name and
+// language. Reconstructs Card and Comment instances on load.
 //=============================================================================
 export class Persistence {
 

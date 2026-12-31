@@ -1,6 +1,8 @@
 //=============================================================================
 // Gameplay.js
 //
+// Coordinates gameplay: wraps Game with persistence and daily-log recording.
+// The UI-facing API for all study actions.
 //=============================================================================
 import { Card } from "./Card.js"
 import { Game } from "./Game.js"

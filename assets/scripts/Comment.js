@@ -1,7 +1,7 @@
 //=============================================================================
 // Comment.js
 //
-// A class representing a single in the dataset file.
+// A class representing a comment or blank line in a dataset text file.
 //=============================================================================
 export class Comment {
     constructor(value) {

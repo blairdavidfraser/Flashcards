@@ -1,4 +1,9 @@
-// Card rank enum. Stored as integers in data files: Hard=1, Core=0, Easy=-1, Cold=2.
+//=============================================================================
+// CardRank.js
+//
+// Rank enum for flashcard familiarity levels. Retained for any callers that
+// import it; will be retired once all direct string literals are in place.
+//=============================================================================
 export const CardRank = Object.freeze({
     Hard: 'Hard',
     Core: 'Core',

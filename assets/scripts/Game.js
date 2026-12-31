@@ -1,6 +1,8 @@
 //=============================================================================
 // Game.js
 //
+// Manages a study session: selects cards by rank and weighted probability,
+// tracks recency exclusion, and handles conversation-mode sequential play.
 //=============================================================================
 import { Card } from "./Card.js"
 

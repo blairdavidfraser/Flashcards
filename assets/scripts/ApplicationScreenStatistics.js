@@ -1,6 +1,8 @@
 //=============================================================================
 // ApplicationScreenStatistics.js
 //
+// Controls the statistics screen: loads a deck and delegates to Statistics to
+// calculate and render the summary.
 //=============================================================================
 import { Card } from './Card.js';
 import { Persistence } from './Persistence.js';

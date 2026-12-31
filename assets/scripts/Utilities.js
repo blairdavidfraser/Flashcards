@@ -1,3 +1,10 @@
+//=============================================================================
+// Utilities.js
+//
+// Date parsing and formatting helpers. parseDate handles both timestamp
+// integers and YYYY-MM-DD strings as local midnight to avoid timezone shifts.
+//=============================================================================
+
 export function parseDate(d) {
     if (!d) return null;
     if (typeof d === 'number') return d;

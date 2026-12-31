@@ -1,6 +1,8 @@
 //=============================================================================
 // ApplicationDropdownMenu.js
 //
+// Controls the hamburger dropdown menu: toggles sound settings and refreshes
+// menu item visibility based on game state.
 //=============================================================================
 
 export class ApplicationDropdownMenu {

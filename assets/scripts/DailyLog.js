@@ -1,6 +1,8 @@
 //=============================================================================
 // DailyLog.js
 //
+// Records and retrieves daily flashcard activity (recognition/recall counts)
+// and other study activities (duration, notes) in localStorage.
 //=============================================================================
 
 const KEY = 'dotlingo-daily-log';

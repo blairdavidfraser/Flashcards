@@ -1,6 +1,8 @@
 //=============================================================================
 // ApplicationScreenDailyLog.js
 //
+// Controls the daily log section: displays flashcard activity and study notes,
+// and allows adding activity rows and free-text notes.
 //=============================================================================
 import { DailyLog } from "./DailyLog.js"
 import { GitHubService } from "./GitHubService.js"

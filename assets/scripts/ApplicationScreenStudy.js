@@ -1,6 +1,8 @@
 //=============================================================================
 // ApplicationScreenStudy.js
 //
+// Controls the study screen: draws cards, handles flipping, manages difficulty
+// buttons, timeout auto-advance, and touch swipe gestures.
 //=============================================================================
 import { DailyLog } from './DailyLog.js';
 
@@ -74,9 +76,9 @@ export class ApplicationScreenStudy {
         }
     }
 
-    cycleRound(difficulty = null, level = null) {
+    cycleRound(difficulty = null, rank = null) {
         if (difficulty !== null) {
-            this.gameplay.rate(difficulty, level ?? this.gameplay.state.card.level);
+            this.gameplay.rate(difficulty, rank ?? this.gameplay.state.card.rank);
         }
         this.startRound();
     }
@@ -99,7 +101,7 @@ export class ApplicationScreenStudy {
         if (!card) return;
         if (card.isEasy()) {
             document.getElementById('btnEasy')?.classList.add('btn-rank-hint');
-        } else if (card.isHard() || card.penalty === null) {
+        } else if (card.isHard() || card.grade === null) {
             document.getElementById('btnHard')?.classList.add('btn-rank-hint');
         } else {
             ['btnDiff1', 'btnDiff2', 'btnDiff3'].forEach(id => document.getElementById(id)?.classList.add('btn-rank-hint'));
