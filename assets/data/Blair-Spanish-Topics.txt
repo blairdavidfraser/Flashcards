@@ -60,6 +60,55 @@
 #
 # Content :: Spanish Topics study
 
+# Lessons
+Soy muy cauteloso cuando compro cosas por internet. | I'm very cautious when I buy things online. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 7 | 0.3361 | Core | 
+Siempre desconfío de las ofertas que parecen demasiado buenas. | I always distrust offers that seem too good. |  | Lessons | false | 2026-12-07 | 2026-12-07 | 7 | 0.5111 | Core | desconfiar de = to distrust
+Antes de viajar, contraté un seguro médico. | Before travelling, I took out medical insurance. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 7 | 0.4082 | Core | el seguro = insurance (also "safe/sure" as an adjective)
+No quiero involucrar a mi familia en este asunto. | I don't want to involve my family in this matter. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 6 | 0.4802 | Core | involucrar = to involve someone; implicar = to entail
+Esa decisión implica un riesgo importante. | That decision entails a significant risk. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 0.8330 | Core | implicar also = to implicate (in a crime)
+Me mandaron un presupuesto muy detallado. | They sent me a very detailed quote. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 7 | 0.4082 | Core | 
+Vamos a hacer una pausa de cinco minutos y seguimos. | Let's take a five-minute break and then carry on. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 7 | 0.6272 | Core | 
+Después de la carrera, necesito un periodo de descanso de una semana. | After the race, I need a rest period of one week. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 7 | 0.2353 | Core | 
+La fecha límite para entregar los documentos es el viernes. | The deadline for submitting the documents is Friday. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 6 | 0.3361 | Core | 
+El accidente se debió a una desatención del conductor. | The accident was due to the driver's inattention. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 8 | 0.9427 | Core | desatención = inattention / negligence; more formal than falta de atención
+Esta mañana tuve que hacer varias diligencias en el centro. | This morning I had to run several errands downtown. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 0.6860 | Core | diligencias = errands/formalities (Latin America; Spain: gestiones or recados); also legal proceedings
+Mudarme fue más difícil por todo el papeleo. | Moving was harder because of all the paperwork. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 0.6860 | Core | 
+Si la lesión se agrava, tendré que dejar de correr. | If the injury gets worse, I'll have to stop running. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 2.0000 | Core | 
+No te preocupes, no es nada grave. | Don't worry, it's nothing serious. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 0.9800 | Core | 
+Puso las manzanas en una cesta. | She put the apples in a basket. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 2.0000 | Core | 
+¿Compramos palomitas antes de entrar al cine? | Shall we buy popcorn before going into the cinema? |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 1.1900 | Easy | 
+Los niños siempre piden una piruleta en la tienda. | The kids always ask for a lollipop at the shop. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 1.0430 | Easy | piruleta = Spain; Latin America: paleta
+Un mendigo me pidió unas monedas en la plaza. | A beggar asked me for some coins in the square. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 2.0000 | Core | in Mexico, "mendigo" before a noun is slang for "damn/lousy"
+Para él, el domingo con la familia es sagrado. | For him, Sunday with the family is sacred. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 0.9800 | Core | 
+Prefiero cenar algo ligero antes de una carrera. | I prefer to eat something light for dinner before a race. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 2 | 1.4000 | Core | 
+Desayuné un café con una napolitana. | I had coffee with a napolitana for breakfast. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 2 | 1.4000 | Core | napolitana = chocolate-filled pastry in Spain (like a pain au chocolat)
+Se me antojó un helado después de la carrera. | I got a craving for ice cream after the race. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | antojarse: se me antoja + noun/infinitive
+Me comí un gajo de naranja para recuperar energía. | I ate an orange segment to get my energy back. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 1 | 2.0000 | Core | 
+La mesa era para seis comensales. | The table was for six diners. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 1 | 2.0000 | Core | 
+Rocío la ensalada con aceite de oliva y un poco de sal. | I sprinkle the salad with olive oil and a bit of salt. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+El restaurante estaba a tope, así que esperamos una hora. | The restaurant was packed, so we waited an hour. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 1 | 2.0000 | Core | 
+Mi amiga es chilanga, así que conoce muy bien la Ciudad de México. | My friend is from Mexico City, so she knows it very well. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | chilango/chilanga = from Mexico City (informal)
+Siento mucho orgullo cuando termino una carrera difícil. | I feel a lot of pride when I finish a hard race. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+Tiene un paladar muy exigente para el vino. | He has a very demanding palate for wine. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+En España siempre hay una tabla de embutidos para picar. | In Spain there's always a platter of cured meats to nibble on. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+En invierno, casi todo el mundo lleva un plumífero. | In winter, almost everyone wears a puffer jacket. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | plumífero = puffer jacket (Spain)
+Hace frío, ponte un jersey. | It's cold, put on a sweater. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | jersey = Spain; Latin America: suéter
+Le puse un gorrito al bebé porque hacía frío. | I put a little hat on the baby because it was cold. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+Hervimos las verduras unos diez minutos. | We boiled the vegetables for about ten minutes. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+Se dejó crecer la melena durante el invierno. | He let his hair grow long during the winter. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | la melena = long hair / mane
+En el norte de España hay mucho chirimiri en otoño. | In northern Spain there's a lot of drizzle in the autumn. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | chirimiri = Basque/Navarre word for fine drizzle
+Parecía solo un calabobos, pero acabé empapado. | It looked like just a light drizzle, but I ended up soaked. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | calabobos = fine rain that soaks you gradually (Spain)
+Hubo relámpagos toda la noche. | There was lightning all night. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+Le echó un piropo a una desconocida en la calle. | He paid a compliment to a stranger on the street. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | echar un piropo = a flirtatious compliment, often unwelcome
+La factura de la luz subió mucho este invierno. | The electricity bill went up a lot this winter. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+Si ves que se equivoca, indícaselo con tacto. | If you see that he's making a mistake, point it out to him tactfully. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | indícaselo = imperative + se lo; note the accent
+Aunque le digas el precio, no se inmutará. | Even if you tell him the price, he won't bat an eye. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | inmutarse = to flinch / be fazed; usually used in the negative
+Tengo la camisa manchada de café. | I have coffee stains on my shirt. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | 
+No seas abusón y deja que los demás también hablen. | Don't hog it all and let the others talk too. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | abusón = someone who takes advantage / bully (Spain); Latin America: abusivo
+Mi vecino es muy apañado y arregla todo él mismo. | My neighbour is very handy and fixes everything himself. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | apañado = resourceful (Spain); "estar apañado" ironically = to be in trouble
+Se desvive por ayudar a los demás. | He goes out of his way to help others. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | desvivirse por = to be devoted to / go out of one's way for
+Lo hizo con el afán de echarte una mano. | He did it out of a keen desire to give you a hand. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | afán = eagerness / zeal
+Ese restaurante tiene fama de ser caro, pero vale la pena. | That restaurant has a reputation for being expensive, but it's worth it. |  | Lessons | false | 2026-12-07 | 1970-01-01 | 0 |  | Hard | tener fama de = to have a reputation for
 
 # Running
 Corrí el Sporting Life 10K el fin de semana pasado. | I ran the Sporting Life 10K last weekend. |  | Running | false | 2026-05-10 | 2026-09-02 | 2 | 0.7000 | Core | 
