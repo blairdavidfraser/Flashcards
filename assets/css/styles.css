@@ -117,21 +117,12 @@ a:hover {
 .game-name {
     font-weight: 600;
     font-size: 16px;
-    text-align: right;
+    text-align: left;
     margin-left: 12px;
 }
 
 .game-actions {
     font-size: 14px;
-}
-
-.game-row select {
-    font-size: 14px;
-    padding: 4px 6px;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.5);
-    color: #283231;
 }
 
 /* ---------- Daily Log ---------- */

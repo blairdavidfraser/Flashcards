@@ -36,20 +36,18 @@ function buildGameMenu() {
 
     const logBlock = document.getElementById("dailyLogBlock");
     for (const lang of languages) {
-        const selectId = `deckSelect_${lang.replace(/\W+/g, '_')}`;
-        const options = decksByLang[lang].map(d => `<option value="${d}">${d}</option>`).join('');
         const block = document.createElement("div");
         block.className = "language-block";
-        block.innerHTML = `
+        const rows = decksByLang[lang].map(deck => `
             <div class="game-row">
-                <span class="game-name">${lang}</span>
-                <select id="${selectId}">${options}</select>
+                <span class="game-name">${deck}</span>
                 <div class="game-actions">
-                    <a href="#" onclick="selectGame(document.getElementById('${selectId}').value,'${lang}'); return false;">Learn</a> ::
-                    <a href="#" onclick="editGameDataset(document.getElementById('${selectId}').value,'${lang}'); return false;">Edit</a> ::
-                    <a href="#" onclick="statistics(document.getElementById('${selectId}').value,'${lang}'); return false;">Statistics</a>
+                    <a href="#" onclick="selectGame('${deck}','${lang}'); return false;">Learn</a> ::
+                    <a href="#" onclick="editGameDataset('${deck}','${lang}'); return false;">Edit</a> ::
+                    <a href="#" onclick="statistics('${deck}','${lang}'); return false;">Statistics</a>
                 </div>
-            </div>`;
+            </div>`).join('');
+        block.innerHTML = `<div class="language-title">${lang}</div>${rows}`;
         container.insertBefore(block, logBlock);
     }
 }
