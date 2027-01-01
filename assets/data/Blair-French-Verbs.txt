@@ -1,4 +1,4 @@
-# front | back | emoji | category | favourite | added | lastSeen | seen | penalty | level | comment
+# front | back | emoji | category | favourite | added | lastSeen | seen | grade | rank | comment
 #
 # The above header line is the schema of this file. Use it when creating new cards, along
 # with the detailed description of each field which follows.
@@ -36,19 +36,18 @@
 #   - Gives the number of times this card has been seen by user.
 #   - When generating new cards, use 0 for seen.
 #
-# penalty :: integer
-#   - Represents a score, that gets higher when the user ranks the card hard.
-#   - Increases as the card is shown repeatedly and ranked hard.
-#   - Increases faster if the card is ranked hard on each presentation.
-#   - An empty penalty means the card has not been seen and should correpond with seen=0.
-#   - When generating new cards, leave the penalty column empty.
+# grade :: float (1.0–3.0)
+#   - Represents the historical difficulty of the card (exponential moving average of past ratings).
+#   - 1.0 = well known; 3.0 = very hard.
+#   - An empty grade means the card has not been seen (seen=0).
+#   - When generating new cards, leave the grade column empty.
 #
-# level :: string of (Hard, Core, Easy, Cold)
+# rank :: string of (Hard, Core, Easy, Cold)
 #   - Hard: the user finds the card very hard; shown in the Hard set and included in Normal.
 #   - Core: normally difficult; shown in Normal and New sets.
 #   - Easy: too easy; shown only when studying the Review set.
 #   - Cold: snoozed indefinitely; not shown in any game mode.
-#   - When generating new cards, populate level as Hard.
+#   - When generating new cards, populate rank as Hard.
 #
 # comment :: string
 #   - Useful for learning tips.
@@ -92,53 +91,53 @@
 
 # >>> Present Tense
 
-Je suis touriste. | I'm a tourist. |  | Present | false | 2026-04-22 | 2026-10-02 | 8 | 0.0823 | Easy | 
-Je suis canadien. | I'm Canadian. |  | Present | false | 2026-04-22 | 2026-10-01 | 7 | 0.1176 | Easy | 
-Nous sommes deux. | There are two of us. |  | Present | false | 2026-04-22 | 2026-10-03 | 10 | 0.1160 | Core | 
-J'ai une réservation. | I have a reservation. |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 0.0895 | Core | 
-J'ai faim. | I'm hungry. |  | Present | false | 2026-04-22 | 2026-10-02 | 10 | 0.1153 | Easy | avoir faim = to be hungry; literally "to have hunger"
-J'ai soif. | I'm thirsty. |  | Present | false | 2026-04-22 | 2026-10-01 | 9 | 0.1400 | Easy | avoir soif = to be thirsty; literally "to have thirst"
-Je vais à la gare. | I'm going to the train station. |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 0.1404 | Core | 
-Je vais à pied. | I'm going on foot. |  | Present | false | 2026-04-22 | 2026-10-03 | 10 | 0.0824 | Easy | 
-Je prends le menu à vingt euros. | I'll have the set menu at twenty euros. |  | Present | false | 2026-04-22 | 2026-10-02 | 12 | 0.1271 | Easy | prendre = to take/have; used naturally for ordering
-Je prends le métro. | I'm taking the metro. |  | Present | false | 2026-04-22 | 2026-10-02 | 11 | 0.0933 | Easy | 
-Je mange ici ce soir. | I'm eating here tonight. |  | Present | false | 2026-04-22 | 2026-10-01 | 9 | 0.1153 | Easy | 
-Je bois de l'eau, s'il vous plaît. | I'll have water, please. |  | Present | false | 2026-04-22 | 2026-10-02 | 12 | 0.0980 | Easy | 
-Je parle un peu français. | I speak a little French. |  | Present | false | 2026-04-22 | 2026-09-26 | 1 | 0.0000 | Core | 
-Je ne comprends pas. | I don't understand. |  | Present | false | 2026-04-22 | 2026-10-05 | 9 | 0.0930 | Easy | 
-Je cherche l'hôtel Lumière. | I'm looking for the Hôtel Lumière. |  | Present | false | 2026-04-22 | 2026-10-01 | 7 | 0.1176 | Easy | 
-Je cherche un restaurant pas trop cher. | I'm looking for a restaurant that's not too expensive. |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 0.1160 | Core | 
-Je veux une chambre pour deux nuits. | I want a room for two nights. |  | Present | false | 2026-04-22 | 2026-10-05 | 14 | 0.0604 | Core | 
-Je dois partir tôt demain matin. | I have to leave early tomorrow morning. |  | Present | false | 2026-04-22 | 2026-10-03 | 18 | 0.1079 | Core | 
-J'arrive demain soir. | I'm arriving tomorrow evening. |  | Present | false | 2026-04-22 | 2026-10-03 | 11 | 0.0807 | Core | 
-Je reste trois nuits. | I'm staying three nights. |  | Present | false | 2026-04-22 | 2026-10-05 | 13 | 0.2194 | Core | 
-Je réserve une table pour ce soir. | I'm booking a table for tonight. |  | Present | false | 2026-04-22 | 2026-10-05 | 10 | 0.0980 | Easy | 
-Je paie par carte. | I'm paying by card. |  | Present | false | 2026-04-22 | 2026-10-02 | 7 | 0.1176 | Easy | 
-Je ne sais pas. | I don't know. |  | Present | false | 2026-04-22 | 2026-10-02 | 10 | 0.1123 | Easy | 
-Je connais bien ce quartier. | I know this neighbourhood well. |  | Present | false | 2026-04-22 | 2026-10-03 | 17 | 0.0895 | Core | 
-Il fait beau aujourd'hui. | The weather is nice today. |  | Present | false | 2026-04-22 | 2026-10-03 | 15 | 0.0832 | Core | faire + weather: il fait beau/chaud/froid/mauvais
-Il fait chaud ici. | It's hot in here. |  | Present | false | 2026-04-22 | 2026-10-02 | 9 | 0.1400 | Easy | 
-Le train part à quelle heure? | What time does the train leave? |  | Present | false | 2026-04-22 | 2026-10-05 | 13 | 0.2827 | Core | 
-Le bus arrive dans dix minutes. | The bus arrives in ten minutes. |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 0.0807 | Core | 
-On peut marcher jusqu'à la plage? | Can we walk to the beach? |  | Present | false | 2026-10-07 | 2026-10-02 | 3 | 2.5100 | Hard | on peut = we can / one can; very common in spoken French
-Ça coûte combien? | How much does it cost? |  | Present | false | 2026-04-22 | 2026-10-03 | 13 | 0.1484 | Core | 
-Est-ce que vous avez une table pour deux? | Do you have a table for two? |  | Present | false | 2026-10-08 | 2026-10-08 | 3 | 2.7000 | Core | 
+Je suis touriste. | I'm a tourist. |  | Present | false | 2026-04-22 | 2026-10-02 | 8 | 1.0823 | Easy | 
+Je suis canadien. | I'm Canadian. |  | Present | false | 2026-04-22 | 2026-10-01 | 7 | 1.1176 | Easy | 
+Nous sommes deux. | There are two of us. |  | Present | false | 2026-04-22 | 2026-10-03 | 10 | 1.1160 | Core | 
+J'ai une réservation. | I have a reservation. |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 1.0895 | Core | 
+J'ai faim. | I'm hungry. |  | Present | false | 2026-04-22 | 2026-10-02 | 10 | 1.1153 | Easy | avoir faim = to be hungry; literally "to have hunger"
+J'ai soif. | I'm thirsty. |  | Present | false | 2026-04-22 | 2026-10-01 | 9 | 1.1400 | Easy | avoir soif = to be thirsty; literally "to have thirst"
+Je vais à la gare. | I'm going to the train station. |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 1.1404 | Core | 
+Je vais à pied. | I'm going on foot. |  | Present | false | 2026-04-22 | 2026-10-03 | 10 | 1.0824 | Easy | 
+Je prends le menu à vingt euros. | I'll have the set menu at twenty euros. |  | Present | false | 2026-04-22 | 2026-10-02 | 12 | 1.1271 | Easy | prendre = to take/have; used naturally for ordering
+Je prends le métro. | I'm taking the metro. |  | Present | false | 2026-04-22 | 2026-10-02 | 11 | 1.0933 | Easy | 
+Je mange ici ce soir. | I'm eating here tonight. |  | Present | false | 2026-04-22 | 2026-10-01 | 9 | 1.1153 | Easy | 
+Je bois de l'eau, s'il vous plaît. | I'll have water, please. |  | Present | false | 2026-04-22 | 2026-10-02 | 12 | 1.0980 | Easy | 
+Je parle un peu français. | I speak a little French. |  | Present | false | 2026-04-22 | 2026-09-26 | 1 | 1.0000 | Core | 
+Je ne comprends pas. | I don't understand. |  | Present | false | 2026-04-22 | 2026-10-05 | 9 | 1.0930 | Easy | 
+Je cherche l'hôtel Lumière. | I'm looking for the Hôtel Lumière. |  | Present | false | 2026-04-22 | 2026-10-01 | 7 | 1.1176 | Easy | 
+Je cherche un restaurant pas trop cher. | I'm looking for a restaurant that's not too expensive. |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 1.1160 | Core | 
+Je veux une chambre pour deux nuits. | I want a room for two nights. |  | Present | false | 2026-04-22 | 2026-10-05 | 14 | 1.0604 | Core | 
+Je dois partir tôt demain matin. | I have to leave early tomorrow morning. |  | Present | false | 2026-04-22 | 2026-10-03 | 18 | 1.1079 | Core | 
+J'arrive demain soir. | I'm arriving tomorrow evening. |  | Present | false | 2026-04-22 | 2026-10-03 | 11 | 1.0807 | Core | 
+Je reste trois nuits. | I'm staying three nights. |  | Present | false | 2026-04-22 | 2026-10-05 | 13 | 1.2194 | Core | 
+Je réserve une table pour ce soir. | I'm booking a table for tonight. |  | Present | false | 2026-04-22 | 2026-10-05 | 10 | 1.0980 | Easy | 
+Je paie par carte. | I'm paying by card. |  | Present | false | 2026-04-22 | 2026-10-02 | 7 | 1.1176 | Easy | 
+Je ne sais pas. | I don't know. |  | Present | false | 2026-04-22 | 2026-10-02 | 10 | 1.1123 | Easy | 
+Je connais bien ce quartier. | I know this neighbourhood well. |  | Present | false | 2026-04-22 | 2026-10-03 | 17 | 1.0895 | Core | 
+Il fait beau aujourd'hui. | The weather is nice today. |  | Present | false | 2026-04-22 | 2026-10-03 | 15 | 1.0832 | Core | faire + weather: il fait beau/chaud/froid/mauvais
+Il fait chaud ici. | It's hot in here. |  | Present | false | 2026-04-22 | 2026-10-02 | 9 | 1.1400 | Easy | 
+Le train part à quelle heure? | What time does the train leave? |  | Present | false | 2026-04-22 | 2026-10-05 | 13 | 1.2827 | Core | 
+Le bus arrive dans dix minutes. | The bus arrives in ten minutes. |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 1.0807 | Core | 
+On peut marcher jusqu'à la plage? | Can we walk to the beach? |  | Present | false | 2026-10-07 | 2026-10-02 | 3 | 3.0000 | Hard | on peut = we can / one can; very common in spoken French
+Ça coûte combien? | How much does it cost? |  | Present | false | 2026-04-22 | 2026-10-03 | 13 | 1.1484 | Core | 
+Est-ce que vous avez une table pour deux? | Do you have a table for two? |  | Present | false | 2026-10-08 | 2026-10-08 | 3 | 3.0000 | Core | 
 Est-ce que vous avez une chambre de libre? | Do you have a room available? |  | Present | false | 2026-10-08 | 2026-10-03 | 2 | 3.0000 | Hard | 
-Vous parlez anglais? | Do you speak English? |  | Present | false | 2026-04-22 | 2026-10-03 | 11 | 0.0403 | Easy | Rising intonation question — natural in spoken French
+Vous parlez anglais? | Do you speak English? |  | Present | false | 2026-04-22 | 2026-10-03 | 11 | 1.0403 | Easy | Rising intonation question — natural in spoken French
 Est-ce que vous acceptez les cartes? | Do you accept cards? |  | Present | false | 2026-10-08 | 2026-10-03 | 2 | 3.0000 | Hard | 
-Le musée est ouvert aujourd'hui? | Is the museum open today? |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 0.1716 | Easy | 
-Où est la station de métro la plus proche? | Where is the nearest metro station? |  | Present | false | 2026-10-04 | 2026-10-05 | 6 | 2.1681 | Core | 
-Où est-ce qu'on prend le bus? | Where do we catch the bus? |  | Present | false | 2026-10-04 | 2026-10-05 | 7 | 1.8176 | Core | 
-Est-ce qu'il y a un distributeur près d'ici? | Is there an ATM nearby? |  | Present | false | 2026-10-04 | 2026-10-05 | 8 | 1.8253 | Core | distributeur = ATM in France; also called DAB
-Vous pouvez m'appeler un taxi? | Can you call me a taxi? |  | Present | false | 2026-10-04 | 2026-10-05 | 6 | 0.6483 | Core | 
+Le musée est ouvert aujourd'hui? | Is the museum open today? |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 1.1716 | Easy | 
+Où est la station de métro la plus proche? | Where is the nearest metro station? |  | Present | false | 2026-10-04 | 2026-10-05 | 6 | 3.0000 | Core | 
+Où est-ce qu'on prend le bus? | Where do we catch the bus? |  | Present | false | 2026-10-04 | 2026-10-05 | 7 | 2.8176 | Core | 
+Est-ce qu'il y a un distributeur près d'ici? | Is there an ATM nearby? |  | Present | false | 2026-10-04 | 2026-10-05 | 8 | 2.8253 | Core | distributeur = ATM in France; also called DAB
+Vous pouvez m'appeler un taxi? | Can you call me a taxi? |  | Present | false | 2026-10-04 | 2026-10-05 | 6 | 1.6483 | Core | 
 Vous pouvez répéter plus lentement? | Can you repeat more slowly? |  | Present | false | 2026-10-10 | 2026-10-05 | 2 | 3.0000 | Hard | 
-Qu'est-ce que vous recommandez? | What do you recommend? |  | Present | false | 2026-04-22 | 2026-10-05 | 18 | 0.3918 | Core | 
-C'est compris dans le prix? | Is it included in the price? |  | Present | false | 2026-04-22 | 2026-10-05 | 16 | 0.1080 | Core | 
-Vous avez du wifi? | Do you have wifi? |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 0.1160 | Easy | 
-Le petit-déjeuner est inclus? | Is breakfast included? |  | Present | false | 2026-04-22 | 2026-10-03 | 17 | 0.0980 | Core | 
-Est-ce que je peux voir la chambre? | Can I see the room? |  | Present | false | 2026-10-05 | 2026-10-05 | 7 | 0.7007 | Core | 
-Il faut réserver à l'avance? | Do you need to book in advance? |  | Present | false | 2026-10-05 | 2026-10-05 | 8 | 0.6655 | Core | il faut = it is necessary / you need to; impersonal, very common
+Qu'est-ce que vous recommandez? | What do you recommend? |  | Present | false | 2026-04-22 | 2026-10-05 | 18 | 1.3918 | Core | 
+C'est compris dans le prix? | Is it included in the price? |  | Present | false | 2026-04-22 | 2026-10-05 | 16 | 1.1080 | Core | 
+Vous avez du wifi? | Do you have wifi? |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 1.1160 | Easy | 
+Le petit-déjeuner est inclus? | Is breakfast included? |  | Present | false | 2026-04-22 | 2026-10-03 | 17 | 1.0980 | Core | 
+Est-ce que je peux voir la chambre? | Can I see the room? |  | Present | false | 2026-10-05 | 2026-10-05 | 7 | 1.7007 | Core | 
+Il faut réserver à l'avance? | Do you need to book in advance? |  | Present | false | 2026-10-05 | 2026-10-05 | 8 | 1.6655 | Core | il faut = it is necessary / you need to; impersonal, very common
 Qu'est-ce qu'il y a à faire ici? | What is there to do here? |  | Present | false | 2026-10-06 | 2026-10-01 | 1 | 3.0000 | Hard | 
-Le service est compris? | Is service included? |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 0.2031 | Core | 
-Vous avez un menu en anglais? | Do you have a menu in English? |  | Present | false | 2026-04-22 | 2026-10-03 | 9 | 0.0577 | Easy | 
-Ça prend combien de temps? | How long does it take? |  | Present | false | 2026-10-05 | 2026-10-05 | 8 | 0.8683 | Core | 
+Le service est compris? | Is service included? |  | Present | false | 2026-04-22 | 2026-10-03 | 12 | 1.2031 | Core | 
+Vous avez un menu en anglais? | Do you have a menu in English? |  | Present | false | 2026-04-22 | 2026-10-03 | 9 | 1.0577 | Easy | 
+Ça prend combien de temps? | How long does it take? |  | Present | false | 2026-10-05 | 2026-10-05 | 8 | 1.8683 | Core | 

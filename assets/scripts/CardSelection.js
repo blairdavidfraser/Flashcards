@@ -4,16 +4,17 @@
 // Pure query functions that pick one card from a list.
 // recentlyUsed is a Set; cards in it are excluded when possible.
 //=============================================================================
+import { GRADE_DEFAULT, GRADE_MIN } from "./GlobalParameters.js"
 
 function weight(card) {
-    const grade = card.grade == null ? 1 : Math.max(card.grade, 0.1);
-    return grade / (1 + card.seen * 0.2);
+    return Math.max(card.grade ?? GRADE_DEFAULT, GRADE_MIN);
 }
 
-// Weighted random pick: harder cards (higher grade) and less-seen cards (lower seen count)
-// get a larger share of the probability. Cards in recentlyUsed are excluded; if that would
-// leave no candidates the full list is used as a fallback. Weights are normalized and a
-// single uniform draw walks the cumulative sum to pick one card.
+// Weighted random pick: cards with a higher grade (harder/less familiar) get a larger share
+// of the probability. Easy cards have grade=0 stored, so GRADE_MIN always floors them to a
+// small but non-zero weight. Cards in recentlyUsed are excluded; if that would leave no
+// candidates the full list is used as a fallback. Weights are normalized and a single uniform
+// draw walks the cumulative sum to pick one card.
 export function RandomByGrade(cards, recentlyUsed = new Set()) {
     const eligible = cards.filter(c => !recentlyUsed.has(c));
     const pool = eligible.length > 0 ? eligible : cards;

@@ -57,11 +57,12 @@ describe('DeckSelection', function () {
             assert.equal(result[0].front, 'a');
         });
 
-        it('sorts by lastSeen ascending (least recently seen first)', function () {
+        it('returns both cards (order randomized by Fisher-Yates)', function () {
             const old = makeCard({ front: 'old', lastSeen: 1000 });
             const recent = makeCard({ front: 'recent', lastSeen: 9000 });
             const result = ByRank([recent, old]);
-            assert.equal(result[0].front, 'old');
+            assert.equal(result.length, 2);
+            assert.isTrue(result.some(c => c.front === 'old') && result.some(c => c.front === 'recent'));
         });
 
     });

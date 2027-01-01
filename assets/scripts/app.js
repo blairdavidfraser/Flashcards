@@ -12,6 +12,36 @@ import { ApplicationScreenDailyLog } from "./ApplicationScreenDailyLog.js"
 export const gameplay = new Gameplay(console);
 gameplay.direction = "recall";
 
+dataMigrationGradeV2();
+
+//=============================================================================
+// Data Migration — remove this function once all devices have run it once.
+//=============================================================================
+function dataMigrationGradeV2() {
+    if (typeof localStorage === 'undefined') return;
+    if (localStorage.getItem('dotlingo-grade-v2')) return;
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || key.startsWith('dotlingo-')) continue; // skip system keys; deck keys are name_language
+        try {
+            const data = JSON.parse(localStorage.getItem(key));
+            if (!Array.isArray(data)) continue;
+            let changed = false;
+            for (const item of data) {
+                if (item.type !== 'Card') continue;
+                const g = item.grade ?? item.penalty;
+                if (g != null) {
+                    item.grade = Math.min(g + 1, 3.0);
+                    delete item.penalty;
+                    changed = true;
+                }
+            }
+            if (changed) localStorage.setItem(key, JSON.stringify(data));
+        } catch { /* not a valid deck — skip */ }
+    }
+    localStorage.setItem('dotlingo-grade-v2', '1');
+}
+
 
 //=============================================================================
 // Menu and Game Configuration

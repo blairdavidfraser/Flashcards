@@ -445,32 +445,6 @@ dedicated migration step (see Step 3).
 
 ---
 
-## Step 3: Data Migration
-
-**User prerequisite:** push current progress to GitHub before this step.
-
-- Script to update all `assets/data/Blair-Spanish-*.txt` files: add 1 to each non-null
-  grade value, cap at 3.0, update column header comment from `penalty` to `grade`.
-- Add startup migration in app: on load, if `dotlingo-grade-v2` flag absent in localStorage,
-  add 1 to every non-null grade in every stored deck, save back, set the flag.
-- No other changes in this step. User updates app; migration runs once automatically.
-
----
-
-## Step 4: Behavior Changes
-
-After data is in the 1–3 range:
-
-- Update `GlobalParameters`: `GRADE_STRUGGLE_THRESHOLD = 2.8`, add `GRADE_DEFAULT = 3.0`,
-  `GRADE_MAX = 3.0`, `GRADE_MIN = 0.1`, `RECALL_CORE_DECK_SIZE = 100`.
-- `RandomByGrade`: weight = `max(grade ?? GRADE_DEFAULT, GRADE_MIN)`; remove seen-count
-  denominator. `gradeCard` sets Easy grade to 0, so `GRADE_MIN` always floors Easy cards.
-- `ByRank` and `ByCustom`: add Fisher-Yates shuffle to output.
-- `gradeCard`: Easy rank sets `grade = 0` directly; apply ice whenever `rank === 'Hard'`;
-  remove any remaining difficulty=4 path.
-
----
-
 ## Step 5: Preset System and Settings Screen
 
 - Replace rank buttons in the config screen with RecallCore / RecallReview /

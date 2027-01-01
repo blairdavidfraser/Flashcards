@@ -25,34 +25,67 @@ describe('CardScoring', function () {
 
         it('sets rank to the passed value', function () {
             const c = new Card({ front: 'a', back: 'b' });
-            gradeCard(c, 2, CardRank.Easy);
+            gradeCard(c, 1, CardRank.Easy);
             assert.equal(c.rank, CardRank.Easy);
         });
 
-        it('sets grade to difficulty-1 on first rating', function () {
-            const c = new Card({ front: 'a', back: 'b' });
-            gradeCard(c, 3, CardRank.Core); // grade = 3-1 = 2
-            assert.equal(c.grade, 2);
-        });
-
-        it('sets grade to 0 when first rating is easiest', function () {
-            const c = new Card({ front: 'a', back: 'b' });
-            gradeCard(c, 1, CardRank.Core); // difficulty - 1 = 0
+        it('Easy rank sets grade to 0 directly regardless of input', function () {
+            const c = new Card({ front: 'a', back: 'b', grade: 2.5 });
+            gradeCard(c, 1, CardRank.Easy);
             assert.equal(c.grade, 0);
         });
 
-        it('blends grade via EMA on subsequent ratings', function () {
+        it('Easy rank sets grade to 0 even on first rating', function () {
             const c = new Card({ front: 'a', back: 'b' });
-            gradeCard(c, 3, CardRank.Core); // first: grade = 2
-            gradeCard(c, 1, CardRank.Core); // second: (0.7 * 2) + (0.3 * 0) = 1.4
-            assert.approximately(c.grade, 1.4, 0.001);
+            gradeCard(c, 1, CardRank.Easy);
+            assert.equal(c.grade, 0);
         });
 
-        it('sets added to future timestamp when difficulty is 4 (ice)', function () {
+        it('Core rank sets grade to input on first rating', function () {
+            const c = new Card({ front: 'a', back: 'b' });
+            gradeCard(c, 3, CardRank.Core);
+            assert.equal(c.grade, 3);
+        });
+
+        it('demoting from Easy to Core sets grade to input directly (not EMA from 0)', function () {
+            const c = new Card({ front: 'a', back: 'b' });
+            gradeCard(c, 1, CardRank.Easy);   // grade = 0
+            gradeCard(c, 3, CardRank.Core);   // should be 3, not 0.9
+            assert.equal(c.grade, 3);
+        });
+
+        it('Core rank blends input via EMA on subsequent ratings', function () {
+            const c = new Card({ front: 'a', back: 'b' });
+            gradeCard(c, 2, CardRank.Core); // first: grade = 2
+            gradeCard(c, 2, CardRank.Core); // second: (0.7 * 2) + (0.3 * 2) = 2
+            assert.approximately(c.grade, 2, 0.001);
+            gradeCard(c, 1, CardRank.Core); // third: (0.7 * 2) + (0.3 * 1) = 1.7
+            assert.approximately(c.grade, 1.7, 0.001);
+        });
+
+        it('caps grade at GRADE_MAX (3.0)', function () {
+            const c = new Card({ front: 'a', back: 'b', grade: 3.0 });
+            gradeCard(c, 3, CardRank.Core); // EMA: (0.7 * 3) + (0.3 * 3) = 3 — already at cap
+            assert.isAtMost(c.grade, 3.0);
+        });
+
+        it('Hard rank triggers ice delay (added set to future)', function () {
             const c = new Card({ front: 'a', back: 'b' });
             const before = Date.now();
-            gradeCard(c, 4, CardRank.Cold);
+            gradeCard(c, 3, CardRank.Hard);
             assert.isAbove(c.added, before + 1000);
+        });
+
+        it('Hard rank also grades via EMA', function () {
+            const c = new Card({ front: 'a', back: 'b' });
+            gradeCard(c, 3, CardRank.Hard);
+            assert.equal(c.grade, 3);
+        });
+
+        it('Core rank does not trigger ice delay', function () {
+            const c = new Card({ front: 'a', back: 'b', added: 1000 });
+            gradeCard(c, 3, CardRank.Core);
+            assert.isAtMost(c.added, Date.now());
         });
 
     });

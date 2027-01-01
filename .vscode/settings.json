@@ -1,0 +1,3 @@
+{
+    "vitest.include": ["assets/tests/**/*Tests.js"]
+}

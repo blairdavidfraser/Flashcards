@@ -1,4 +1,4 @@
-const CACHE = 'dotlingo-v23';
+const CACHE = 'dotlingo-v24';
 
 const PRECACHE = [
     './',

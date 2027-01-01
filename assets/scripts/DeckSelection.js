@@ -5,28 +5,39 @@
 // All functions filter out future-dated and Cold cards.
 //=============================================================================
 import { CardRank } from "./CardRank.js"
-import { GRADE_STRUGGLE_THRESHOLD, GRADE_MAX_HARD_ADDITIONS } from "./GlobalParameters.js"
+import { GRADE_STRUGGLE_THRESHOLD, GRADE_MAX_HARD_ADDITIONS, RECALL_CORE_DECK_SIZE } from "./GlobalParameters.js"
+
+function fisherYates(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
 
 // Returns all eligible cards matching the given ranks and categories, sorted by lastSeen
-// ascending so the least-recently-seen cards come first. Cold cards and future-dated cards
-// (added > now) are always excluded. Pass ranks=null to include all non-Cold ranks.
+// ascending so the least-recently-seen cards come first, then Fisher-Yates shuffled for
+// randomized presentation. Cold cards and future-dated cards (added > now) are always
+// excluded. Pass ranks=null to include all non-Cold ranks.
 export function ByRank(deck, { ranks = null, categories = new Set(), now = Date.now() } = {}) {
     let cards = deck.filter(c => c.added <= now && c.rank !== CardRank.Cold);
     if (categories.size > 0) cards = cards.filter(c => categories.has(c.category));
     if (ranks !== null) cards = cards.filter(c => ranks.includes(c.rank));
-    return cards.sort((a, b) => (a.lastSeen ?? 0) - (b.lastSeen ?? 0));
+    cards.sort((a, b) => (a.lastSeen ?? 0) - (b.lastSeen ?? 0));
+    return fisherYates(cards);
 }
 
-// Blends Core and Hard cards for a normal study session. Starts with all Core cards, counts
-// how many are "struggling" (grade null or above GRADE_STRUGGLE_THRESHOLD), then fills up to
-// GRADE_MAX_HARD_ADDITIONS Hard card slots — reduced one-for-one by struggling Core cards so
-// the session isn't overwhelmed with hard material when Core is already difficult.
+// Blends Core and Hard cards for a normal study session. Starts with all Core cards (capped
+// at RECALL_CORE_DECK_SIZE), counts how many are "struggling" (grade null or above
+// GRADE_STRUGGLE_THRESHOLD), then fills up to GRADE_MAX_HARD_ADDITIONS Hard card slots —
+// reduced one-for-one by struggling Core cards so the session isn't overwhelmed with hard
+// material when Core is already difficult. Result is Fisher-Yates shuffled.
 export function ByCustom(deck, { categories = new Set(), now = Date.now() } = {}) {
-    const normal = ByRank(deck, { ranks: [CardRank.Core], categories, now });
+    const normal = ByRank(deck, { ranks: [CardRank.Core], categories, now }).slice(0, RECALL_CORE_DECK_SIZE);
     const struggle = normal.filter(c => c.grade === null || c.grade >= GRADE_STRUGGLE_THRESHOLD).length;
     const hard = ByRank(deck, { ranks: [CardRank.Hard], categories, now })
         .slice(0, Math.max(0, GRADE_MAX_HARD_ADDITIONS - struggle));
-    return hard.concat(normal);
+    return fisherYates(hard.concat(normal));
 }
 
 // Groups cards by category and returns one randomly chosen eligible group for sequential

@@ -89,9 +89,8 @@ describe('CardSelection', function () {
             assert.isAbove(counts.high, counts.low, 'high-grade card should be picked more often');
         });
 
-        it('treats null grade as priority 1', function () {
+        it('treats null grade as GRADE_DEFAULT (3.0) weight', function () {
             const c = makeCard({ grade: null, seen: 0 });
-            // priority = 1 / (1 + 0) = 1
             assert.strictEqual(RandomByGrade([c]), c);
         });
 

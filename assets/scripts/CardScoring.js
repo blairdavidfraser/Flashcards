@@ -3,30 +3,36 @@
 //
 // Pure functions for grading cards and formatting grade/rank labels.
 // gradeCard() is the only command; all others are queries.
+//
+// gradeCard input values (1–3) map to the difficulty buttons:
+//   ←  Easy button : input=1, rank=Easy  → grade set to 0 directly (clean signal)
+//   1  2  3 buttons: input=1/2/3, rank=Core → EMA blend toward input
+//   →  Hard button : input=3, rank=Hard  → EMA blend toward 3 + ice delay applied
 //=============================================================================
-import { GRADE_EMA_ALPHA, ICE_DELAY_DAYS } from "./GlobalParameters.js"
+import { CardRank } from "./CardRank.js"
+import { GRADE_EMA_ALPHA, GRADE_MAX, ICE_DELAY_DAYS } from "./GlobalParameters.js"
 import { parseDate, formatDate } from "./Utilities.js"
 
-export function gradeCard(card, difficulty, rank) {
+export function gradeCard(card, input, rank) {
     card.seen++;
     card.lastSeen = Date.now();
     card.rank = rank;
 
-    // If the user grades a card as "->" to re-push it into the hard deck, 
-    // we delay its next appearance by ICE_DELAY_DAYS.
-    if (difficulty === 4) {
+    if (rank === CardRank.Hard) {
         card.added = Date.now() + ICE_DELAY_DAYS * 24 * 60 * 60 * 1000;
     }
 
-    // Difficulty buttons send 1–4; map to a 0–3 contribution (Easy=0, Hard=3).
-    // On first rating, grade is set directly to contribution. On repeat ratings,
-    // it blends α=30% of the new contribution into the existing grade via EMA:
-    // pressing Easy repeatedly drives grade toward 0; pressing Hard drives it toward 3.
-    // Higher grade = shown more often.
-    const contribution = Math.max(0, difficulty - 1);
-    card.grade = card.grade == null
-        ? contribution
-        : (1 - GRADE_EMA_ALPHA) * card.grade + GRADE_EMA_ALPHA * contribution;
+    // Easy is a clean signal: collapse grade to 0 regardless of history.
+    // All other ranks blend the input into the existing grade via EMA and cap at GRADE_MAX.
+    // grade=0 means the card was Easy — treat demotion back to Core as a fresh rating so
+    // the grade lands in the normal 1–3 range immediately rather than EMA-blending from 0.
+    if (rank === CardRank.Easy) {
+        card.grade = 0;
+    } else {
+        card.grade = (card.grade == null || card.grade === 0)
+            ? input
+            : Math.min((1 - GRADE_EMA_ALPHA) * card.grade + GRADE_EMA_ALPHA * input, GRADE_MAX);
+    }
 }
 
 export function gradeLabel(grade) {
