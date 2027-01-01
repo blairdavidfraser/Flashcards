@@ -625,6 +625,38 @@ textarea {
     margin: 10px auto;
 }
 
+/* ---------- Utilities (continued) ---------- */
+
+.muted-text {
+    color: #888;
+    font-size: 12px;
+}
+
+/* ---------- Settings Screen ---------- */
+
+.settings-area {
+    padding: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.settings-version {
+    font-size: 11px;
+    text-align: center;
+    padding: 4px 0 8px;
+}
+
+.settings-item {
+    padding: 14px 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.settings-item:hover {
+    text-decoration: underline;
+}
+
 /* ---------- Mobile tweaks ---------- */
 
 @media (max-width: 600px) {

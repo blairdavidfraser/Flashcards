@@ -7,7 +7,7 @@
 import { Card } from "./Card.js"
 import { CardRank } from "./CardRank.js"
 import { gradeCard } from "./CardScoring.js"
-import { RandomByGrade, Ordered } from "./CardSelection.js"
+import { RandomByGrade, RandomUniform, Ordered } from "./CardSelection.js"
 import { ByRank, ByCustom, ByCategory } from "./DeckSelection.js"
 import { GRADE_STRUGGLE_THRESHOLD, GRADE_MAX_HARD_ADDITIONS, ICE_DELAY_DAYS, RECENCY_EXCLUSION_SIZE } from "./GlobalParameters.js"
 
@@ -17,6 +17,7 @@ export class Game {
     #enabled = null;
     #recent = [];
     #rank = 'normal';
+    #cardSelector = 'grade'; // 'grade' | 'uniform'
     #conversationMode = false;
     #conversationQueue = [];
 
@@ -29,6 +30,18 @@ export class Game {
 
     get rank() { return this.#rank; }
     set rank(v) { this.#rank = v; this.#enabled = null; }
+
+    setPreset(preset) {
+        this.#conversationMode = (preset === 'RecallSequential');
+        this.#conversationQueue = [];
+        switch (preset) {
+            case 'RecallCore':        this.#rank = 'normal'; this.#cardSelector = 'grade';   this.direction = 'recall';      break;
+            case 'RecallReview':      this.#rank = 'review'; this.#cardSelector = 'grade';   this.direction = 'recall';      break;
+            case 'RecognitionReview': this.#rank = 'review'; this.#cardSelector = 'uniform'; this.direction = 'recognition'; break;
+            case 'RecallSequential':  this.#rank = 'normal'; this.#cardSelector = 'grade';   this.direction = 'recall';      break;
+        }
+        this.#enabled = null;
+    }
 
     get conversationMode() { return this.#conversationMode; }
     set conversationMode(v) { this.#conversationMode = v; this.#enabled = null; this.#conversationQueue = []; }
@@ -130,7 +143,7 @@ export class Game {
 
         switch (this.#rank) {
             case 'review':
-                this.#enabled = ByRank(deck, { ranks: [CardRank.Easy], categories }).slice(0, 100);
+                this.#enabled = ByRank(deck, { ranks: [CardRank.Easy], categories });
                 break;
             case 'normal':
                 this.#enabled = ByCustom(deck, { categories });
@@ -163,7 +176,9 @@ export class Game {
         }
 
         if (this.#enabled == null) this.#initialize();
-        const card = RandomByGrade(this.#enabled, new Set(this.#recent));
+        const card = this.#cardSelector === 'uniform'
+            ? RandomUniform(this.#enabled, new Set(this.#recent))
+            : RandomByGrade(this.#enabled, new Set(this.#recent));
         if (card) {
             this.#recent.push(card);
             if (this.#recent.length > this.configuration.recency) this.#recent.shift();
@@ -193,6 +208,26 @@ export class Game {
             review: ByRank(deck, { ranks: [CardRank.Easy], categories }).length,
             all: ByRank(deck, { ranks: null, categories }).length,
             cold,
+        };
+    }
+
+    presetCounts() {
+        const { categories, onlyFavourites } = this.configuration;
+        const deck = onlyFavourites ? this.#deck.filter(c => c.favourite === true) : this.#deck;
+
+        const normalCards = ByRank(deck, { ranks: [CardRank.Core], categories });
+        const struggle = normalCards.filter(c => c.grade === null || c.grade >= GRADE_STRUGGLE_THRESHOLD).length;
+        const hardCapped = ByRank(deck, { ranks: [CardRank.Hard], categories })
+            .slice(0, Math.max(0, GRADE_MAX_HARD_ADDITIONS - struggle));
+        const easyCards = ByRank(deck, { ranks: [CardRank.Easy], categories }).length;
+
+        let recallSequential = 0;
+        if (this.#conversationMode) recallSequential = this.#conversationRankCounts().all;
+
+        return {
+            recallCore: hardCapped.concat(normalCards).length,
+            easyCards,
+            recallSequential,
         };
     }
 

@@ -17,7 +17,7 @@ export class ApplicationScreenCardEdit {
     }
 
     show() {
-        this.#menu.classList.add("hidden");
+        this.#menu?.classList.add("hidden");
         document.getElementById("studyArea").classList.add("hidden");
         document.getElementById("editCardArea").classList.remove("hidden");
         document.getElementById("editFront").value = this.gameplay.state.card.front;

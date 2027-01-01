@@ -65,6 +65,11 @@ export class Gameplay {
         this.logger?.log(`Gameplay.initialize: language='${this.language}', name='${this.name}', rank='${this.rank}', direction='${this.direction}'.`);
     }
 
+    setPreset(preset) {
+        this.game.setPreset(preset);
+        this.logger?.log(`Gameplay.setPreset: preset='${preset}', direction='${this.direction}'.`);
+    }
+
     save() {
         new Persistence(this.name, this.language, this.logger).saveDataset(this.game.dataset);
     }
@@ -99,6 +104,7 @@ export class Gameplay {
     }
 
     rankCounts() { return this.game.rankCounts(); }
+    presetCounts() { return this.game.presetCounts(); }
 
     end() {
         this.logger?.log(`Gameplay.end`);

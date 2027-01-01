@@ -19,8 +19,8 @@ export class ApplicationScreenStudy {
         this.#backToMenu = backToMenu;
     }
 
-    startGame(rank) {
-        this.gameplay.initialize(rank);
+    startGame(preset) {
+        this.gameplay.setPreset(preset);
         document.getElementById("configurationMenu").classList.add("hidden");
         document.getElementById("studyArea").classList.remove("hidden");
         this.#initSwipe();

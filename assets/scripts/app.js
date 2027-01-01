@@ -3,7 +3,7 @@ import { ApplicationScreenStudy } from "./ApplicationScreenStudy.js"
 import { ApplicationScreenStatistics } from "./ApplicationScreenStatistics.js"
 import { ApplicationScreenDatasetEdit } from "./ApplicationScreenDatasetEdit.js"
 import { ApplicationScreenCardEdit } from "./ApplicationScreenCardEdit.js"
-import { ApplicationDropdownMenu } from "./ApplicationDropdownMenu.js"
+import { ApplicationScreenSettings } from "./ApplicationScreenSettings.js"
 import { ApplicationScreenDailyLog } from "./ApplicationScreenDailyLog.js"
 
 //=============================================================================
@@ -60,8 +60,6 @@ function selectGame(name, language) {
 }
 
 function configureGame() {
-    const dirEl = document.querySelector(`input[name="direction"][value="${gameplay.direction}"]`);
-    if (dirEl) dirEl.checked = true;
     const timeoutEl = document.querySelector(`input[name="timeout"][value="${gameplay.timeout}"]`);
     if (timeoutEl) timeoutEl.checked = true;
 
@@ -77,28 +75,31 @@ function configureGame() {
         checkbox.addEventListener("change", () => {
             if (checkbox.checked) gameplay.categories.add(cat);
             else gameplay.categories.delete(cat);
-            updateRankCounts();
+            updatePresetCounts();
         });
 
         container.appendChild(label);
     });
 
-    updateRankCounts();
+    updatePresetCounts();
 }
 
-function updateRankCounts() {
-    const c = gameplay.rankCounts();
-    document.getElementById("rankNormal").textContent = `Normal (${c.normal})`;
-    document.getElementById("rankNew").textContent    = `New (${c.new})`;
-    document.getElementById("rankHard").textContent   = `Hard (${c.hard})`;
-    document.getElementById("rankReview").textContent = `Review (${c.review})`;
-    document.getElementById("rankAll").textContent    = `All (${c.all})`;
-    document.getElementById("rankCold").textContent   = `Cold (${c.cold})`;
+function updatePresetCounts() {
+    const c = gameplay.presetCounts();
+    document.getElementById("presetRecallCore").textContent        = `RecallCore (${c.recallCore})`;
+    document.getElementById("presetRecallReview").textContent      = `RecallReview (${c.easyCards})`;
+    document.getElementById("presetRecognitionReview").textContent = `RecognitionReview (${c.easyCards})`;
+    const seqEl = document.getElementById("presetRecallSequential");
+    if (seqEl) {
+        seqEl.textContent = `RecallSequential (${c.recallSequential})`;
+        seqEl.classList.toggle("hidden", !gameplay.conversationMode);
+    }
 }
 
 function backToMenu() {
     document.getElementById("gameMenu").classList.remove("hidden");
     document.getElementById("configurationMenu").classList.add("hidden");
+    document.getElementById("settingsArea").classList.add("hidden");
     const logContent = document.getElementById("dailyLogContent");
     const logToggle = document.getElementById("dailyLogToggle");
     if (logContent) logContent.classList.add("hidden");
@@ -125,13 +126,11 @@ function backToMenu() {
 // Utility functions 
 //=============================================================================
 
-window.selectGameRank = v => gameplay.rank = v
-window.selectGameDirection = v => gameplay.direction = v
 window.selectGameTimeout = v => gameplay.timeout = parseInt(v)
-window.selectOnlyFavourites = v => { gameplay.onlyFavourites = v; updateRankCounts(); }
+window.selectOnlyFavourites = v => { gameplay.onlyFavourites = v; updatePresetCounts(); }
 
 const screenStudy = new ApplicationScreenStudy(gameplay, { backToMenu });
-window.startGame = (rank) => screenStudy.startGame(rank);
+window.startPreset = (preset) => screenStudy.startGame(preset);
 window.startRound = () => screenStudy.startRound();
 window.cardClick = () => screenStudy.finishRound();
 window.finishRound = () => screenStudy.finishRound();
@@ -141,14 +140,14 @@ window.toggleFavourite = (event) => screenStudy.toggleFavourite(event);
 window.swipeEdit = () => screenCardEdit.show();
 window.swipeCold = () => { gameplay.markCold(); screenStudy.startRound(); };
 
-const dropdownMenu = new ApplicationDropdownMenu(gameplay);
-window.toggleSound = (type) => dropdownMenu.toggleSound(type);
+const screenSettings = new ApplicationScreenSettings(gameplay);
+window.settingsToggleSound = (type) => screenSettings.toggleSound(type);
 
 window.selectGame = selectGame;
 window.configureGame = configureGame;
 window.backToMenu = backToMenu;
 
-const screenCardEdit = new ApplicationScreenCardEdit(gameplay, { startRound: () => screenStudy.startRound(), menu: document.getElementById("dropdownMenu") });
+const screenCardEdit = new ApplicationScreenCardEdit(gameplay, { startRound: () => screenStudy.startRound() });
 window.showCardEdit = () => screenCardEdit.show();
 window.saveCardEdit = () => screenCardEdit.save();
 window.cancelEdit = () => screenCardEdit.cancel();
@@ -175,5 +174,3 @@ window.toggleDailyLog = () => {
     if (!isHidden) screenDailyLog.show();
 };
 
-// Initial render of menu items
-dropdownMenu.refresh();

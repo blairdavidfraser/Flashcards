@@ -1,4 +1,4 @@
-const CACHE = 'dotlingo-v24';
+const CACHE = 'dotlingo-v25';
 
 const PRECACHE = [
     './',
@@ -7,7 +7,7 @@ const PRECACHE = [
     './assets/scripts/app.js',
     './assets/scripts/ApplicationScreenDailyLog.js',
     './assets/scripts/DailyLog.js',
-    './assets/scripts/ApplicationDropdownMenu.js',
+    './assets/scripts/ApplicationScreenSettings.js',
     './assets/scripts/ApplicationScreenCardEdit.js',
     './assets/scripts/ApplicationScreenDatasetEdit.js',
     './assets/scripts/ApplicationScreenStatistics.js',

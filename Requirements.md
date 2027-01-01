@@ -445,31 +445,24 @@ dedicated migration step (see Step 3).
 
 ---
 
-## Step 5: Preset System and Settings Screen
-
-- Replace rank buttons in the config screen with RecallCore / RecallReview /
-  RecognitionReview / RecallSequential presets.
-- Create `ApplicationScreenSettings.js`. Move sound toggles there. Hamburger menu opens
-  the settings screen instead of showing inline toggles.
-
----
-
 ## Step 6: Configurable Username, Languages, and Decks
 
 - Add `USERNAME = "Blair"` and `LANGUAGES = ["Spanish", "French"]` to `GlobalParameters.js`.
 - Create `Settings.js` — a module that loads/saves the settings object to localStorage
   under key `dotlingo-settings`. Provides defaults from GlobalParameters when no saved
   value exists. Exposes: `get()` (query), `save(settings)` (command).
-- **Deck discovery**: add a helper that scans `PRECACHE` (imported from or co-located with
-  `sw.js`) for entries matching `./assets/data/{username}-{language}-*.txt` and returns
-  the extracted deck names as an array. This runs once at startup to seed the default deck
-  list; the result is stored in settings so future startups use the saved list.
+- **Deck definition**: One setting will be a list of tuples defining what decks the
+  username has. e.g. (Spanish, Verbs), (French, Vocabulary). 
 - **Game menu**: replace the hardcoded language/deck HTML with a dynamically built list.
   One row per language from settings; each row contains the language name and a `<select>`
   dropdown populated from the deck list for that language. The Learn / Edit / Statistics
-  links act on the currently selected deck.
+  links act on the currently selected deck. The order of the decks within each language
+  will be as in the deck definition. The order of the language rows will be as in 
+  the deck definition (first Spanish deck becomes before first French means Spanish is
+  before French on the screen).
 - **Settings screen** (extends Step 5): add Username field, Language list (add/remove
   entries), and per-language Deck list (add/remove entries, pre-populated via discovery).
   Save button writes the updated settings object to localStorage and rebuilds the game menu.
 - Update `sw.js`: add `Settings.js` to PRECACHE; bump cache version.
-
+- All data is migrated in my app, so anything related to the transition can be removed,
+  including documentation.

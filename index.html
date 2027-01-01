@@ -20,9 +20,14 @@
         <div id="topTitle"><a href="index.html">DotLingo</a> :: Flashcards</div>
     </div>
 
-    <div id="dropdownMenu" class="hidden">
-        <div id="foreignSoundToggle" class="menu-item" onclick="toggleSound('foreign')"></div>
-        <div id="nativeSoundToggle" class="menu-item" onclick="toggleSound('native')"></div>
+    <!-- SETTINGS -->
+    <div id="settingsArea" class="hidden settings-area">
+        <div id="settingsCacheVersion" class="settings-version muted-text"></div>
+        <hr class="menu-divider">
+        <div id="settingsForeignSound" class="settings-item" onclick="settingsToggleSound('foreign')"></div>
+        <div id="settingsNativeSound" class="settings-item" onclick="settingsToggleSound('native')"></div>
+        <hr class="menu-divider">
+        <button onclick="backToMenu()">Back</button>
     </div>
 
     <!-- GAME MENU -->
@@ -127,19 +132,10 @@
         <h3 id="languageTitle"></h3>
 
         <div class="row">
-            <label><input type="radio" name="direction" value="recognition"
-                    onclick="selectGameDirection('recognition')">Recognition</label>
-            <label><input type="radio" name="direction" value="recall" onclick="selectGameDirection('recall')"
-                    checked>Recall</label>
-            <label><input type="radio" name="direction" value="shuffle"
-                    onclick="selectGameDirection('shuffle')">Shuffle</label>
-        </div>
-
-        <div class="row">
             <label><input type="radio" name="timeout" value="0" onclick="selectGameTimeout(0)" checked>No timer</label>
             <label><input type="radio" name="timeout" value="2" onclick="selectGameTimeout(2)">2s</label>
             <label><input type="radio" name="timeout" value="4" onclick="selectGameTimeout(4)">4s</label>
-            <label><input type="radio" name="timeout" value="6" onclick="selectGameTimeout(8)">8s</label>
+            <label><input type="radio" name="timeout" value="8" onclick="selectGameTimeout(8)">8s</label>
         </div>
 
         <div class="row">
@@ -153,13 +149,11 @@
 
         <hr class="menu-divider">
 
-        <div class="row">
-            <a href="#" onclick="startGame('normal'); return false;" id="rankNormal">Normal</a> ::
-            <a href="#" onclick="startGame('new'); return false;" id="rankNew">New</a> ::
-            <a href="#" onclick="startGame('hard'); return false;" id="rankHard">Hard</a>
-            <br>
-            <a href="#" onclick="startGame('review'); return false;" id="rankReview">Review</a> ::
-            <a href="#" onclick="startGame('all'); return false;" id="rankAll">All</a>
+        <div class="row preset-buttons">
+            <a href="#" onclick="startPreset('RecallCore'); return false;" id="presetRecallCore">RecallCore</a><br><br>
+            <a href="#" onclick="startPreset('RecallReview'); return false;" id="presetRecallReview">RecallReview</a><br><br>
+            <a href="#" onclick="startPreset('RecognitionReview'); return false;" id="presetRecognitionReview">RecognitionReview</a><br><br>
+            <a href="#" onclick="startPreset('RecallSequential'); return false;" id="presetRecallSequential" class="hidden">RecallSequential</a>
         </div>
 
         <br><br>
