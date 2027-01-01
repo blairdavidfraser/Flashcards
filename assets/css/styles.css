@@ -125,6 +125,15 @@ a:hover {
     font-size: 14px;
 }
 
+.game-row select {
+    font-size: 14px;
+    padding: 4px 6px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.5);
+    color: #283231;
+}
+
 /* ---------- Daily Log ---------- */
 
 .log-toggle {
@@ -641,20 +650,47 @@ textarea {
     text-align: left;
 }
 
-.settings-version {
-    font-size: 11px;
-    text-align: center;
-    padding: 4px 0 8px;
+.settings-section {
+    margin-top: 16px;
 }
 
-.settings-item {
-    padding: 14px 4px;
+.settings-section-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.settings-deck-entry {
+    padding: 4px 0;
+    font-size: 14px;
+}
+
+.settings-deck-entry button {
+    margin-left: 6px;
+    padding: 1px 6px;
+    font-size: 12px;
     cursor: pointer;
-    font-size: 16px;
 }
 
-.settings-item:hover {
-    text-decoration: underline;
+.settings-add-row {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.input-narrow {
+    width: 90px;
+    font-size: 14px;
+    padding: 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.settings-version {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 13px;
+    color: #555;
 }
 
 /* ---------- Mobile tweaks ---------- */

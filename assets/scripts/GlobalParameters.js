@@ -5,6 +5,9 @@
 // magic numbers throughout the codebase.
 //=============================================================================
 
+export const USERNAME                 = "Blair";             // prefix used in data filenames
+export const LANGUAGES                = ["Spanish", "French"]; // default language list
+
 export const GRADE_EMA_ALPHA = 0.3;   // weight of new result in EMA blend
 export const GRADE_DEFAULT = 3.0;   // selection weight for unrated cards
 export const GRADE_MAX = 3.0;   // hard cap on grade value

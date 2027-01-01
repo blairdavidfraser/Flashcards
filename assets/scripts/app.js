@@ -5,6 +5,7 @@ import { ApplicationScreenDatasetEdit } from "./ApplicationScreenDatasetEdit.js"
 import { ApplicationScreenCardEdit } from "./ApplicationScreenCardEdit.js"
 import { ApplicationScreenSettings } from "./ApplicationScreenSettings.js"
 import { ApplicationScreenDailyLog } from "./ApplicationScreenDailyLog.js"
+import { get as getSettings } from "./Settings.js"
 
 //=============================================================================
 // Globals
@@ -12,36 +13,48 @@ import { ApplicationScreenDailyLog } from "./ApplicationScreenDailyLog.js"
 export const gameplay = new Gameplay(console);
 gameplay.direction = "recall";
 
-dataMigrationGradeV2();
+const _startupSettings = getSettings();
+gameplay.sound   = _startupSettings.sound;
+gameplay.timeout = _startupSettings.timeout;
 
 //=============================================================================
-// Data Migration — remove this function once all devices have run it once.
+// Game Menu
 //=============================================================================
-function dataMigrationGradeV2() {
-    if (typeof localStorage === 'undefined') return;
-    if (localStorage.getItem('dotlingo-grade-v2')) return;
-    for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (!key || key.startsWith('dotlingo-')) continue; // skip system keys; deck keys are name_language
-        try {
-            const data = JSON.parse(localStorage.getItem(key));
-            if (!Array.isArray(data)) continue;
-            let changed = false;
-            for (const item of data) {
-                if (item.type !== 'Card') continue;
-                const g = item.grade ?? item.penalty;
-                if (g != null) {
-                    item.grade = Math.min(g + 1, 3.0);
-                    delete item.penalty;
-                    changed = true;
-                }
-            }
-            if (changed) localStorage.setItem(key, JSON.stringify(data));
-        } catch { /* not a valid deck — skip */ }
+
+function buildGameMenu() {
+    const settings = getSettings();
+    const container = document.getElementById("gameMenu");
+
+    container.querySelectorAll(".language-block:not(#dailyLogBlock)").forEach(el => el.remove());
+
+    const languages = [];
+    const decksByLang = {};
+    for (const { language, deck } of settings.decks) {
+        if (!decksByLang[language]) { languages.push(language); decksByLang[language] = []; }
+        decksByLang[language].push(deck);
     }
-    localStorage.setItem('dotlingo-grade-v2', '1');
+
+    const logBlock = document.getElementById("dailyLogBlock");
+    for (const lang of languages) {
+        const selectId = `deckSelect_${lang.replace(/\W+/g, '_')}`;
+        const options = decksByLang[lang].map(d => `<option value="${d}">${d}</option>`).join('');
+        const block = document.createElement("div");
+        block.className = "language-block";
+        block.innerHTML = `
+            <div class="game-row">
+                <span class="game-name">${lang}</span>
+                <select id="${selectId}">${options}</select>
+                <div class="game-actions">
+                    <a href="#" onclick="selectGame(document.getElementById('${selectId}').value,'${lang}'); return false;">Learn</a> ::
+                    <a href="#" onclick="editGameDataset(document.getElementById('${selectId}').value,'${lang}'); return false;">Edit</a> ::
+                    <a href="#" onclick="statistics(document.getElementById('${selectId}').value,'${lang}'); return false;">Statistics</a>
+                </div>
+            </div>`;
+        container.insertBefore(block, logBlock);
+    }
 }
 
+buildGameMenu();
 
 //=============================================================================
 // Menu and Game Configuration
@@ -60,9 +73,6 @@ function selectGame(name, language) {
 }
 
 function configureGame() {
-    const timeoutEl = document.querySelector(`input[name="timeout"][value="${gameplay.timeout}"]`);
-    if (timeoutEl) timeoutEl.checked = true;
-
     const { counts, categories } = gameplay.load();
     const container = document.getElementById("categoryFilters");
     container.innerHTML = "";
@@ -126,7 +136,6 @@ function backToMenu() {
 // Utility functions 
 //=============================================================================
 
-window.selectGameTimeout = v => gameplay.timeout = parseInt(v)
 window.selectOnlyFavourites = v => { gameplay.onlyFavourites = v; updatePresetCounts(); }
 
 const screenStudy = new ApplicationScreenStudy(gameplay, { backToMenu });
@@ -140,8 +149,10 @@ window.toggleFavourite = (event) => screenStudy.toggleFavourite(event);
 window.swipeEdit = () => screenCardEdit.show();
 window.swipeCold = () => { gameplay.markCold(); screenStudy.startRound(); };
 
-const screenSettings = new ApplicationScreenSettings(gameplay);
-window.settingsToggleSound = (type) => screenSettings.toggleSound(type);
+const screenSettings = new ApplicationScreenSettings(gameplay, { onSave: buildGameMenu, backToMenu });
+window.settingsSave       = ()    => screenSettings.save();
+window.settingsAddDeck    = ()    => screenSettings.addDeck();
+window.settingsRemoveDeck = (i)   => screenSettings.removeDeck(i);
 
 window.selectGame = selectGame;
 window.configureGame = configureGame;

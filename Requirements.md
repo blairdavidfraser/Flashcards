@@ -433,36 +433,9 @@ instructions for use when asking an AI assistant to generate new cards.
 
 ---
 
-### Data Migration
+## Step 7: Tests and suggestions for tests
 
-When loading from old data (penalty 0-based float, level as numeric integer):
-- Card constructor maps: `grade = data.grade ?? data.penalty ?? null`
-- Card constructor maps: `rank = data.rank ?? {1:'Hard', 0:'Core', '-1':'Easy', 2:'Cold'}[data.level] ?? 'Core'`
-
-The one-time grade range shift (penalty+1, capped at 3) is applied at startup via a
-localStorage migration flag (`dotlingo-grade-v2`). Text data files are updated in a
-dedicated migration step (see Step 3).
-
----
-
-## Step 6: Configurable Username, Languages, and Decks
-
-- Add `USERNAME = "Blair"` and `LANGUAGES = ["Spanish", "French"]` to `GlobalParameters.js`.
-- Create `Settings.js` — a module that loads/saves the settings object to localStorage
-  under key `dotlingo-settings`. Provides defaults from GlobalParameters when no saved
-  value exists. Exposes: `get()` (query), `save(settings)` (command).
-- **Deck definition**: One setting will be a list of tuples defining what decks the
-  username has. e.g. (Spanish, Verbs), (French, Vocabulary). 
-- **Game menu**: replace the hardcoded language/deck HTML with a dynamically built list.
-  One row per language from settings; each row contains the language name and a `<select>`
-  dropdown populated from the deck list for that language. The Learn / Edit / Statistics
-  links act on the currently selected deck. The order of the decks within each language
-  will be as in the deck definition. The order of the language rows will be as in 
-  the deck definition (first Spanish deck becomes before first French means Spanish is
-  before French on the screen).
-- **Settings screen** (extends Step 5): add Username field, Language list (add/remove
-  entries), and per-language Deck list (add/remove entries, pre-populated via discovery).
-  Save button writes the updated settings object to localStorage and rebuilds the game menu.
-- Update `sw.js`: add `Settings.js` to PRECACHE; bump cache version.
-- All data is migrated in my app, so anything related to the transition can be removed,
-  including documentation.
+- Add some tests that scan the decks and make sure the data says sensible. I already
+  have one for duplicates. Add some for scoring (e.g. Easy cards should have a score
+  less than 1.0).
+- Consider all the tests. Is all the complex behaviour locked down through good tests?

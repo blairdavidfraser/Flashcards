@@ -45,6 +45,6 @@ export function cardSummary(card) {
     const added = parseDate(card.added);
     const last = card.lastSeen ? new Date(card.lastSeen) : null;
     const seen = card.seen || 0;
-    return `${card.rank} (${gradeLabel(card.grade)} @ ${seen}x), +${formatDate(added)}, ` +
+    return `${card.rank} (${gradeLabel(card.grade)}@${seen}x), +${formatDate(added)}, ` +
         `last ${last ? formatDate(last) : 'never'}`;
 }

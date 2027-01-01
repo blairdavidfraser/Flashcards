@@ -22,103 +22,48 @@
 
     <!-- SETTINGS -->
     <div id="settingsArea" class="hidden settings-area">
-        <div id="settingsCacheVersion" class="settings-version muted-text"></div>
-        <hr class="menu-divider">
-        <div id="settingsForeignSound" class="settings-item" onclick="settingsToggleSound('foreign')"></div>
-        <div id="settingsNativeSound" class="settings-item" onclick="settingsToggleSound('native')"></div>
-        <hr class="menu-divider">
+        <h3>Settings</h3>
+
+        <div class="settings-section">
+            <label>Username: <input type="text" id="settingsUsername" class="input-narrow"></label>
+        </div>
+
+        <div class="settings-section">
+            <div class="settings-section-label">Decks</div>
+            <div id="settingsDeckList"></div>
+            <div class="settings-add-row">
+                <input type="text" id="settingsAddLang" placeholder="Language" class="input-narrow">
+                <input type="text" id="settingsAddDeck" placeholder="Deck" class="input-narrow">
+                <button onclick="settingsAddDeck()">Add</button>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            Timer:
+            <label><input type="radio" name="settingsTimeout" value="0"> None</label>
+            <label><input type="radio" name="settingsTimeout" value="2"> 2s</label>
+            <label><input type="radio" name="settingsTimeout" value="4"> 4s</label>
+            <label><input type="radio" name="settingsTimeout" value="8"> 8s</label>
+        </div>
+
+        <div class="settings-section">
+            Sound:
+            <label><input type="checkbox" id="settingsNativeSound"> Native</label>
+            <label><input type="checkbox" id="settingsForeignSound"> Foreign</label>
+        </div>
+
+        <br>
+        <button onclick="settingsSave()">Save</button>
+        &nbsp;
         <button onclick="backToMenu()">Back</button>
+
+        <div id="settingsCacheVersion" class="settings-version"></div>
     </div>
 
-    <!-- GAME MENU -->
+    <!-- GAME MENU — language blocks are built dynamically by buildGameMenu() in app.js -->
     <div id="gameMenu" class="menu-container">
 
-        <div class="language-block">
-            <div class="language-title">Spanish</div>
-
-            <div class="game-row">
-                <div class="game-name">Vocabulary</div>
-                <div class="game-actions">
-                    <a href="#" onclick="selectGame('Vocabulary', 'Spanish')">Learn</a>
-                    ::
-                    <a href="#" onclick="editGameDataset('Vocabulary','Spanish')">Edit</a>
-                    ::
-                    <a href="#" onclick="statistics('Vocabulary','Spanish')">Statistics</a>
-                </div>
-            </div>
-
-            <div class="game-row">
-                <div class="game-name">Verbs</div>
-                <div class="game-actions">
-                    <a href="#" onclick="selectGame('Verbs', 'Spanish')">Learn</a>
-                    ::
-                    <a href="#" onclick="editGameDataset('Verbs','Spanish')">Edit</a>
-                    ::
-                    <a href="#" onclick="statistics('Verbs','Spanish')">Statistics</a>
-                </div>
-            </div>
-
-            <div class="game-row">
-                <div class="game-name">Topics</div>
-                <div class="game-actions">
-                    <a href="#" onclick="selectGame('Topics', 'Spanish')">Learn</a>
-                    ::
-                    <a href="#" onclick="editGameDataset('Topics','Spanish')">Edit</a>
-                    ::
-                    <a href="#" onclick="statistics('Topics','Spanish')">Statistics</a>
-                </div>
-            </div>
-
-            <div class="game-row">
-                <div class="game-name">Conversations</div>
-                <div class="game-actions">
-                    <a href="#" onclick="selectGame('Conversations', 'Spanish')">Learn</a>
-                    ::
-                    <a href="#" onclick="editGameDataset('Conversations','Spanish')">Edit</a>
-                    ::
-                    <a href="#" onclick="statistics('Conversations','Spanish')">Statistics</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="language-block">
-            <div class="language-title">French</div>
-
-            <div class="game-row">
-                <div class="game-name">Vocabulary</div>
-                <div class="game-actions">
-                    <a href="#" onclick="selectGame('Vocabulary','French')">Learn</a>
-                    ::
-                    <a href="#" onclick="editGameDataset('Vocabulary','French')">Edit</a>
-                    ::
-                    <a href="#" onclick="statistics('Vocabulary','French')">Statistics</a>
-                </div>
-            </div>
-
-            <div class="game-row">
-                <div class="game-name">Verbs</div>
-                <div class="game-actions">
-                    <a href="#" onclick="selectGame('Verbs','French')">Learn</a>
-                    ::
-                    <a href="#" onclick="editGameDataset('Verbs','French')">Edit</a>
-                    ::
-                    <a href="#" onclick="statistics('Verbs','French')">Statistics</a>
-                </div>
-            </div>
-
-            <div class="game-row">
-                <div class="game-name">Topics</div>
-                <div class="game-actions">
-                    <a href="#" onclick="selectGame('Topics','French')">Learn</a>
-                    ::
-                    <a href="#" onclick="editGameDataset('Topics','French')">Edit</a>
-                    ::
-                    <a href="#" onclick="statistics('Topics','French')">Statistics</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="language-block">
+        <div id="dailyLogBlock" class="language-block">
             <div class="language-title log-toggle" onclick="toggleDailyLog()">
                 <span id="dailyLogToggle">▸</span> Daily Log
             </div>
@@ -130,13 +75,6 @@
     <!-- CONFIG -->
     <div id="configurationMenu" class="hidden">
         <h3 id="languageTitle"></h3>
-
-        <div class="row">
-            <label><input type="radio" name="timeout" value="0" onclick="selectGameTimeout(0)" checked>No timer</label>
-            <label><input type="radio" name="timeout" value="2" onclick="selectGameTimeout(2)">2s</label>
-            <label><input type="radio" name="timeout" value="4" onclick="selectGameTimeout(4)">4s</label>
-            <label><input type="radio" name="timeout" value="8" onclick="selectGameTimeout(8)">8s</label>
-        </div>
 
         <div class="row">
             <label><input type="checkbox" id="onlyFavourites" onchange="selectOnlyFavourites(this.checked)">Only

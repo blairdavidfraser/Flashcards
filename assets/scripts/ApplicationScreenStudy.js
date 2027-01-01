@@ -93,7 +93,7 @@ export class ApplicationScreenStudy {
 
     #updateTodayCount() {
         const { recognition, recall } = DailyLog.todayCounts(this.gameplay.name, this.gameplay.language);
-        document.getElementById("cardTodayCount").innerText = `${recognition} / ${recall}`;
+        document.getElementById("cardTodayCount").innerText = `${recognition}/${recall}`;
     }
 
     #highlightRankButton() {
