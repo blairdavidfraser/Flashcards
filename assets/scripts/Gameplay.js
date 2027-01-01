@@ -90,8 +90,8 @@ export class Gameplay {
         this.save();
     }
 
-    rate(difficulty, rank) {
-        this.game.rate(difficulty, rank);
+    grade(difficulty, rank) {
+        this.game.grade(difficulty, rank);
         this.save();
         if (this.state.direction === 'recall' || this.state.direction === 'shuffle') {
             DailyLog.record(this.name, this.language, 'recall');

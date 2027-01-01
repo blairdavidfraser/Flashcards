@@ -1,11 +1,15 @@
 //=============================================================================
 // Game.js
 //
-// Manages a study session: selects cards by rank and weighted probability,
-// tracks recency exclusion, and handles conversation-mode sequential play.
+// Manages a study session. Thin stateful class: holds mutable state and
+// delegates card selection, deck selection, and scoring to pure modules.
 //=============================================================================
 import { Card } from "./Card.js"
-import { GRADE_STRUGGLE_THRESHOLD, GRADE_MAX_HARD_ADDITIONS } from "./GlobalParameters.js"
+import { CardRank } from "./CardRank.js"
+import { gradeCard } from "./CardScoring.js"
+import { RandomByGrade, Ordered } from "./CardSelection.js"
+import { ByRank, ByCustom, ByCategory } from "./DeckSelection.js"
+import { GRADE_STRUGGLE_THRESHOLD, GRADE_MAX_HARD_ADDITIONS, ICE_DELAY_DAYS, RECENCY_EXCLUSION_SIZE } from "./GlobalParameters.js"
 
 export class Game {
     #dataset = [];
@@ -47,7 +51,7 @@ export class Game {
                 native: false
             },
             categories: new Set(),
-            recency: 5, // number of recent cards to exclude from selection
+            recency: RECENCY_EXCLUSION_SIZE,
             onlyFavourites: false
         };
 
@@ -74,195 +78,147 @@ export class Game {
             : this.direction;
 
         if (this.state.direction === 'recognition') {
-            this.state.questionLanguage = this.language; // Question is foreign
-            this.state.questionText = this.state.card?.front; // Foreign shown at question time.
-            this.state.questionEmoji = ''; // Emoji would be clue to meaning.
+            this.state.questionLanguage = this.language;
+            this.state.questionText = this.state.card?.front;
+            this.state.questionEmoji = '';
             this.state.questionSpeech = this.configuration.sound.foreign ? this.state.card.front : null;
-            this.state.answerLanguage = 'English'; // Answer is English
-            this.state.answerText = this.state.card.back; // Native shown at reveal time.
-            this.state.answerEmoji = this.state.card.emoji || ''; // Reveal emoji if any.
+            this.state.answerLanguage = 'English';
+            this.state.answerText = this.state.card.back;
+            this.state.answerEmoji = this.state.card.emoji || '';
             this.state.answerSpeech = this.configuration.sound.native ? this.state.card.back : null;
-            this.state.answerComment = this.state.card.comment || ''; // Show comment if any.
+            this.state.answerComment = this.state.card.comment || '';
         }
         else { // recall
             this.state.questionLanguage = 'English';
-            this.state.questionText = this.state.card.back; // Native shown at question time.
-            this.state.questionEmoji = this.state.card.emoji || ''; // Show emoji if any.
+            this.state.questionText = this.state.card.back;
+            this.state.questionEmoji = this.state.card.emoji || '';
             this.state.questionSpeech = this.configuration.sound.native ? this.state.card.back : null;
-            this.state.answerLanguage = this.language; // Answer is foreign
-            this.state.answerText = this.state.card.front; // Reveal shown at reveal time.
-            this.state.answerEmoji = this.state.card.emoji || ''; // Emoji still shows.
+            this.state.answerLanguage = this.language;
+            this.state.answerText = this.state.card.front;
+            this.state.answerEmoji = this.state.card.emoji || '';
             this.state.answerSpeech = this.configuration.sound.foreign ? this.state.card.front : null;
-            this.state.answerComment = this.state.card.comment || ''; // Show comment if any.
+            this.state.answerComment = this.state.card.comment || '';
         }
     }
 
-    rate(difficulty, rank) {
+    grade(difficulty, rank) {
         if (!this.state.card) return;
         const card = this.state.card;
-        card.rate(difficulty, rank);
-        if (!card.matches(this.#rank)) this.removeEnabled(card);
+        gradeCard(card, difficulty, rank);
+        if (!this.#cardMatchesRank(card, this.#rank)) this.removeEnabled(card);
+    }
+
+    #cardMatchesRank(card, rank) {
+        switch (rank) {
+            case 'hard':   return card.rank === CardRank.Hard;
+            case 'review': return card.rank === CardRank.Easy;
+            case 'normal': return card.rank === CardRank.Core;
+            case 'all':    return card.rank !== CardRank.Cold;
+            case 'new':    return this.#isNew(card);
+            default:       return false;
+        }
+    }
+
+    #isNew(card) {
+        return (card.rank === CardRank.Hard || card.rank === CardRank.Core) &&
+            (card.seen < 3 || card.added >= Date.now() - ICE_DELAY_DAYS * 24 * 60 * 60 * 1000);
     }
 
     #initialize() {
-        const now = Date.now();
+        const { categories, onlyFavourites } = this.configuration;
+        const deck = onlyFavourites ? this.#deck.filter(c => c.favourite === true) : this.#deck;
 
-        // Filter out future and Cold cards, then apply category and favourite filters.
-        this.#enabled = this.#deck.filter(c => c.added <= now && !c.isCold());
-        this.#enabled = this.#filterByCategory(this.#enabled, this.configuration.categories);
-        this.#enabled = this.#enabled.filter(c => !this.configuration.onlyFavourites || c.favourite === true);
-
-        // Further filter the enabled set by rank, which may limit the number of cards for review and normal ranks.
-        switch (this.rank) {
-
+        switch (this.#rank) {
             case 'review':
-                // Review just picks the 100 rank === -1 cards not seen in longest time
-                this.#enabled = this.#filterByRank(this.#enabled, this.rank, 100);
+                this.#enabled = ByRank(deck, { ranks: [CardRank.Easy], categories }).slice(0, 100);
                 break;
-
-            case 'normal': {
-                const normal = this.#filterByRank(this.#enabled, 'normal');
-                const struggle = normal.filter(c => c.grade === null || c.grade >= GRADE_STRUGGLE_THRESHOLD).length;
-                const additional = Math.max(0, GRADE_MAX_HARD_ADDITIONS - struggle);
-                const hard = this.#filterByRank(this.#enabled, 'hard', additional);
-                this.#enabled = hard.concat(normal);
+            case 'normal':
+                this.#enabled = ByCustom(deck, { categories });
                 break;
-            }
-
             case 'all':
-                // All uses the full deck with no rank filter.
+                this.#enabled = ByRank(deck, { ranks: null, categories });
                 break;
-
             default:
-                // For default, just pick by rank.
-                this.#enabled = this.#filterByRank(this.#enabled, this.rank);
+                this.#enabled = ByRank(deck, { ranks: null, categories })
+                    .filter(c => this.#cardMatchesRank(c, this.#rank));
                 break;
         }
-
-        this.logger?.log(`Game.#initialize: ${this.#enabled.length} cards match category and rank filters.`);
+        this.logger?.log(`Game.#initialize: ${this.#enabled.length} cards.`);
     }
 
     #pickCard() {
         if (this.#conversationMode) {
-            if (this.#conversationQueue.length === 0) this.#nextConversation();
-            return this.#conversationQueue.length > 0 ? this.#conversationQueue.shift() : null;
+            if (this.#conversationQueue.length === 0) {
+                this.#conversationQueue = ByCategory(this.#deck, {
+                    ranks: this.#rank === 'review' ? [CardRank.Easy]
+                         : this.#rank === 'all'   ? null
+                         :                          [CardRank.Core],
+                    categories: this.configuration.categories
+                });
+                this.logger?.log(`Game.#pickCard: new conversation, ${this.#conversationQueue.length} cards.`);
+            }
+            const card = Ordered(this.#conversationQueue);
+            if (card) this.#conversationQueue.shift();
+            return card;
         }
-        if (this.#enabled == null)
-            this.#initialize();
-        const card = this.#weightedRandom(this.#filterRecent(this.#enabled, this.#recent));
+
+        if (this.#enabled == null) this.#initialize();
+        const card = RandomByGrade(this.#enabled, new Set(this.#recent));
         if (card) {
             this.#recent.push(card);
-            if (this.#recent.length > this.configuration.recency) {
-                this.#recent.shift();
-            }
+            if (this.#recent.length > this.configuration.recency) this.#recent.shift();
         }
-
         return card;
-    }
-
-    #getCategories() {
-        const now = Date.now();
-        const map = new Map();
-        for (const c of this.#deck) {
-            if (c.added > now) continue;
-            if (this.configuration.onlyFavourites && !c.favourite) continue;
-            const cat = c.category || 'Uncategorized';
-            if (!map.has(cat)) map.set(cat, []);
-            map.get(cat).push(c);
-        }
-        return map;
-    }
-
-    #conversationMatchesRank(activeCards, rank) {
-        switch (rank) {
-            case 'review': return activeCards.every(c => c.isEasy());
-            case 'all':    return true;
-            default:       return !activeCards.every(c => c.isEasy());
-        }
-    }
-
-    #nextConversation() {
-        const catMap = this.#getCategories();
-        const eligible = [];
-        for (const [cat, cards] of catMap) {
-            if (this.configuration.categories.size > 0 && !this.configuration.categories.has(cat)) continue;
-            const active = cards.filter(c => !c.isCold());
-            if (active.length === 0) continue;
-            if (this.#conversationMatchesRank(active, this.#rank)) eligible.push({ cat, cards: active });
-        }
-        if (eligible.length === 0) return;
-        const chosen = eligible[Math.floor(Math.random() * eligible.length)];
-        this.#conversationQueue = [...chosen.cards];
-        this.logger?.log(`Game.#nextConversation: picked '${chosen.cat}', ${chosen.cards.length} cards.`);
-    }
-
-    #conversationRankCounts() {
-        const catMap = this.#getCategories();
-        const counts = { review: 0, normal: 0, hard: 0, new: 0, all: 0, cold: 0 };
-        for (const [cat, cards] of catMap) {
-            if (this.configuration.categories.size > 0 && !this.configuration.categories.has(cat)) continue;
-            const active = cards.filter(c => !c.isCold());
-            if (active.length === 0) { counts.cold++; continue; }
-            counts.all++;
-            if (active.every(c => c.isEasy()))  counts.review++;
-            if (!active.every(c => c.isEasy())) counts.normal++;
-            if (active.some(c => c.isNew()))    counts.new++;
-            if (active.every(c => !c.isEasy())) counts.hard++;
-        }
-        return counts;
-    }
-
-    #filterRecent(cards, recent) {
-        const exclude = new Set(recent);
-        const filtered = cards.filter(c => !exclude.has(c));
-
-        // Fallback: if everything is filtered out, allow all
-        return filtered.length > 0 ? filtered : cards;
-    }
-
-    #filterByCategory(cards, categories, n = null) {
-        return cards.filter(c => categories.size === 0 || categories.has(c.category))
-            .slice(0, n ?? cards.length);
-    }
-
-    #filterByRank(cards, rank, n = null) {
-        return cards.filter(c => c.matches(rank))
-            .sort((a, b) => a.lastSeen - b.lastSeen)
-            .slice(0, n ?? cards.length);
     }
 
     rankCounts() {
         if (this.#conversationMode) return this.#conversationRankCounts();
+        const { categories, onlyFavourites } = this.configuration;
         const now = Date.now();
-        let base = this.#deck.filter(c => c.added <= now);
-        base = this.#filterByCategory(base, this.configuration.categories);
-        base = base.filter(c => !this.configuration.onlyFavourites || c.favourite === true);
-        const cold = base.filter(c => c.isCold()).length;
-        base = base.filter(c => !c.isCold());
-        const normal = this.#filterByRank(base, 'normal');
-        const twos = normal.filter(c => c.grade === null || c.grade >= GRADE_STRUGGLE_THRESHOLD).length;
-        const hard = this.#filterByRank(base, 'hard', Math.max(0, GRADE_MAX_HARD_ADDITIONS - twos));
+        const deck = onlyFavourites ? this.#deck.filter(c => c.favourite === true) : this.#deck;
+
+        // Count Cold cards separately since ByRank excludes them.
+        let base = deck.filter(c => c.added <= now);
+        if (categories.size > 0) base = base.filter(c => categories.has(c.category));
+        const cold = base.filter(c => c.rank === CardRank.Cold).length;
+
+        const normalCards = ByRank(deck, { ranks: [CardRank.Core], categories });
+        const struggle = normalCards.filter(c => c.grade === null || c.grade >= GRADE_STRUGGLE_THRESHOLD).length;
+        const hardCapped = ByRank(deck, { ranks: [CardRank.Hard], categories })
+            .slice(0, Math.max(0, GRADE_MAX_HARD_ADDITIONS - struggle));
         return {
-            normal: hard.concat(normal).length,
-            new: this.#filterByRank(base, 'new').length,
-            hard: this.#filterByRank(base, 'hard').length,
-            review: this.#filterByRank(base, 'review').length,
-            all: base.length,
+            normal: hardCapped.concat(normalCards).length,
+            new: ByRank(deck, { ranks: null, categories }).filter(c => this.#isNew(c)).length,
+            hard: ByRank(deck, { ranks: [CardRank.Hard], categories }).length,
+            review: ByRank(deck, { ranks: [CardRank.Easy], categories }).length,
+            all: ByRank(deck, { ranks: null, categories }).length,
             cold,
         };
     }
 
-    #weightedRandom(cards) {
-        let weights = cards.map(c => c.priority());
-        let total = weights.reduce((a, b) => a + b, 0);
-        let r = Math.random() * total;
-        for (let i = 0; i < cards.length; i++) {
-            r -= weights[i];
-            if (r <= 0) {
-                return cards[i];
-            }
+    #conversationRankCounts() {
+        const { categories, onlyFavourites } = this.configuration;
+        const now = Date.now();
+        const map = new Map();
+        for (const c of this.#deck) {
+            if (c.added > now) continue;
+            if (onlyFavourites && !c.favourite) continue;
+            const cat = c.category || 'Uncategorized';
+            if (!map.has(cat)) map.set(cat, []);
+            map.get(cat).push(c);
         }
-        return null;
+        const counts = { review: 0, normal: 0, hard: 0, new: 0, all: 0, cold: 0 };
+        for (const [cat, cards] of map) {
+            if (categories.size > 0 && !categories.has(cat)) continue;
+            const active = cards.filter(c => c.rank !== CardRank.Cold);
+            if (active.length === 0) { counts.cold++; continue; }
+            counts.all++;
+            if (active.every(c => c.rank === CardRank.Easy))  counts.review++;
+            if (!active.every(c => c.rank === CardRank.Easy)) counts.normal++;
+            if (active.some(c => this.#isNew(c)))             counts.new++;
+            if (active.every(c => c.rank !== CardRank.Easy))  counts.hard++;
+        }
+        return counts;
     }
 
 }

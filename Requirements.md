@@ -12,9 +12,11 @@ have a foreign-language side and an English side. The user studies by seeing one
 recalling the other. After revealing the answer the user rates their performance, and the
 app uses that rating to decide how often to show the card in the future.
 
-The app supports Spanish and French. Each language has multiple named decks (Vocabulary,
-Verbs, Topics, Conversations). Data is stored in localStorage. The user can push their data
-to a GitHub repository for backup and cross-device sync.
+The app is configurable: the username, the set of languages, and the decks available per
+language are all stored in localStorage and editable via Settings. Data files are named
+`{username}-{language}-{deckname}.txt`. The game menu is built dynamically from these
+settings. Data is stored in localStorage. The user can push their data to a GitHub
+repository for backup and cross-device sync.
 
 ---
 
@@ -60,6 +62,8 @@ that describe what the code does — well-named identifiers do that.
 A single file of exported named constants. No logic.
 
 ```javascript
+export const USERNAME                 = "Blair"; // prefix used in data filenames
+export const LANGUAGES                = ["Spanish", "French"]; // default language list
 export const GRADE_EMA_ALPHA          = 0.3;   // weight of new rating in grade EMA
 export const GRADE_DEFAULT            = 3.0;   // selection weight for unrated cards
 export const GRADE_MAX                = 3.0;   // hard cap on grade value
@@ -70,6 +74,10 @@ export const RECALL_CORE_DECK_SIZE    = 100;   // Core cards fed into RecallCore
 export const RECENCY_EXCLUSION_SIZE   = 5;     // recent cards excluded from random draw
 export const ICE_DELAY_DAYS           = 5;     // days a Hard card is hidden after → press
 ```
+
+Values here are code-level defaults. The app reads username, languages, and deck lists
+from localStorage at startup, falling back to these defaults if not set. Settings are
+edited via the Settings screen.
 
 ---
 
@@ -303,10 +311,14 @@ shows the number of eligible conversation groups.
 #### Game Menu
 
 The home screen. Shows:
-- A language block per language (Spanish, French). Each block lists its decks.
-  Each deck has: deck name, Learn link, Edit link, Statistics link.
-- Spanish decks: Vocabulary, Verbs, Topics, Conversations.
-- French decks: Vocabulary, Verbs, Topics.
+- One row per language. Each row has the language name and a deck dropdown. Selecting a
+  deck then clicking Learn, Edit, or Statistics opens the respective screen for that
+  language + deck combination.
+- The language list and deck list per language come from Settings (localStorage), defaulting
+  to `LANGUAGES` and the decks discovered for each language.
+- **Deck discovery**: available decks for a language are derived from the service worker's
+  PRECACHE list — entries matching `./assets/data/{username}-{language}-*.txt` are parsed
+  to extract the deck name. The Settings screen shows this list and lets the user edit it.
 - A Daily Log section at the bottom (toggle to expand).
 
 #### Configuration Screen
@@ -370,10 +382,19 @@ Collapsible section in the game menu. Shows a rolling 14-day log:
 
 #### Settings
 
-Opened from the hamburger menu (replaces the old inline dropdown toggles). Contains:
-- Foreign sound toggle (play the foreign text at round begin and after reveal).
-- Native sound toggle (play the English text at round begin and after reveal).
-- Placeholder for future global settings.
+Opened from the hamburger menu. Contains:
+- **Username** — text field, default from `USERNAME` constant. Used as the filename prefix
+  for all data files (`{username}-{language}-{deckname}.txt`).
+- **Languages** — editable ordered list of language names (e.g. Spanish, French). Controls
+  which language rows appear on the game menu.
+- **Decks per language** — for each language, an editable ordered list of deck names.
+  Auto-populated on first use by scanning the PRECACHE list for matching filenames.
+  Editing this list adds or removes entries from the game menu for that language.
+- **Foreign sound** toggle (play the foreign text at round begin and after reveal).
+- **Native sound** toggle.
+
+All settings persist to localStorage under key `dotlingo-settings` as a JSON object.
+GlobalParameters values serve as the initial defaults when no saved settings exist.
 
 ---
 
@@ -381,6 +402,7 @@ Opened from the hamburger menu (replaces the old inline dropdown toggles). Conta
 
 **localStorage** — primary storage. Each deck stored as JSON under key `{name}_{language}`.
 Daily log stored under `dotlingo-daily-log` and `dotlingo-daily-log-other`.
+Settings (username, languages, decks, sound) stored under `dotlingo-settings`.
 
 **GitHub push** — user can push any deck's `.txt` file to a GitHub repository via the
 Contents API. Requires a personal access token with `Contents: read+write` permission.
@@ -423,22 +445,6 @@ dedicated migration step (see Step 3).
 
 ---
 
-## Step 2: Extract New Modules
-
-- Create `CardScoring.js`: extract `rate()` as `gradeCard()` (same logic), add label/summary
-  queries. Remove `rate()` and `summary()` from `Card.js`.
-- Create `CardSelection.js`: extract `Game.#weightedRandom()` as `RandomByGrade()` (same
-  formula for now). Add `RandomUniform()` and `Ordered()`.
-- Create `DeckSelection.js`: extract `Game.#initialize()` logic as `ByRank()`, `ByCustom()`,
-  `ByCategory()` (same behavior for now). Remove `onlyFavourites` filtering.
-- Strip `Card.js` to pure data class: remove all gameplay methods; replace callers with
-  direct rank-string comparisons or calls to new modules.
-- Slim `Game.js`: remove all private selection/filtering methods; wire in new modules.
-- Apply CQS naming throughout.
-- Update `sw.js`.
-
----
-
 ## Step 3: Data Migration
 
 **User prerequisite:** push current progress to GitHub before this step.
@@ -471,3 +477,25 @@ After data is in the 1–3 range:
   RecognitionReview / RecallSequential presets.
 - Create `ApplicationScreenSettings.js`. Move sound toggles there. Hamburger menu opens
   the settings screen instead of showing inline toggles.
+
+---
+
+## Step 6: Configurable Username, Languages, and Decks
+
+- Add `USERNAME = "Blair"` and `LANGUAGES = ["Spanish", "French"]` to `GlobalParameters.js`.
+- Create `Settings.js` — a module that loads/saves the settings object to localStorage
+  under key `dotlingo-settings`. Provides defaults from GlobalParameters when no saved
+  value exists. Exposes: `get()` (query), `save(settings)` (command).
+- **Deck discovery**: add a helper that scans `PRECACHE` (imported from or co-located with
+  `sw.js`) for entries matching `./assets/data/{username}-{language}-*.txt` and returns
+  the extracted deck names as an array. This runs once at startup to seed the default deck
+  list; the result is stored in settings so future startups use the saved list.
+- **Game menu**: replace the hardcoded language/deck HTML with a dynamically built list.
+  One row per language from settings; each row contains the language name and a `<select>`
+  dropdown populated from the deck list for that language. The Learn / Edit / Statistics
+  links act on the currently selected deck.
+- **Settings screen** (extends Step 5): add Username field, Language list (add/remove
+  entries), and per-language Deck list (add/remove entries, pre-populated via discovery).
+  Save button writes the updated settings object to localStorage and rebuilds the game menu.
+- Update `sw.js`: add `Settings.js` to PRECACHE; bump cache version.
+

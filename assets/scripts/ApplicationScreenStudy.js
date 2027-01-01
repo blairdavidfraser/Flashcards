@@ -5,6 +5,8 @@
 // buttons, timeout auto-advance, and touch swipe gestures.
 //=============================================================================
 import { DailyLog } from './DailyLog.js';
+import { CardRank } from './CardRank.js';
+import { cardSummary } from './CardScoring.js';
 
 export class ApplicationScreenStudy {
 
@@ -41,7 +43,7 @@ export class ApplicationScreenStudy {
         document.getElementById("nextButtons").classList.add("hidden");
         document.getElementById("exitButton").classList.remove("hidden");
         document.getElementById("cardComment").innerHTML = "&nbsp;";
-        document.getElementById("cardInfo").innerText = this.gameplay.state.card ? this.gameplay.state.card.summary() : '';
+        document.getElementById("cardInfo").innerText = this.gameplay.state.card ? cardSummary(this.gameplay.state.card) : '';
         if (this.gameplay.timeout > 0) {
             this.#timer = setTimeout(() => this.finishRound(), this.gameplay.timeout * 1000);
         }
@@ -70,7 +72,7 @@ export class ApplicationScreenStudy {
         }
         document.getElementById("exitButton").classList.add("hidden");
         document.getElementById("cardComment").innerText = this.gameplay.state.card ? this.gameplay.state.card.comment : '';
-        document.getElementById("cardInfo").innerText = this.gameplay.state.card ? this.gameplay.state.card.summary() : '';
+        document.getElementById("cardInfo").innerText = this.gameplay.state.card ? cardSummary(this.gameplay.state.card) : '';
         if (this.gameplay.timeout > 0) {
             this.#timer = setTimeout(() => this.cycleRound(), this.gameplay.timeout * 1000);
         }
@@ -78,7 +80,7 @@ export class ApplicationScreenStudy {
 
     cycleRound(difficulty = null, rank = null) {
         if (difficulty !== null) {
-            this.gameplay.rate(difficulty, rank ?? this.gameplay.state.card.rank);
+            this.gameplay.grade(difficulty, rank ?? this.gameplay.state.card.rank);
         }
         this.startRound();
     }
@@ -99,9 +101,9 @@ export class ApplicationScreenStudy {
         const ids = ['btnEasy', 'btnDiff1', 'btnDiff2', 'btnDiff3', 'btnHard'];
         ids.forEach(id => document.getElementById(id)?.classList.remove('btn-rank-hint'));
         if (!card) return;
-        if (card.isEasy()) {
+        if (card.rank === CardRank.Easy) {
             document.getElementById('btnEasy')?.classList.add('btn-rank-hint');
-        } else if (card.isHard() || card.grade === null) {
+        } else if (card.rank === CardRank.Hard || card.grade === null) {
             document.getElementById('btnHard')?.classList.add('btn-rank-hint');
         } else {
             ['btnDiff1', 'btnDiff2', 'btnDiff3'].forEach(id => document.getElementById(id)?.classList.add('btn-rank-hint'));

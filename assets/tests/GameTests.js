@@ -245,19 +245,19 @@ describe('Game', function () {
     });
 
     // =========================================================================
-    describe('rate()', function () {
+    describe('grade()', function () {
 
         it('increments seen on the current card', function () {
             const g = freshGame();
             g.dataset = [makeCard()];
             g.draw();
-            g.rate(2, CardRank.Core);
+            g.grade(2, CardRank.Core);
             assert.equal(g.state.card.seen, 1);
         });
 
         it('does nothing if state.card is null', function () {
             const g = freshGame();
-            assert.doesNotThrow(() => g.rate(2, CardRank.Core));
+            assert.doesNotThrow(() => g.grade(2, CardRank.Core));
         });
 
     });
