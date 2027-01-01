@@ -436,6 +436,10 @@ instructions for use when asking an AI assistant to generate new cards.
 ## Step 7: Tests and suggestions for tests
 
 - Add some tests that scan the decks and make sure the data says sensible. I already
-  have one for duplicates. Add some for scoring (e.g. Easy cards should have a score
-  less than 1.0).
-- Consider all the tests. Is all the complex behaviour locked down through good tests?
+  have one for duplicates. Another could be that Easy cards should have a sensible score.
+  I already see in the deck Easy cards with a score of >2. That shouldn't be possible. Write
+  the tests that keep the data sensible, then change the data where it's nonsensical so things
+  will pass. Do not change something that would have an effect without notifying me. For example,
+  changing the score of easy cards has no effect. Changing the score of Core cards has an effect.
+- Consider all the tests. Is all the complex behaviour locked down through good tests? We recently
+  had a bug on the Settings screen. Could that have been prevented with a test?

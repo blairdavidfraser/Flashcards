@@ -283,6 +283,28 @@ describe('Dataset', function () {
             });
         });
 
+        files.forEach(name => {
+            it(`${name}: Easy cards must have grade 0`, function () {
+                const cards = Dataset.parse(readDataFile(name)).filter(item => item.type !== 'Comment');
+                const bad = cards.filter(c => c.rank === 'Easy' && c.grade !== null && c.grade !== 0);
+                assert.equal(bad.length, 0,
+                    bad.map(c => `"${c.front}": grade=${c.grade}`).join('\n'));
+            });
+        });
+
+        files.forEach(name => {
+            it(`${name}: Core and Hard cards with a grade must be in range [1.0, 3.0]`, function () {
+                const cards = Dataset.parse(readDataFile(name)).filter(item => item.type !== 'Comment');
+                const bad = cards.filter(c =>
+                    (c.rank === 'Core' || c.rank === 'Hard') &&
+                    c.grade !== null &&
+                    (c.grade < 1.0 || c.grade > 3.0)
+                );
+                assert.equal(bad.length, 0,
+                    bad.map(c => `"${c.front}" (${c.rank}): grade=${c.grade}`).join('\n'));
+            });
+        });
+
     });
 
 });
