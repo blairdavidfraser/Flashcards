@@ -22,21 +22,7 @@
 
     <!-- SETTINGS -->
     <div id="settingsArea" class="hidden settings-area">
-        <h3>Settings</h3>
-
-        <div class="settings-section">
-            <label>Username: <input type="text" id="settingsUsername" class="input-narrow"></label>
-        </div>
-
-        <div class="settings-section">
-            <div class="settings-section-label">Decks</div>
-            <div id="settingsDeckList"></div>
-            <div class="settings-add-row">
-                <input type="text" id="settingsAddLang" placeholder="Language" class="input-narrow">
-                <input type="text" id="settingsAddDeck" placeholder="Deck" class="input-narrow">
-                <button onclick="settingsAddDeck()">Add</button>
-            </div>
-        </div>
+        <h3 class="settings-title">Settings</h3>
 
         <div class="settings-section">
             Timer:
@@ -52,10 +38,28 @@
             <label><input type="checkbox" id="settingsForeignSound"> Foreign</label>
         </div>
 
-        <br>
-        <button onclick="settingsSave()">Save</button>
-        &nbsp;
-        <button onclick="backToMenu()">Back</button>
+        <div class="settings-section">
+            <label>Username: <input type="text" id="settingsUsername" class="input-narrow"></label>
+        </div>
+
+        <hr class="menu-divider">
+
+        <div class="settings-section">
+            <div class="settings-section-label">Decks</div>
+            <div id="settingsDeckList"></div>
+            <div class="settings-add-inputs">
+                <input type="text" id="settingsAddLang" placeholder="Language" class="input-narrow">
+                <input type="text" id="settingsAddDeck" placeholder="Deck" class="input-narrow">
+            </div>
+            <div class="settings-add-btn-row">
+                <button onclick="settingsAddDeck()">Add Deck</button>
+            </div>
+        </div>
+
+        <div class="settings-buttons">
+            <button onclick="settingsSave()">Save</button>
+            <button onclick="backToMenu()">Back</button>
+        </div>
 
         <div id="settingsCacheVersion" class="settings-version"></div>
     </div>

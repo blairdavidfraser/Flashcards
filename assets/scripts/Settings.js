@@ -37,9 +37,12 @@ export function get() {
         const raw = localStorage.getItem(KEY);
         if (raw) {
             const saved = JSON.parse(raw);
+            const decks = Array.isArray(saved.decks) && saved.decks.length > 0
+                ? saved.decks
+                : DEFAULTS.decks;
             return {
-                username: saved.username ?? DEFAULTS.username,
-                decks:    saved.decks    ?? DEFAULTS.decks,
+                username: saved.username || DEFAULTS.username,
+                decks,
                 sound:    saved.sound    ?? DEFAULTS.sound,
                 timeout:  saved.timeout  ?? DEFAULTS.timeout,
             };

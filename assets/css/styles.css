@@ -650,6 +650,10 @@ textarea {
     text-align: left;
 }
 
+.settings-title {
+    text-align: center;
+}
+
 .settings-section {
     margin-top: 16px;
 }
@@ -671,11 +675,23 @@ textarea {
     cursor: pointer;
 }
 
-.settings-add-row {
+.settings-add-inputs {
     margin-top: 8px;
     display: flex;
     gap: 6px;
     align-items: center;
+}
+
+.settings-add-btn-row {
+    margin-top: 4px;
+    text-align: center;
+}
+
+.settings-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
 }
 
 .input-narrow {
