@@ -61,7 +61,6 @@ buildGameMenu();
 function selectGame(name, language) {
     gameplay.name = name;
     gameplay.language = language;
-    gameplay.conversationMode = (name === 'Conversations');
 
     document.getElementById("gameMenu").classList.add("hidden")
     document.getElementById("configurationMenu").classList.remove("hidden");
@@ -100,7 +99,7 @@ function updatePresetCounts() {
     const seqEl = document.getElementById("presetRecallSequential");
     if (seqEl) {
         seqEl.textContent = `RecallSequential (${c.recallSequential})`;
-        seqEl.classList.toggle("hidden", !gameplay.conversationMode);
+        seqEl.classList.toggle("hidden", gameplay.name !== 'Conversations');
     }
 }
 

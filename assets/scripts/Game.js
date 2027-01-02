@@ -3,12 +3,16 @@
 //
 // Manages a study session. Thin stateful class: holds mutable state and
 // delegates card selection, deck selection, and scoring to pure modules.
+//
+// The deck selector, card selector, and eviction predicate are injected
+// by the caller (via setters) so Game has no knowledge of preset names.
+// Gameplay.js maps preset names to these function combinations.
 //=============================================================================
 import { Card } from "./Card.js"
 import { CardRank } from "./CardRank.js"
 import { gradeCard } from "./CardScoring.js"
-import { RandomByGrade, RandomUniform, Ordered } from "./CardSelection.js"
-import { ByRank, ByCustom, ByCategory } from "./DeckSelection.js"
+import { RandomByGrade, Ordered } from "./CardSelection.js"
+import { ByRank, ByCustom } from "./DeckSelection.js"
 import { GRADE_STRUGGLE_THRESHOLD, GRADE_MAX_HARD_ADDITIONS, ICE_DELAY_DAYS, RECENCY_EXCLUSION_SIZE } from "./GlobalParameters.js"
 
 export class Game {
@@ -16,10 +20,12 @@ export class Game {
     #deck = [new Card({ front: "Select a deck to begin.", back: "Select a deck to begin." })];
     #enabled = null;
     #recent = [];
-    #rank = 'normal';
-    #cardSelector = 'grade'; // 'grade' | 'uniform'
-    #conversationMode = false;
     #conversationQueue = [];
+
+    // Injected by Gameplay.setPreset(). Defaults match RecallCore behaviour.
+    #deckSelectorFn = (deck, opts) => ByCustom(deck, opts);
+    #cardSelectorFn = RandomByGrade;
+    #retainCardFn   = (card) => card.rank === CardRank.Core;  // null = never evict
 
     get dataset() { return this.#dataset; }
     set dataset(items) {
@@ -28,28 +34,17 @@ export class Game {
         this.#enabled = null;
     }
 
-    get rank() { return this.#rank; }
-    set rank(v) { this.#rank = v; this.#enabled = null; }
+    set deckSelector(fn) { this.#deckSelectorFn = fn; this.#enabled = null; this.#conversationQueue = []; }
+    set cardSelector(fn) { this.#cardSelectorFn = fn; this.#enabled = null; this.#conversationQueue = []; }
+    set retainCard(fn)   { this.#retainCardFn = fn; }
 
-    setPreset(preset) {
-        this.#conversationMode = (preset === 'RecallSequential');
-        this.#conversationQueue = [];
-        switch (preset) {
-            case 'RecallCore':        this.#rank = 'normal'; this.#cardSelector = 'grade';   this.direction = 'recall';      break;
-            case 'RecallReview':      this.#rank = 'review'; this.#cardSelector = 'grade';   this.direction = 'recall';      break;
-            case 'RecognitionReview': this.#rank = 'review'; this.#cardSelector = 'uniform'; this.direction = 'recognition'; break;
-            case 'RecallSequential':  this.#rank = 'normal'; this.#cardSelector = 'grade';   this.direction = 'recall';      break;
-        }
-        this.#enabled = null;
-    }
-
-    get conversationMode() { return this.#conversationMode; }
-    set conversationMode(v) { this.#conversationMode = v; this.#enabled = null; this.#conversationQueue = []; }
+    // Derived: conversation mode is active when the card selector is Ordered.
+    get conversationMode() { return this.#cardSelectorFn === Ordered; }
 
     removeEnabled(card) {
         if (this.#enabled) this.#enabled = this.#enabled.filter(c => c !== card);
         this.#recent = this.#recent.filter(c => c !== card);
-        if (this.#conversationMode) this.#conversationQueue = this.#conversationQueue.filter(c => c !== card);
+        if (this.conversationMode) this.#conversationQueue = this.#conversationQueue.filter(c => c !== card);
     }
 
     constructor(name = null, language = null, logger = null) {
@@ -118,56 +113,22 @@ export class Game {
         if (!this.state.card) return;
         const card = this.state.card;
         gradeCard(card, difficulty, rank);
-        if (!this.#cardMatchesRank(card, this.#rank)) this.removeEnabled(card);
-    }
-
-    #cardMatchesRank(card, rank) {
-        switch (rank) {
-            case 'hard':   return card.rank === CardRank.Hard;
-            case 'review': return card.rank === CardRank.Easy;
-            case 'normal': return card.rank === CardRank.Core;
-            case 'all':    return card.rank !== CardRank.Cold;
-            case 'new':    return this.#isNew(card);
-            default:       return false;
-        }
-    }
-
-    #isNew(card) {
-        return (card.rank === CardRank.Hard || card.rank === CardRank.Core) &&
-            (card.seen < 3 || card.added >= Date.now() - ICE_DELAY_DAYS * 24 * 60 * 60 * 1000);
+        if (this.#retainCardFn && !this.#retainCardFn(card)) this.removeEnabled(card);
     }
 
     #initialize() {
         const { categories, onlyFavourites } = this.configuration;
         const deck = onlyFavourites ? this.#deck.filter(c => c.favourite === true) : this.#deck;
-
-        switch (this.#rank) {
-            case 'review':
-                this.#enabled = ByRank(deck, { ranks: [CardRank.Easy], categories });
-                break;
-            case 'normal':
-                this.#enabled = ByCustom(deck, { categories });
-                break;
-            case 'all':
-                this.#enabled = ByRank(deck, { ranks: null, categories });
-                break;
-            default:
-                this.#enabled = ByRank(deck, { ranks: null, categories })
-                    .filter(c => this.#cardMatchesRank(c, this.#rank));
-                break;
-        }
+        this.#enabled = this.#deckSelectorFn(deck, { categories });
         this.logger?.log(`Game.#initialize: ${this.#enabled.length} cards.`);
     }
 
     #pickCard() {
-        if (this.#conversationMode) {
+        if (this.conversationMode) {
             if (this.#conversationQueue.length === 0) {
-                this.#conversationQueue = ByCategory(this.#deck, {
-                    ranks: this.#rank === 'review' ? [CardRank.Easy]
-                         : this.#rank === 'all'   ? null
-                         :                          [CardRank.Core],
-                    categories: this.configuration.categories
-                });
+                const { categories, onlyFavourites } = this.configuration;
+                const deck = onlyFavourites ? this.#deck.filter(c => c.favourite === true) : this.#deck;
+                this.#conversationQueue = this.#deckSelectorFn(deck, { categories });
                 this.logger?.log(`Game.#pickCard: new conversation, ${this.#conversationQueue.length} cards.`);
             }
             const card = Ordered(this.#conversationQueue);
@@ -176,9 +137,7 @@ export class Game {
         }
 
         if (this.#enabled == null) this.#initialize();
-        const card = this.#cardSelector === 'uniform'
-            ? RandomUniform(this.#enabled, new Set(this.#recent))
-            : RandomByGrade(this.#enabled, new Set(this.#recent));
+        const card = this.#cardSelectorFn(this.#enabled, new Set(this.#recent));
         if (card) {
             this.#recent.push(card);
             if (this.#recent.length > this.configuration.recency) this.#recent.shift();
@@ -187,12 +146,11 @@ export class Game {
     }
 
     rankCounts() {
-        if (this.#conversationMode) return this.#conversationRankCounts();
+        if (this.conversationMode) return this.#conversationRankCounts();
         const { categories, onlyFavourites } = this.configuration;
         const now = Date.now();
         const deck = onlyFavourites ? this.#deck.filter(c => c.favourite === true) : this.#deck;
 
-        // Count Cold cards separately since ByRank excludes them.
         let base = deck.filter(c => c.added <= now);
         if (categories.size > 0) base = base.filter(c => categories.has(c.category));
         const cold = base.filter(c => c.rank === CardRank.Cold).length;
@@ -222,13 +180,18 @@ export class Game {
         const easyCards = ByRank(deck, { ranks: [CardRank.Easy], categories }).length;
 
         let recallSequential = 0;
-        if (this.#conversationMode) recallSequential = this.#conversationRankCounts().all;
+        if (this.conversationMode) recallSequential = this.#conversationRankCounts().all;
 
         return {
             recallCore: hardCapped.concat(normalCards).length,
             easyCards,
             recallSequential,
         };
+    }
+
+    #isNew(card) {
+        return (card.rank === CardRank.Hard || card.rank === CardRank.Core) &&
+            (card.seen < 3 || card.added >= Date.now() - ICE_DELAY_DAYS * 24 * 60 * 60 * 1000);
     }
 
     #conversationRankCounts() {

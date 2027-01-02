@@ -3,19 +3,24 @@
 //
 // Coordinates gameplay: wraps Game with persistence and daily-log recording.
 // The UI-facing API for all study actions.
+//
+// setPreset() lives here because it knows which preset names map to which
+// combinations of deck selector, card selector, and eviction predicate.
+// Game.js knows nothing about preset names.
 //=============================================================================
 import { Card } from "./Card.js"
 import { CardRank } from "./CardRank.js"
 import { Game } from "./Game.js"
 import { Persistence } from "./Persistence.js"
 import { DailyLog } from "./DailyLog.js"
+import { RandomByGrade, RandomUniform, Ordered } from "./CardSelection.js"
+import { ByRank, ByCustom, ByCategory } from "./DeckSelection.js"
 
 export class Gameplay {
 
     constructor(logger = null) {
         this.logger = logger;
         this.game = new Game(null, null, logger);
-        this.game.rank = "normal";
         this.timeout = 0; // seconds between auto-flip and auto-advance; 0 = off
     }
 
@@ -24,9 +29,6 @@ export class Gameplay {
 
     get language() { return this.game.language; }
     set language(v) { this.game.language = v; }
-
-    get rank() { return this.game.rank; }
-    set rank(v) { this.game.rank = v; }
 
     get direction() { return this.game.direction; }
     set direction(v) { this.game.direction = v; }
@@ -41,7 +43,6 @@ export class Gameplay {
     set onlyFavourites(v) { this.game.configuration.onlyFavourites = v; }
 
     get conversationMode() { return this.game.conversationMode; }
-    set conversationMode(v) { this.game.conversationMode = v; }
 
     get cards() { return this.game.dataset.filter(item => item instanceof Card); }
 
@@ -60,13 +61,33 @@ export class Gameplay {
         return { counts, categories };
     }
 
-    initialize(rank) {
-        this.rank = rank;
-        this.logger?.log(`Gameplay.initialize: language='${this.language}', name='${this.name}', rank='${this.rank}', direction='${this.direction}'.`);
-    }
-
     setPreset(preset) {
-        this.game.setPreset(preset);
+        switch (preset) {
+            case 'RecallCore':
+                this.game.deckSelector = (deck, opts) => ByCustom(deck, opts);
+                this.game.cardSelector = RandomByGrade;
+                this.game.retainCard   = (card) => card.rank === CardRank.Core;
+                this.game.direction    = 'recall';
+                break;
+            case 'RecallReview':
+                this.game.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: [CardRank.Easy] });
+                this.game.cardSelector = RandomByGrade;
+                this.game.retainCard   = (card) => card.rank === CardRank.Easy;
+                this.game.direction    = 'recall';
+                break;
+            case 'RecognitionReview':
+                this.game.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: [CardRank.Easy] });
+                this.game.cardSelector = RandomUniform;
+                this.game.retainCard   = (card) => card.rank === CardRank.Easy;
+                this.game.direction    = 'recognition';
+                break;
+            case 'RecallSequential':
+                this.game.deckSelector = (deck, opts) => ByCategory(deck, { ...opts, ranks: [CardRank.Core] });
+                this.game.cardSelector = Ordered;
+                this.game.retainCard   = null;
+                this.game.direction    = 'recall';
+                break;
+        }
         this.logger?.log(`Gameplay.setPreset: preset='${preset}', direction='${this.direction}'.`);
     }
 
@@ -110,6 +131,5 @@ export class Gameplay {
         this.logger?.log(`Gameplay.end`);
         this.save();
     }
-
 
 }

@@ -5,6 +5,7 @@
 import { Card } from "../scripts/Card.js"
 import { CardRank } from "../scripts/CardRank.js"
 import { Game } from "../scripts/Game.js"
+import { ByRank } from "../scripts/DeckSelection.js"
 
 describe('Game', function () {
 
@@ -32,10 +33,6 @@ describe('Game', function () {
 
         it('defaults direction to recall', function () {
             assert.equal(new Game().direction, 'recall');
-        });
-
-        it('defaults rank to normal', function () {
-            assert.equal(new Game().rank, 'normal');
         });
 
         it('initializes state.card to null', function () {
@@ -71,16 +68,16 @@ describe('Game', function () {
             assert.equal(g.state.card.front, 'hola');
         });
 
-        it('resets the enabled list so a rank change takes effect', function () {
-            // rank='hard' with only a Core card → fallback drawn
+        it('resets the enabled list so a deckSelector change takes effect', function () {
+            // Hard selector with only a Core card → fallback drawn
             const g = freshGame();
-            g.rank = 'hard';
+            g.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: [CardRank.Hard] });
             g.dataset = [makeCard({ rank: CardRank.Core })];
             g.draw();
             assert.include(g.state.card.front, 'Please');
 
-            // reassigning dataset resets #enabled; switching rank now works
-            g.rank = 'normal';
+            // reassigning dataset resets #enabled; switching selector now works
+            g.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: [CardRank.Core] });
             g.dataset = [makeCard({ rank: CardRank.Core })];
             g.draw();
             assert.equal(g.state.card.front, 'hola');
@@ -234,10 +231,10 @@ describe('Game', function () {
     // =========================================================================
     describe('draw() — fallback', function () {
 
-        it('draws a fallback card when no cards match the rank filter', function () {
+        it('draws a fallback card when no cards match the deck selector', function () {
             const g = freshGame();
-            g.dataset = [makeCard({ rank: CardRank.Core })];
-            g.rank = 'hard'; // no hard cards
+            g.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: [CardRank.Hard] });
+            g.dataset = [makeCard({ rank: CardRank.Core })]; // no Hard cards
             g.draw();
             assert.include(g.state.card.front, 'Please');
         });
@@ -296,68 +293,66 @@ describe('Game', function () {
     });
 
     // =========================================================================
-    describe('rank filtering', function () {
+    describe('deckSelector filtering', function () {
 
-        it('draws only hard cards in hard mode', function () {
+        it('draws only Hard cards when deckSelector targets Hard', function () {
             const g = freshGame();
             g.dataset = [
                 makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core }),
                 makeCard({ front: 'hard',   back: 'hard',   rank: CardRank.Hard })
             ];
-            g.rank = 'hard';
+            g.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: [CardRank.Hard] });
             for (let i = 0; i < 5; i++) {
                 g.draw();
                 assert.equal(g.state.card.front, 'hard');
             }
         });
 
-        it('draws only review cards in review mode', function () {
+        it('draws only Easy cards when deckSelector targets Easy', function () {
             const g = freshGame();
             g.dataset = [
                 makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core }),
                 makeCard({ front: 'review', back: 'review', rank: CardRank.Easy })
             ];
-            g.rank = 'review';
+            g.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: [CardRank.Easy] });
             for (let i = 0; i < 5; i++) {
                 g.draw();
                 assert.equal(g.state.card.front, 'review');
             }
         });
 
-        it('excludes review cards from normal mode', function () {
+        it('excludes Easy cards from the default (RecallCore) deck selector', function () {
             const g = freshGame();
             g.dataset = [
                 makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core }),
                 makeCard({ front: 'review', back: 'review', rank: CardRank.Easy })
             ];
-            g.rank = 'normal';
             for (let i = 0; i < 10; i++) {
                 g.draw();
                 assert.notEqual(g.state.card.front, 'review');
             }
         });
 
-        it('never draws Cold cards in any game mode', function () {
+        it('never draws Cold cards', function () {
             const g = freshGame();
             g.dataset = [
                 makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core }),
                 makeCard({ front: 'cold',   back: 'cold',   rank: CardRank.Cold })
             ];
-            g.rank = 'all';
+            g.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: null });
             for (let i = 0; i < 10; i++) {
                 g.draw();
                 assert.notEqual(g.state.card.front, 'cold');
             }
         });
 
-        it('re-initializes enabled list when rank changes after a draw', function () {
+        it('re-initializes enabled list when deckSelector changes after a draw', function () {
             const g = freshGame();
             g.dataset = [makeCard({ front: 'normal', back: 'normal', rank: CardRank.Core })];
-            g.rank = 'normal';
             g.draw();
             assert.equal(g.state.card.front, 'normal');
 
-            g.rank = 'hard'; // no hard cards — should fall back
+            g.deckSelector = (deck, opts) => ByRank(deck, { ...opts, ranks: [CardRank.Hard] }); // no Hard cards
             g.draw();
             assert.include(g.state.card.front, 'Please');
         });
