@@ -75,8 +75,8 @@ Mudarme fue más difícil por todo el papeleo. | Moving was harder because of al
 Si la lesión se agrava, tendré que dejar de correr. | If the injury gets worse, I'll have to stop running. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 3.0000 | Core | 
 No te preocupes, no es nada grave. | Don't worry, it's nothing serious. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 1.9800 | Core | 
 Puso las manzanas en una cesta. | She put the apples in a basket. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 3.0000 | Core | 
-¿Compramos palomitas antes de entrar al cine? | Shall we buy popcorn before going into the cinema? |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 2.1900 | Easy | 
-Los niños siempre piden una piruleta en la tienda. | The kids always ask for a lollipop at the shop. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 2.0430 | Easy | piruleta = Spain; Latin America: paleta
+¿Compramos palomitas antes de entrar al cine? | Shall we buy popcorn before going into the cinema? |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 0.0000 | Easy | 
+Los niños siempre piden una piruleta en la tienda. | The kids always ask for a lollipop at the shop. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 0.0000 | Easy | piruleta = Spain; Latin America: paleta
 Un mendigo me pidió unas monedas en la plaza. | A beggar asked me for some coins in the square. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 5 | 3.0000 | Core | in Mexico, "mendigo" before a noun is slang for "damn/lousy"
 Para él, el domingo con la familia es sagrado. | For him, Sunday with the family is sacred. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 4 | 1.9800 | Core | 
 Prefiero cenar algo ligero antes de una carrera. | I prefer to eat something light for dinner before a race. |  | Lessons | false | 2026-12-07 | 2026-12-08 | 2 | 2.4000 | Core | 
@@ -153,7 +153,7 @@ Quiero probar algo típico de la región. | I want to try something typical of t
 Para mí, el mole negro con arroz, por favor. | For me, the black mole with rice, please. |  | Restaurant | false | 2026-05-26 | 2026-09-01 | 6 | 1.5251 | Core | 
 ¿Nos trae más agua, por favor? | Could you bring us more water, please? |  | Restaurant | false | 2026-05-26 | 2026-09-11 | 7 | 1.2646 | Core | ¿nos trae...? = could you bring us...? Polite and natural.
 ¿Me puede traer otro tenedor, por favor? | Could you bring me another fork, please? |  | Restaurant | false | 2026-05-26 | 2026-08-23 | 5 | 1.2401 | Core | 
-¿Qué tipo de carne lleva? | What type of meat does it contain? |  | Restaurant | false | 2026-05-26 | 2026-09-11 | 7 | 1.1176 | Easy | 
+¿Qué tipo de carne lleva? | What type of meat does it contain? |  | Restaurant | false | 2026-05-26 | 2026-09-11 | 7 | 0.0000 | Easy | 
 Está muy rico. ¿Cómo se llama este platillo? | This is delicious. What is this dish called? |  | Restaurant | false | 2026-05-26 | 2026-09-02 | 8 | 1.3077 | Core | muy rico = very delicious; common in Mexico. buenísimo also works.
 ¿La cuenta incluye el servicio? | Does the bill include service? |  | Restaurant | false | 2026-05-26 | 2026-08-25 | 8 | 2.1633 | Core | 
 ¿Nos trae la cuenta cuando pueda, por favor? | Could you bring us the bill when you get a chance, please? |  | Restaurant | false | 2026-05-26 | 2026-09-02 | 7 | 1.2926 | Core | cuando pueda = when you can; softens the request naturally.
@@ -180,7 +180,7 @@ El aire acondicionado no funciona. | The air conditioning isn't working. |  | Ho
 ¿Tienen una caja fuerte en la habitación? | Is there a safe in the room? |  | Hotel | false | 2026-05-26 | 2026-09-02 | 6 | 1.3430 | Core | 
 ¿Pueden guardar mi equipaje hasta la tarde? | Can you store my luggage until this afternoon? |  | Hotel | false | 2026-05-26 | 2026-08-23 | 4 | 1.3430 | Core | 
 ¿Dónde puedo cambiar dinero cerca de aquí? | Where can I exchange money near here? |  | Hotel | false | 2026-05-26 | 2026-08-26 | 4 | 1.3430 | Core | 
-¿Tienen un mapa de la ciudad? | Do you have a map of the city? |  | Hotel | false | 2026-05-26 | 2026-08-21 | 2 | 1.7000 | Easy | 
+¿Tienen un mapa de la ciudad? | Do you have a map of the city? |  | Hotel | false | 2026-05-26 | 2026-08-21 | 2 | 0.0000 | Easy | 
 Quisiera pagar con tarjeta. | I'd like to pay by card. |  | Hotel | false | 2026-05-26 | 2026-08-23 | 2 | 1.7000 | Core | 
 ¿Me puede dar un recibo, por favor? | Could you give me a receipt, please? |  | Hotel | false | 2026-05-26 | 2026-09-02 | 6 | 1.2710 | Core | 
 
