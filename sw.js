@@ -1,4 +1,4 @@
-const CACHE = 'dotlingo-v29';
+const CACHE = 'dotlingo-v30';
 
 const PRECACHE = [
     './',
@@ -10,7 +10,6 @@ const PRECACHE = [
     './assets/scripts/screens/ApplicationScreenSettings.js',
     './assets/scripts/screens/ApplicationScreenCardEdit.js',
     './assets/scripts/screens/ApplicationScreenDatasetEdit.js',
-    './assets/scripts/screens/ApplicationScreenStatistics.js',
     './assets/scripts/screens/ApplicationScreenStudy.js',
     './assets/scripts/game/Card.js',
     './assets/scripts/game/CardRank.js',
@@ -25,7 +24,6 @@ const PRECACHE = [
     './assets/scripts/game/GlobalParameters.js',
     './assets/scripts/data/Settings.js',
     './assets/scripts/data/Persistence.js',
-    './assets/scripts/data/Statistics.js',
     './assets/scripts/data/Utilities.js',
 ];
 

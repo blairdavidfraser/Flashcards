@@ -20,7 +20,12 @@ export class ApplicationScreenSettings {
 
         document.getElementById("hamburger").addEventListener("click", (e) => {
             e.stopPropagation();
-            this.show();
+            const settingsArea = document.getElementById("settingsArea");
+            if (!settingsArea.classList.contains("hidden")) {
+                this.#backToMenu();
+            } else {
+                this.show();
+            }
         });
     }
 

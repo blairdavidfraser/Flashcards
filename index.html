@@ -80,25 +80,26 @@
     <div id="configurationMenu" class="hidden">
         <h3 id="languageTitle"></h3>
 
-        <div class="row">
-            <label><input type="checkbox" id="onlyFavourites" onchange="selectOnlyFavourites(this.checked)">Only
-                favourites</label>
-        </div>
-
-        <hr class="menu-divider">
-
-        <div id="categoryFilters" class="row category-filters"></div>
+        <div id="deckSummary" class="deck-summary"></div>
 
         <hr class="menu-divider">
 
         <div class="row preset-buttons">
-            <a href="#" onclick="startPreset('RecallCore'); return false;" id="presetRecallCore">RecallCore</a><br><br>
-            <a href="#" onclick="startPreset('RecallReview'); return false;" id="presetRecallReview">RecallReview</a><br><br>
-            <a href="#" onclick="startPreset('RecognitionReview'); return false;" id="presetRecognitionReview">RecognitionReview</a><br><br>
-            <a href="#" onclick="startPreset('RecallSequential'); return false;" id="presetRecallSequential" class="hidden">RecallSequential</a>
+            <a href="#" onclick="startPreset('RecallCore'); return false;" id="presetRecallCore">Recall Core</a><br><br>
+            <a href="#" onclick="startPreset('RecallReview'); return false;" id="presetRecallReview">Recall Review</a><br><br>
+            <a href="#" onclick="startPreset('RecognitionReview'); return false;" id="presetRecognitionReview">Recognition Review</a><br><br>
+            <a href="#" onclick="startPreset('RecallSequential'); return false;" id="presetRecallSequential" class="hidden">Recall Sequential</a>
         </div>
 
-        <br><br>
+        <hr class="menu-divider">
+
+        <div class="row">
+            <label><input type="checkbox" id="onlyFavourites" onchange="selectOnlyFavourites(this.checked)">Only favourites</label>
+        </div>
+
+        <div id="categoryFilters" class="row category-filters"></div>
+
+        <br>
         <button onclick="backToMenu()">Back</button>
     </div>
 
@@ -183,15 +184,6 @@
             <button onclick="cancelGithubConfig()">Cancel</button>
         </div>
 
-    </div>
-
-    <!-- STATS -->
-    <div id="statsArea" class="hidden">
-        <h3 id="statsTitle"></h3>
-
-        <div id="statsContent" class="stats-box"></div>
-        <br />
-        <button onclick="backToMenu()">Back</button>
     </div>
 
     <!-- EDIT CARD -->

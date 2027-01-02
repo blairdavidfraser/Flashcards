@@ -189,6 +189,15 @@ export class Game {
         };
     }
 
+    deckSummary() {
+        const now = Date.now();
+        return {
+            total:  this.#deck.length,
+            new:    this.#deck.filter(c => c.seen === 0 && c.added <= now).length,
+            future: this.#deck.filter(c => c.added > now).length,
+        };
+    }
+
     #isNew(card) {
         return (card.rank === CardRank.Hard || card.rank === CardRank.Core) &&
             (card.seen < 3 || card.added >= Date.now() - ICE_DELAY_DAYS * 24 * 60 * 60 * 1000);

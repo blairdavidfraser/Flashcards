@@ -11,7 +11,7 @@
 //=============================================================================
 import { CardRank } from "./CardRank.js"
 import { GRADE_EMA_ALPHA, GRADE_MAX, ICE_DELAY_DAYS } from "./GlobalParameters.js"
-import { parseDate, formatDate } from "../data/Utilities.js"
+import { formatDate } from "../data/Utilities.js"
 
 export function gradeCard(card, input, rank) {
     card.seen++;
@@ -42,9 +42,7 @@ export function gradeLabel(grade) {
 export function rankLabel(rank) { return rank ?? "—"; }
 
 export function cardSummary(card) {
-    const added = parseDate(card.added);
     const last = card.lastSeen ? new Date(card.lastSeen) : null;
     const seen = card.seen || 0;
-    return `${card.rank} (${gradeLabel(card.grade)}@${seen}x), +${formatDate(added)}, ` +
-        `last ${last ? formatDate(last) : 'never'}`;
+    return `${card.rank} (${gradeLabel(card.grade)}@${seen}x), last ${last ? formatDate(last) : 'never'}`;
 }

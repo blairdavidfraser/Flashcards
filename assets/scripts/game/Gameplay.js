@@ -126,6 +126,7 @@ export class Gameplay {
 
     rankCounts() { return this.game.rankCounts(); }
     presetCounts() { return this.game.presetCounts(); }
+    deckSummary() { return this.game.deckSummary(); }
 
     end() {
         this.logger?.log(`Gameplay.end`);

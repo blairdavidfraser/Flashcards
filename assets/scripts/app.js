@@ -1,6 +1,5 @@
 import { Gameplay } from "./game/Gameplay.js"
 import { ApplicationScreenStudy } from "./screens/ApplicationScreenStudy.js"
-import { ApplicationScreenStatistics } from "./screens/ApplicationScreenStatistics.js"
 import { ApplicationScreenDatasetEdit } from "./screens/ApplicationScreenDatasetEdit.js"
 import { ApplicationScreenCardEdit } from "./screens/ApplicationScreenCardEdit.js"
 import { ApplicationScreenSettings } from "./screens/ApplicationScreenSettings.js"
@@ -43,8 +42,7 @@ function buildGameMenu() {
                 <span class="game-name">${deck}</span>
                 <div class="game-actions">
                     <a href="#" onclick="selectGame('${deck}','${lang}'); return false;">Learn</a> ::
-                    <a href="#" onclick="editGameDataset('${deck}','${lang}'); return false;">Edit</a> ::
-                    <a href="#" onclick="statistics('${deck}','${lang}'); return false;">Statistics</a>
+                    <a href="#" onclick="editGameDataset('${deck}','${lang}'); return false;">Edit</a>
                 </div>
             </div>`).join('');
         block.innerHTML = `<div class="language-title">${lang}</div>${rows}`;
@@ -64,13 +62,18 @@ function selectGame(name, language) {
 
     document.getElementById("gameMenu").classList.add("hidden")
     document.getElementById("configurationMenu").classList.remove("hidden");
-    document.getElementById("languageTitle").innerText = gameplay.language
+    document.getElementById("languageTitle").innerText = `${gameplay.language} ${gameplay.name}`
 
     configureGame()
 }
 
 function configureGame() {
     const { counts, categories } = gameplay.load();
+
+    const s = gameplay.deckSummary();
+    document.getElementById("deckSummary").textContent =
+        `Total = ${s.total},  New = ${s.new},  Future = ${s.future}`;
+
     const container = document.getElementById("categoryFilters");
     container.innerHTML = "";
     categories.forEach(cat => {
@@ -93,12 +96,12 @@ function configureGame() {
 
 function updatePresetCounts() {
     const c = gameplay.presetCounts();
-    document.getElementById("presetRecallCore").textContent        = `RecallCore (${c.recallCore})`;
-    document.getElementById("presetRecallReview").textContent      = `RecallReview (${c.easyCards})`;
-    document.getElementById("presetRecognitionReview").textContent = `RecognitionReview (${c.easyCards})`;
+    document.getElementById("presetRecallCore").textContent        = `Recall Core (${c.recallCore})`;
+    document.getElementById("presetRecallReview").textContent      = `Recall Review (${c.easyCards})`;
+    document.getElementById("presetRecognitionReview").textContent = `Recognition Review (${c.easyCards})`;
     const seqEl = document.getElementById("presetRecallSequential");
     if (seqEl) {
-        seqEl.textContent = `RecallSequential (${c.recallSequential})`;
+        seqEl.textContent = `Recall Sequential (${c.recallSequential})`;
         seqEl.classList.toggle("hidden", gameplay.name !== 'Conversations');
     }
 }
@@ -119,7 +122,6 @@ function backToMenu() {
     if (editBox) editBox.value = "";
     let reset = document.getElementById("resetArea")
     if (reset) reset.classList.add("hidden")
-    document.getElementById("statsArea").classList.add("hidden")
     document.getElementById("editCardArea").classList.add("hidden")
 }
 
@@ -160,9 +162,6 @@ window.showCardEdit = () => screenCardEdit.show();
 window.saveCardEdit = () => screenCardEdit.save();
 window.cancelEdit = () => screenCardEdit.cancel();
 window.deleteCardEdit = () => screenCardEdit.delete();
-
-const screenStatistics = new ApplicationScreenStatistics(console);
-window.statistics = (name, language) => screenStatistics.show(name, language);
 
 const screenDatasetEdit = new ApplicationScreenDatasetEdit(console, { backToMenu });
 window.editGameDataset = (name, language) => screenDatasetEdit.show(name, language);
