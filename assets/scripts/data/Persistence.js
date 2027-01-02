@@ -1,4 +1,4 @@
-import { Card } from "./Card.js"
+import { Card } from "../game/Card.js"
 import { Comment } from "./Comment.js"
 
 

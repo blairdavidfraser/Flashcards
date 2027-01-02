@@ -21,7 +21,7 @@ function makeStorage(initial = {}) {
 async function loadGet(storage) {
     globalThis.localStorage = storage;
     // Re-import fresh each time so module-level reads see the current storage.
-    const mod = await import('../scripts/Settings.js?t=' + Date.now());
+    const mod = await import('../../scripts/data/Settings.js?t=' + Date.now());
     return mod.get;
 }
 

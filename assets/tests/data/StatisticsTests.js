@@ -1,4 +1,4 @@
-import { Statistics } from '../scripts/Statistics.js';
+import { Statistics } from '../../scripts/data/Statistics.js';
 
 describe('Statistics.calculate', function () {
 

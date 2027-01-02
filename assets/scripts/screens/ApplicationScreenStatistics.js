@@ -4,9 +4,9 @@
 // Controls the statistics screen: loads a deck and delegates to Statistics to
 // calculate and render the summary.
 //=============================================================================
-import { Card } from './Card.js';
-import { Persistence } from './Persistence.js';
-import { Statistics } from './Statistics.js';
+import { Card } from '../game/Card.js';
+import { Persistence } from '../data/Persistence.js';
+import { Statistics } from '../data/Statistics.js';
 
 export class ApplicationScreenStatistics {
 

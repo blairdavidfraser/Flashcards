@@ -4,8 +4,8 @@
 // Controls the daily log section: displays flashcard activity and study notes,
 // and allows adding activity rows and free-text notes.
 //=============================================================================
-import { DailyLog } from "./DailyLog.js"
-import { GitHubService } from "./GitHubService.js"
+import { DailyLog } from "../data/DailyLog.js"
+import { GitHubService } from "../data/GitHubService.js"
 
 const LANGUAGES = ['Spanish', 'French'];
 

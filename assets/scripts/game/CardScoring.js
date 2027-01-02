@@ -11,7 +11,7 @@
 //=============================================================================
 import { CardRank } from "./CardRank.js"
 import { GRADE_EMA_ALPHA, GRADE_MAX, ICE_DELAY_DAYS } from "./GlobalParameters.js"
-import { parseDate, formatDate } from "./Utilities.js"
+import { parseDate, formatDate } from "../data/Utilities.js"
 
 export function gradeCard(card, input, rank) {
     card.seen++;

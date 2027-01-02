@@ -2,8 +2,8 @@
 // CardTests.js
 //
 //=============================================================================
-import { Card } from '../scripts/Card.js';
-import { CardRank } from '../scripts/CardRank.js';
+import { Card } from '../../scripts/game/Card.js';
+import { CardRank } from '../../scripts/game/CardRank.js';
 
 describe('Card', function () {
 

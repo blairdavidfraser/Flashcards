@@ -2,7 +2,7 @@
 // UtilitiesTests.js
 //
 //=============================================================================
-import { parseDate, formatDate } from '../scripts/Utilities.js';
+import { parseDate, formatDate } from '../../scripts/data/Utilities.js';
 
 describe('Utilities', function () {
 

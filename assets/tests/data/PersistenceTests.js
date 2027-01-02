@@ -2,9 +2,9 @@
 // PersistenceTests.js
 //
 //=============================================================================
-import { Persistence } from '../scripts/Persistence.js';
-import { Card } from '../scripts/Card.js';
-import { Comment } from '../scripts/Comment.js';
+import { Persistence } from '../../scripts/data/Persistence.js';
+import { Card } from '../../scripts/game/Card.js';
+import { Comment } from '../../scripts/data/Comment.js';
 
 describe('Persistence', function () {
 

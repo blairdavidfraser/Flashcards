@@ -2,10 +2,10 @@
 // GameTests.js
 //
 //=============================================================================
-import { Card } from "../scripts/Card.js"
-import { CardRank } from "../scripts/CardRank.js"
-import { Game } from "../scripts/Game.js"
-import { ByRank } from "../scripts/DeckSelection.js"
+import { Card } from "../../scripts/game/Card.js"
+import { CardRank } from "../../scripts/game/CardRank.js"
+import { Game } from "../../scripts/game/Game.js"
+import { ByRank } from "../../scripts/game/DeckSelection.js"
 
 describe('Game', function () {
 

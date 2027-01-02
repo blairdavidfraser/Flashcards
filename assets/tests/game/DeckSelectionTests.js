@@ -2,9 +2,9 @@
 // DeckSelectionTests.js
 //
 //=============================================================================
-import { Card } from '../scripts/Card.js';
-import { CardRank } from '../scripts/CardRank.js';
-import { ByRank, ByCustom, ByCategory } from '../scripts/DeckSelection.js';
+import { Card } from '../../scripts/game/Card.js';
+import { CardRank } from '../../scripts/game/CardRank.js';
+import { ByRank, ByCustom, ByCategory } from '../../scripts/game/DeckSelection.js';
 
 const NOW = Date.now();
 

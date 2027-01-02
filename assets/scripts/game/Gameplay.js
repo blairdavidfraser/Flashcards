@@ -11,8 +11,8 @@
 import { Card } from "./Card.js"
 import { CardRank } from "./CardRank.js"
 import { Game } from "./Game.js"
-import { Persistence } from "./Persistence.js"
-import { DailyLog } from "./DailyLog.js"
+import { Persistence } from "../data/Persistence.js"
+import { DailyLog } from "../data/DailyLog.js"
 import { RandomByGrade, RandomUniform, Ordered } from "./CardSelection.js"
 import { ByRank, ByCustom, ByCategory } from "./DeckSelection.js"
 

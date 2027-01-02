@@ -2,9 +2,9 @@
 // CardScoringTests.js
 //
 //=============================================================================
-import { Card } from '../scripts/Card.js';
-import { CardRank } from '../scripts/CardRank.js';
-import { gradeCard, gradeLabel, rankLabel, cardSummary } from '../scripts/CardScoring.js';
+import { Card } from '../../scripts/game/Card.js';
+import { CardRank } from '../../scripts/game/CardRank.js';
+import { gradeCard, gradeLabel, rankLabel, cardSummary } from '../../scripts/game/CardScoring.js';
 
 describe('CardScoring', function () {
 
@@ -141,7 +141,8 @@ describe('CardScoring', function () {
         it('includes a date after being graded', function () {
             const c = new Card({ front: 'a', back: 'b' });
             gradeCard(c, 2, CardRank.Core);
-            const today = new Date().toISOString().slice(0, 10);
+            const d = new Date();
+            const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
             assert.include(cardSummary(c), today);
         });
 

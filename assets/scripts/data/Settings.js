@@ -11,7 +11,7 @@
 // game menu appear in first-occurrence order; decks within a language appear in
 // list order.
 //=============================================================================
-import { USERNAME } from './GlobalParameters.js'
+import { USERNAME } from '../game/GlobalParameters.js'
 
 const KEY = 'dotlingo-settings';
 

@@ -1,11 +1,11 @@
-import { Gameplay } from "./Gameplay.js"
-import { ApplicationScreenStudy } from "./ApplicationScreenStudy.js"
-import { ApplicationScreenStatistics } from "./ApplicationScreenStatistics.js"
-import { ApplicationScreenDatasetEdit } from "./ApplicationScreenDatasetEdit.js"
-import { ApplicationScreenCardEdit } from "./ApplicationScreenCardEdit.js"
-import { ApplicationScreenSettings } from "./ApplicationScreenSettings.js"
-import { ApplicationScreenDailyLog } from "./ApplicationScreenDailyLog.js"
-import { get as getSettings } from "./Settings.js"
+import { Gameplay } from "./game/Gameplay.js"
+import { ApplicationScreenStudy } from "./screens/ApplicationScreenStudy.js"
+import { ApplicationScreenStatistics } from "./screens/ApplicationScreenStatistics.js"
+import { ApplicationScreenDatasetEdit } from "./screens/ApplicationScreenDatasetEdit.js"
+import { ApplicationScreenCardEdit } from "./screens/ApplicationScreenCardEdit.js"
+import { ApplicationScreenSettings } from "./screens/ApplicationScreenSettings.js"
+import { ApplicationScreenDailyLog } from "./screens/ApplicationScreenDailyLog.js"
+import { get as getSettings } from "./data/Settings.js"
 
 //=============================================================================
 // Globals

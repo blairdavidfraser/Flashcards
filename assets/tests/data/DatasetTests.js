@@ -2,16 +2,16 @@
 // DatasetTests.js
 //
 //=============================================================================
-import { Dataset } from '../scripts/Dataset.js';
-import { Card } from '../scripts/Card.js';
-import { Comment } from '../scripts/Comment.js';
-import { parseDate } from '../scripts/Utilities.js';
+import { Dataset } from '../../scripts/data/Dataset.js';
+import { Card } from '../../scripts/game/Card.js';
+import { Comment } from '../../scripts/data/Comment.js';
+import { parseDate } from '../../scripts/data/Utilities.js';
 import { readFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const readDataFile = (name) => readFileSync(resolve(__dirname, '../data', name), 'utf8');
+const readDataFile = (name) => readFileSync(resolve(__dirname, '../../data', name), 'utf8');
 
 describe('Dataset', function () {
 

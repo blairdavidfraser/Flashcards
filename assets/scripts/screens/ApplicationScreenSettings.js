@@ -4,7 +4,7 @@
 // Settings screen: username, deck list, timer, and sound configuration.
 // Opened from the hamburger menu. Changes take effect only on Save.
 //=============================================================================
-import { get as getSettings, save as saveSettings } from './Settings.js'
+import { get as getSettings, save as saveSettings } from '../data/Settings.js'
 
 export class ApplicationScreenSettings {
 

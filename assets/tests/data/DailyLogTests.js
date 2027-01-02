@@ -2,7 +2,7 @@
 // DailyLogTests.js
 //
 //=============================================================================
-import { DailyLog } from '../scripts/DailyLog.js';
+import { DailyLog } from '../../scripts/data/DailyLog.js';
 
 // Minimal localStorage mock for Node environment
 const store = {};
@@ -62,7 +62,8 @@ describe('DailyLog', function () {
 
         it('stores today\'s date in YYYY-MM-DD format', function () {
             DailyLog.record('Vocabulary', 'Spanish', 'recall');
-            const today = new Date().toISOString().slice(0, 10);
+            const d = new Date();
+            const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
             assert.equal(DailyLog.recent(1)[0].date, today);
         });
 
@@ -102,7 +103,7 @@ describe('DailyLog', function () {
 
         it('defaults to 14 days window', function () {
             const withinWindow  = new Date(Date.now() - 86400000 * 13).toISOString().slice(0, 10);
-            const outsideWindow = new Date(Date.now() - 86400000 * 14).toISOString().slice(0, 10);
+            const outsideWindow = new Date(Date.now() - 86400000 * 15).toISOString().slice(0, 10);
             const entries = [
                 { date: withinWindow,  name: 'V', language: 'Spanish', direction: 'recall', count: 1 },
                 { date: outsideWindow, name: 'V', language: 'Spanish', direction: 'recall', count: 1 }

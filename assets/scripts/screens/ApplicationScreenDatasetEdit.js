@@ -4,9 +4,9 @@
 // Controls the dataset text editor: loads, edits, validates, and saves the
 // pipe-separated deck data, with optional GitHub push.
 //=============================================================================
-import { Persistence } from './Persistence.js';
-import { Dataset } from './Dataset.js';
-import { GitHubService } from './GitHubService.js';
+import { Persistence } from '../data/Persistence.js';
+import { Dataset } from '../data/Dataset.js';
+import { GitHubService } from '../data/GitHubService.js';
 
 export class ApplicationScreenDatasetEdit {
 

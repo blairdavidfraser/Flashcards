@@ -2,9 +2,9 @@
 // CardSelectionTests.js
 //
 //=============================================================================
-import { Card } from '../scripts/Card.js';
-import { CardRank } from '../scripts/CardRank.js';
-import { RandomByGrade, RandomUniform, Ordered } from '../scripts/CardSelection.js';
+import { Card } from '../../scripts/game/Card.js';
+import { CardRank } from '../../scripts/game/CardRank.js';
+import { RandomByGrade, RandomUniform, Ordered } from '../../scripts/game/CardSelection.js';
 
 function makeCard(overrides = {}) {
     return new Card({ front: 'x', back: 'y', rank: CardRank.Core, ...overrides });

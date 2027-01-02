@@ -2,7 +2,7 @@
 // CommentTests.js
 //
 //=============================================================================
-import { Comment } from '../scripts/Comment.js';
+import { Comment } from '../../scripts/data/Comment.js';
 
 describe('Comment', function () {
 

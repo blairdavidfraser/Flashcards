@@ -3,8 +3,8 @@
 //
 // Serialization and parsing of the pipe-separated dataset text format.
 //=============================================================================
-import { Card } from "./Card.js"
-import { CardRank } from "./CardRank.js"
+import { Card } from "../game/Card.js"
+import { CardRank } from "../game/CardRank.js"
 import { Comment } from "./Comment.js"
 import { parseDate, formatDate } from "./Utilities.js"
 

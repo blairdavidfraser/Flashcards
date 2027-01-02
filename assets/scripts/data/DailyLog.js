@@ -52,7 +52,7 @@ export const DailyLog = {
     recent(days = 14) {
         const cutoff = new Date();
         cutoff.setDate(cutoff.getDate() - days + 1);
-        const cutoffStr = cutoff.toISOString().slice(0, 10);
+        const cutoffStr = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
         return load()
             .filter(e => e.date >= cutoffStr)
             .sort((a, b) => b.date.localeCompare(a.date));
@@ -118,7 +118,7 @@ export const DailyLog = {
     recentOther(language, days = 14) {
         const cutoff = new Date();
         cutoff.setDate(cutoff.getDate() - days + 1);
-        const cutoffStr = cutoff.toISOString().slice(0, 10);
+        const cutoffStr = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
         return loadOther()
             .filter(e => e.language === language && e.date >= cutoffStr)
             .sort((a, b) => b.date.localeCompare(a.date));

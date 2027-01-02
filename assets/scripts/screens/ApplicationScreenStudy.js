@@ -4,9 +4,9 @@
 // Controls the study screen: draws cards, handles flipping, manages difficulty
 // buttons, timeout auto-advance, and touch swipe gestures.
 //=============================================================================
-import { DailyLog } from './DailyLog.js';
-import { CardRank } from './CardRank.js';
-import { cardSummary } from './CardScoring.js';
+import { DailyLog } from '../data/DailyLog.js';
+import { CardRank } from '../game/CardRank.js';
+import { cardSummary } from '../game/CardScoring.js';
 
 export class ApplicationScreenStudy {
 
